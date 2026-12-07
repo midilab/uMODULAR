@@ -1,0 +1,751 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "651ecfd2-d67b-4a93-b197-33ce68fc0e27")
+	(paper "A4")
+	(title_block
+		(title "UMODULAR LIBS")
+		(rev "01")
+		(company "midilab")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30.48 78.74)
+		(size 24.13 29.21)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "00000000-0000-0000-0000-000063da3c68")
+		(property "Sheetname" "PUSH8"
+			(at 30.48 78.0284 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "push8.kicad_sch"
+			(at 30.48 108.5346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "GND" input
+			(at 30.48 82.55 180)
+			(uuid "461f988b-488b-4c3c-b031-f75f89b57bab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VCC" input
+			(at 30.48 86.36 180)
+			(uuid "9bb81700-fc0c-4cfc-952a-efed7d905683")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_MISO" input
+			(at 30.48 90.17 180)
+			(uuid "9abce1fd-bf80-4043-b25b-f294d42ef442")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_CS" input
+			(at 30.48 93.98 180)
+			(uuid "d21002ce-9742-479f-9df2-8596bc5bae6e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_CLOCK" input
+			(at 30.48 97.79 180)
+			(uuid "8cdda94c-d459-4e94-88f6-56e383fe2e6e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_MISO_OUT" input
+			(at 30.48 101.6 180)
+			(uuid "58abc79f-c9c6-47c8-9e4f-70d8d18ddf91")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "umodular_libs"
+				(path "/651ecfd2-d67b-4a93-b197-33ce68fc0e27"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 64.77 25.4)
+		(size 27.94 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "00000000-0000-0000-0000-000063da54a4")
+		(property "Sheetname" "POT16"
+			(at 64.77 24.6884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "pot16.kicad_sch"
+			(at 64.77 60.2746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "MUX_ANALOG_PORT_1" input
+			(at 64.77 29.21 180)
+			(uuid "02bfd17c-95bf-41d3-8a10-a984282c188c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "MUX_ANALOG_PORT_2" input
+			(at 64.77 33.02 180)
+			(uuid "aa73f8b8-4124-49e7-8f78-abc17446b1f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "MUX_CTRL_A" input
+			(at 64.77 36.83 180)
+			(uuid "35b332f6-9d51-4973-8dbe-309cc7d776f2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "MUX_CTRL_B" input
+			(at 64.77 40.64 180)
+			(uuid "81bd688f-3632-4f76-ba35-10538793d17a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "MUX_CTRL_C" input
+			(at 64.77 44.45 180)
+			(uuid "d6ec5621-46a2-4acb-934b-ed5c4af2fc90")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "AGND" input
+			(at 64.77 48.26 180)
+			(uuid "d6923505-ce6e-4480-b09b-dc49e32181b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VCC" input
+			(at 64.77 52.07 180)
+			(uuid "f5aa9028-66e0-4d27-ab4a-2daaf6f48107")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "umodular_libs"
+				(path "/651ecfd2-d67b-4a93-b197-33ce68fc0e27"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 25.4)
+		(size 29.21 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "00000000-0000-0000-0000-000063da63db")
+		(property "Sheetname" "POT8"
+			(at 30.48 24.6884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "pot8.kicad_sch"
+			(at 30.48 60.2746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "MUX_ANALOG_PORT_1" input
+			(at 30.48 29.21 180)
+			(uuid "cce845f7-eb5a-4fd0-92b1-525b109f2eb6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "MUX_CTRL_A" input
+			(at 30.48 33.02 180)
+			(uuid "e611f276-736a-4727-aa0f-6d7a8b83ca70")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "MUX_CTRL_B" input
+			(at 30.48 36.83 180)
+			(uuid "0bf94069-d3fb-49e6-8468-90d1a3479a0f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "MUX_CTRL_C" input
+			(at 30.48 40.64 180)
+			(uuid "2729f57b-a117-4611-9c82-33a4a187f98f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "AGND" input
+			(at 30.48 44.45 180)
+			(uuid "33ccfabe-0576-4259-bba3-d4e9eb628925")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VCC" input
+			(at 30.48 48.26 180)
+			(uuid "1bc2debf-7ae3-4a31-8a56-bf943737a9ad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "umodular_libs"
+				(path "/651ecfd2-d67b-4a93-b197-33ce68fc0e27"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 59.69 78.74)
+		(size 25.4 29.21)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "00000000-0000-0000-0000-000063db69cb")
+		(property "Sheetname" "PUSH16"
+			(at 59.69 78.0284 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "push16.kicad_sch"
+			(at 59.69 108.5346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "GND" input
+			(at 59.69 82.55 180)
+			(uuid "3b18635a-5d8f-43f6-91fd-7f78a4d9f926")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VCC" input
+			(at 59.69 86.36 180)
+			(uuid "b28c382e-3ff7-484e-b3df-45691804e21d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_MISO" input
+			(at 59.69 90.17 180)
+			(uuid "bf34e400-c027-4e24-a2ef-87177857aceb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_CS" input
+			(at 59.69 93.98 180)
+			(uuid "3dd4ffd3-2e35-4965-85a5-3e70f4b43d06")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_CLOCK" input
+			(at 59.69 97.79 180)
+			(uuid "07f7f421-686b-4adf-b364-5c2763eafa4b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_MISO_OUT" input
+			(at 59.69 101.6 180)
+			(uuid "4d970269-9663-4b55-9cef-e306a9a358ad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "umodular_libs"
+				(path "/651ecfd2-d67b-4a93-b197-33ce68fc0e27"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 31.75 130.81)
+		(size 26.67 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "00000000-0000-0000-0000-000063db86a0")
+		(property "Sheetname" "LED8"
+			(at 31.75 130.0984 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "led8.kicad_sch"
+			(at 31.75 159.3346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "GND" input
+			(at 31.75 134.62 180)
+			(uuid "f24cf7db-0ce1-4617-97be-838b1e3e7091")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VCC" input
+			(at 31.75 138.43 180)
+			(uuid "0f984647-3de5-4d98-b034-d9d3fcf83233")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_CS" input
+			(at 31.75 142.24 180)
+			(uuid "5e3182cf-008a-4b4c-83c6-884b6aa3bfe5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_CLOCK" input
+			(at 31.75 146.05 180)
+			(uuid "970a4ca2-6abe-4f3e-9a61-b1048c4ba1c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_MOSI" input
+			(at 31.75 149.86 180)
+			(uuid "910275b7-4b89-41f6-93ae-8e40bc600331")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_MOSI_OUT" input
+			(at 31.75 153.67 180)
+			(uuid "ba892a2a-8ea9-4a38-9995-375523edd123")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "umodular_libs"
+				(path "/651ecfd2-d67b-4a93-b197-33ce68fc0e27"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 63.5 130.81)
+		(size 26.67 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "00000000-0000-0000-0000-000063e203a7")
+		(property "Sheetname" "LED16"
+			(at 63.5 130.0984 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "led16.kicad_sch"
+			(at 63.5 159.3346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "GND" input
+			(at 63.5 134.62 180)
+			(uuid "18e20f83-3f03-45d4-bdfe-07c85fde3fb3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VCC" input
+			(at 63.5 138.43 180)
+			(uuid "c60eeb1b-fc85-4afc-a6c3-03fb6d663204")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_CS" input
+			(at 63.5 142.24 180)
+			(uuid "27df3cb4-fb4b-4fe6-8b09-52f2c9ac2b39")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_CLOCK" input
+			(at 63.5 146.05 180)
+			(uuid "31c29481-fbb4-4a65-828c-833b22e8d022")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_MOSI" input
+			(at 63.5 149.86 180)
+			(uuid "46d144e5-a471-47b2-b4ae-1b299b4d8d69")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SPI_MOSI_OUT" input
+			(at 63.5 153.67 180)
+			(uuid "577efd2e-1ca5-49cd-bbf4-1029b745b817")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "umodular_libs"
+				(path "/651ecfd2-d67b-4a93-b197-33ce68fc0e27"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 31.75 166.37)
+		(size 26.67 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "00000000-0000-0000-0000-000063e892df")
+		(property "Sheetname" "MIDI"
+			(at 31.75 165.6584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "midi.kicad_sch"
+			(at 31.75 194.8946 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "GND" input
+			(at 31.75 170.18 180)
+			(uuid "556b3a5f-3a0a-48db-927c-b13f6966047b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VCC" input
+			(at 31.75 173.99 180)
+			(uuid "379b593b-4bd9-4498-854f-c3487da53eea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "UART_TX" input
+			(at 31.75 177.8 180)
+			(uuid "bd30df0e-63eb-40bc-a435-64066d434bc3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "UART_RX" input
+			(at 31.75 181.61 180)
+			(uuid "036c5942-7248-405e-b1c0-2ef7c07e5ab0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "umodular_libs"
+				(path "/651ecfd2-d67b-4a93-b197-33ce68fc0e27"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

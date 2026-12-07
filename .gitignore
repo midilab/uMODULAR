@@ -1,1 +1,7 @@
 opencode.json
+*.lck
+fp-info-cache
+*.kicad_prl
+.history/
+_autosave-*
+*-backups/
