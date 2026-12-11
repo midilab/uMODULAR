@@ -98,7 +98,7 @@
 				(justify left)
 			)
 		)
-		(pin "SPI_MISO_OUT" input
+		(pin "SPI_MISO_OUT" output
 			(at 30.48 101.6 180)
 			(uuid "58abc79f-c9c6-47c8-9e4f-70d8d18ddf91")
 			(effects
@@ -426,7 +426,7 @@
 				(justify left)
 			)
 		)
-		(pin "SPI_MISO_OUT" input
+		(pin "SPI_MISO_OUT" output
 			(at 59.69 101.6 180)
 			(uuid "4d970269-9663-4b55-9cef-e306a9a358ad")
 			(effects
@@ -532,7 +532,7 @@
 				(justify left)
 			)
 		)
-		(pin "SPI_MOSI_OUT" input
+		(pin "SPI_MOSI_OUT" output
 			(at 31.75 153.67 180)
 			(uuid "ba892a2a-8ea9-4a38-9995-375523edd123")
 			(effects
@@ -638,7 +638,7 @@
 				(justify left)
 			)
 		)
-		(pin "SPI_MOSI_OUT" input
+		(pin "SPI_MOSI_OUT" output
 			(at 63.5 153.67 180)
 			(uuid "577efd2e-1ca5-49cd-bbf4-1029b745b817")
 			(effects

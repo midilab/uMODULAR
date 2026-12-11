@@ -2558,7 +2558,7 @@
 		(uuid "7d5da37a-6ec1-4a29-b292-105e6fdb99a4")
 	)
 	(hierarchical_label "SPI_MISO_OUT"
-		(shape input)
+		(shape output)
 		(at 69.85 161.29 0)
 		(effects
 			(font
@@ -5862,5 +5862,13 @@
 				)
 			)
 		)
+	)
+	(no_connect
+		(at 38.1 80.01)
+		(uuid "d02107c3-a71a-4b24-bb93-d43d14003235")
+	)
+	(no_connect
+		(at 38.1 158.75)
+		(uuid "1a72e5b2-3db8-466d-b66c-adb68aa56cda")
 	)
 )

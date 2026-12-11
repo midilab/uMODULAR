@@ -1730,7 +1730,7 @@
 		(uuid "3c1749f6-078e-4851-89ab-5036797698bc")
 	)
 	(hierarchical_label "SPI_MOSI_OUT"
-		(shape input)
+		(shape output)
 		(at 81.28 156.21 0)
 		(effects
 			(font

@@ -1784,7 +1784,7 @@
 		(uuid "f2aaa5bf-5d99-43ed-8433-5a7b232e1eb3")
 	)
 	(hierarchical_label "SPI_MISO_OUT"
-		(shape input)
+		(shape output)
 		(at 123.19 116.84 0)
 		(effects
 			(font
@@ -3408,5 +3408,9 @@
 				)
 			)
 		)
+	)
+	(no_connect
+		(at 91.44 114.3)
+		(uuid "6911c882-cfc5-4289-8b1a-736cdec4bcfe")
 	)
 )

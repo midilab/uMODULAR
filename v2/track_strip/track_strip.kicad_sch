@@ -1,0 +1,816 @@
+(kicad_sch
+	(version 20250610)
+	(generator "konnect")
+	(generator_version "10.0")
+	(uuid "572fe0ee-cd78-4623-9674-1b73ae1ea718")
+	(paper "A3")
+	(title_block
+		(title "TRACK_STRIP")
+		(rev "01")
+		(company "midilab")
+	)
+	(lib_symbols
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 1.27)
+						(xy -1.016 1.905)
+						(xy 0 2.54)
+						(xy 1.016 1.905)
+						(xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(wire
+		(pts
+			(xy 109.22 27.94) (xy 114.3 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "702ec20f-5e98-466e-87f9-1965d766de25")
+	)
+	(global_label "+3V3"
+		(shape input)
+		(at 114.3 27.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "25c18e4f-7466-4e93-a15c-a41b43dbcfbd")
+	)
+	(wire
+		(pts
+			(xy 109.22 30.48) (xy 114.3 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "024df6dd-72b2-49af-a9c5-8bc7fd4ea31a")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 114.3 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "263a3260-4cb4-4d1f-96d3-90f9a28ef9d8")
+	)
+	(wire
+		(pts
+			(xy 109.22 33.02) (xy 114.3 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a5381b3-2fec-454f-8a7a-e4ce6a048151")
+	)
+	(global_label "SPI_CLOCK"
+		(shape input)
+		(at 114.3 33.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6da56e69-c193-40c5-8ad1-94939f405590")
+	)
+	(wire
+		(pts
+			(xy 109.22 35.56) (xy 114.3 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3be081b8-86c2-4fd1-9d9c-266988084fb6")
+	)
+	(global_label "SPI_CS"
+		(shape input)
+		(at 114.3 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "78d50cfd-9ece-4205-8678-a6d866195e79")
+	)
+	(wire
+		(pts
+			(xy 109.22 38.1) (xy 114.3 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06cca823-1ed7-4c18-b673-7a1871bb34dd")
+	)
+	(wire
+		(pts
+			(xy 109.22 40.64) (xy 114.3 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3badea70-60e4-4f7e-982d-6df2a3f847bb")
+	)
+	(wire
+		(pts
+			(xy 109.22 43.18) (xy 114.3 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77f9edad-7bd1-49b6-a675-a04faf3161b4")
+	)
+	(wire
+		(pts
+			(xy 109.22 45.72) (xy 114.3 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7258bd37-59b7-4ec3-9c4c-eab73d087842")
+	)
+	(wire
+		(pts
+			(xy 279.4 27.94) (xy 284.48 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a8621b0a-c2a7-494e-a0ab-93ab92a83e22")
+	)
+	(global_label "+3V3"
+		(shape input)
+		(at 284.48 27.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "adb84fd8-06c9-41c2-aed5-5300d9d88fbf")
+	)
+	(wire
+		(pts
+			(xy 279.4 30.48) (xy 284.48 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6cfc673a-bae9-450f-b4b4-1f0bef21f4e5")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 284.48 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9cb59d40-383f-47ab-ac97-96617c75914a")
+	)
+	(wire
+		(pts
+			(xy 279.4 33.02) (xy 284.48 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b160c72-391e-46e2-b56f-cfb252339610")
+	)
+	(global_label "SPI_CLOCK"
+		(shape input)
+		(at 284.48 33.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "154a7170-122b-4b52-b24d-bc29623afb2b")
+	)
+	(wire
+		(pts
+			(xy 279.4 35.56) (xy 284.48 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0276327e-a0cd-408f-972f-097c186530e8")
+	)
+	(global_label "SPI_CS"
+		(shape input)
+		(at 284.48 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "33181daf-ce7e-480d-97ae-614ed685cd89")
+	)
+	(wire
+		(pts
+			(xy 279.4 38.1) (xy 284.48 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a95a9b4e-200b-4d5e-8c1b-a2ed8434ec12")
+	)
+	(wire
+		(pts
+			(xy 279.4 40.64) (xy 284.48 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "948cdb03-c6df-4cd3-a3c4-769feac27033")
+	)
+	(wire
+		(pts
+			(xy 279.4 43.18) (xy 284.48 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47af806b-3e3d-4983-8adb-c6aa62c0ebcc")
+	)
+	(wire
+		(pts
+			(xy 279.4 45.72) (xy 284.48 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b4654a0-5aad-4533-bea0-f08435e006db")
+	)
+	(global_label "SPI_MOSI"
+		(shape input)
+		(at 114.3 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "81a93854-4280-4873-95d8-0a1e36470f14")
+	)
+	(label "MOSI_MID"
+		(at 114.3 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a2a85fa0-b22d-41c7-84f0-45ea619891a8")
+	)
+	(label "MISO_MID"
+		(at 114.3 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "61aef1aa-39a6-42da-a911-f40578c46634")
+	)
+	(global_label "SPI_MISO_IN"
+		(shape input)
+		(at 114.3 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cb6eaba3-5c98-4e90-8ff2-6bd70d5abd35")
+	)
+	(label "MOSI_MID"
+		(at 284.48 38.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9d996018-38a6-4c14-815b-f3e50fe2c72e")
+	)
+	(global_label "SPI_MOSI_OUT"
+		(shape output)
+		(at 284.48 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "acf2a819-582f-4ca5-a54b-6fe91fa13b5b")
+	)
+	(label "MISO_MID"
+		(at 284.48 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cdb15b35-b725-4725-88d4-181ff1cac134")
+	)
+	(global_label "SPI_MISO"
+		(shape output)
+		(at 284.48 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a607f7b9-c205-4a27-90b0-bf1eb176d64e")
+	)
+	(text "TRACK_STRIP / 24 buttons + 24 LEDs"
+		(at 20.32 268 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "0b3e8044-706e-4df3-93e4-7de182bf2c80")
+	)
+	(text "MOSI: SPI_MOSI -> CTRL_STRIP (LED8) -> MAIN_STRIP (LED16) -> SPI_MOSI_OUT (next strip)\nMISO: SPI_MISO_IN (next strip) -> CTRL_STRIP (PUSH8) -> MAIN_STRIP (PUSH16) -> SPI_MISO (brain)\nSPI_CLOCK and SPI_CS are shared by both modules. 3.3V logic rail.\nSwitch/LED values keep their module-local push1..pushN names: use chain order in firmware."
+		(at 20.32 258 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "b327468a-ddd5-4565-b6b4-3d901f773804")
+	)
+	(text "External bus (global labels): SPI_CLOCK, SPI_CS, SPI_MOSI in; SPI_MISO out. Chain ports: SPI_MOSI_OUT / SPI_MISO_IN."
+		(at 130 240 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "b467edda-1f19-4b58-a883-2c63eb856c4f")
+	)
+	(sheet
+		(at 20.32 25.4)
+		(size 88.9 76.2)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "fd222bbd-3921-4405-8e45-19e081080ae2")
+		(property "Sheetname" "CTRL_STRIP"
+			(at 20.32 24.765 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ctrl_strip.kicad_sch"
+			(at 20.32 102.235 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "VCC" input
+			(at 109.22 27.94 0)
+			(uuid "d2c37a98-1a0f-45ae-bc47-a556b3ebbe1d")
+		)
+		(pin "GND" input
+			(at 109.22 30.48 0)
+			(uuid "d65c3513-6b7d-4f7d-912a-25201f5ad5b7")
+		)
+		(pin "SPI_CLOCK" input
+			(at 109.22 33.02 0)
+			(uuid "3b2e2120-ee27-4f0d-ade2-cba0b089bc24")
+		)
+		(pin "SPI_CS" input
+			(at 109.22 35.56 0)
+			(uuid "16065cf7-b544-4765-9ddc-037c5de937b7")
+		)
+		(pin "SPI_MOSI" input
+			(at 109.22 38.1 0)
+			(uuid "b9ff252c-a3c8-4951-98d3-32fd287cd0ba")
+		)
+		(pin "MOSI_MID" output
+			(at 109.22 40.64 0)
+			(uuid "85503aa8-aaeb-4d74-9bc4-14dbd83101fa")
+		)
+		(pin "MISO_MID" output
+			(at 109.22 43.18 0)
+			(uuid "e5400adb-9281-4788-bae9-db6f2f8731d9")
+		)
+		(pin "SPI_MISO_IN" input
+			(at 109.22 45.72 0)
+			(uuid "6a8a5159-5cfe-4822-9744-79dddce76eef")
+		)
+		(instances
+			(project "track_strip"
+				(path "/572fe0ee-cd78-4623-9674-1b73ae1ea718"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 190.5 25.4)
+		(size 88.9 76.2)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "885f6800-2c38-40ed-9489-fa02c9f67229")
+		(property "Sheetname" "MAIN_STRIP"
+			(at 190.5 24.765 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "main_strip.kicad_sch"
+			(at 190.5 102.235 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "VCC" input
+			(at 279.4 27.94 0)
+			(uuid "6dd84999-2cc1-43dc-8de4-b5071ae3bd6d")
+		)
+		(pin "GND" input
+			(at 279.4 30.48 0)
+			(uuid "c0698679-a415-4115-a736-02edb9267e9a")
+		)
+		(pin "SPI_CLOCK" input
+			(at 279.4 33.02 0)
+			(uuid "86c8c9a1-7361-481c-b789-add7d8fa2977")
+		)
+		(pin "SPI_CS" input
+			(at 279.4 35.56 0)
+			(uuid "39f90a91-c42a-4cd0-97db-aa5ec89c3653")
+		)
+		(pin "MOSI_MID" input
+			(at 279.4 38.1 0)
+			(uuid "79587bea-f684-41d8-8e6c-9ad6cf6b67ec")
+		)
+		(pin "SPI_MOSI_OUT" output
+			(at 279.4 40.64 0)
+			(uuid "f85ca5d9-e130-4e94-bc18-aa6d9bed3964")
+		)
+		(pin "MISO_MID" input
+			(at 279.4 43.18 0)
+			(uuid "3f4021ab-1af6-4177-bf21-8d5c16015d8c")
+		)
+		(pin "SPI_MISO" output
+			(at 279.4 45.72 0)
+			(uuid "307c7b61-9b9e-43ed-b185-2ef3a182407f")
+		)
+		(instances
+			(project "track_strip"
+				(path "/572fe0ee-cd78-4623-9674-1b73ae1ea718"
+					(page "3")
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 20.32 229.87 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "274fa7b5-0273-46ed-a6ce-2cdd4022c975")
+		(property "Reference" "#FLG01"
+			(at 20.32 227.965 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 20.32 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 20.32 229.87 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 20.32 229.87 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 20.32 229.87 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "track_strip"
+				(path "/572fe0ee-cd78-4623-9674-1b73ae1ea718"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 20.32 240.03 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "061476f4-ffc8-48ce-8867-34289003aa91")
+		(property "Reference" "#FLG02"
+			(at 20.32 238.125 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 20.32 236.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 20.32 240.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 20.32 240.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 20.32 240.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "track_strip"
+				(path "/572fe0ee-cd78-4623-9674-1b73ae1ea718"
+					(reference "#FLG02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 20.32 229.87)
+			(xy 22.86 229.87)
+		)
+		(uuid "beabec66-6e5c-417f-8c2b-54276c1e7691")
+	)
+	(wire
+		(pts
+			(xy 20.32 240.03)
+			(xy 22.86 240.03)
+		)
+		(uuid "81c20a80-a0d8-458c-a196-428edbfc0956")
+	)
+	(global_label "+3V3"
+		(shape input)
+		(at 22.86 229.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "78ed352a-e8d9-4db7-a99e-d6eae9b981da")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 22.86 240.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "da19a550-2ead-40fc-bdb8-035a6cc78da5")
+	)
+	(embedded_fonts no)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)
