@@ -61,10 +61,10 @@ chip UID or a per-strip assignment.
 
 ## PCB
 
-100 × 100 mm, 19.05 mm pitch, keys on the front, all electronics on the back.
-The grid is packed as tightly as 1u keycaps allow (caps just touch) and then
-centred, so the keycap margin is 2.375 mm on all four sides (switch body
-margin 4.1 mm).
+100 × 100 mm, 19.05 mm pitch, keys on the front, ICs/passives on the back and
+the illumination LEDs on the front above each key. The grid is packed as
+tightly as 1u keycaps allow (caps just touch) and then centred, so the keycap
+margin is 2.375 mm on all four sides (switch body margin 4.1 mm).
 
 ```
 8b-1   8b-2   8b-3   8b-4
@@ -87,8 +87,7 @@ Cherry MX keyswitch **or** a 6 mm tactile switch on the same pads:
 - 6 mm tact: pads 1/1/2 at `(0.3, 7.4)`, `(-6.2, 7.4)`, `(0.3, 2.9)`; the fourth
   leg is left unsoldered. Body stays centred on the key, like the aciduino.
 
-Same pad numbering either way: pin 1 = signal, pin 2 = GND. Each key has its
-own 3 mm THT LED (`D1`..`D24`), driven from the 595 chain.
+Same pad numbering either way: pin 1 = signal, pin 2 = GND.
 
 Part families that fit the pads:
 
@@ -96,13 +95,61 @@ Part families that fit the pads:
   (Red/Brown/Blue), Gateron KS-8/KS-9, Kailh MX. 2 electrical pins + centre peg.
 - **Tactile** — 6 × 6 mm THT, 4 legs: Omron B3F-1000, generic TS-1088. Clip the
   fourth leg (the pad is omitted to clear the Cherry pin).
-- **LED** — 3 mm THT, e.g. Kingbright WP7113; 220 R series gives ~6 mA.
+
+### LED footprint (THT or SMD, one footprint)
+
+`uMODULAR:LED_3mm_0805_Dual`, origin = key centre. Each key has one `D` part
+which may be built either way:
+
+| Variant | Pads | Position | Notes |
+|---|---|---|---|
+| 3 mm THT | 1.8/0.9 mm, 2.54 pitch, pad 1 square = cathode | 5.08 mm above key centre | inside the Cherry MX LED bore (aciduino position); hand-solder |
+| 0805 SMD | 0.975 × 1.4 mm, cathode bar on silk | 7.8 mm above key centre | just above the switch base, inside the key footprint; 1.1 mm copper gap to the THT pads, 0.3 mm to the switch base; pick-and-place |
+
+Both the switch and the LED footprint are placed **rotated 180°**: the LED
+sits above the key centre, the switch reference is printed below the key, and
+the switch pins end up at the bottom of the key.
+
+The two pad pairs share a net and are tied by a 0.3 mm F.Cu track in the board
+file, so either population works without extra routing. Populate one, not both.
+
+- `D1`..`D24`, green, **220 R series → ~4.5 mA at 3.3 V** (needs a green with
+  Vf ≈ 2.0–2.3 V; 525 nm "emerald" parts at Vf 3.0 V+ will be too dim).
+  - 0805: XINGLIGHT `XL-2012SYGC` (LCSC C965816, ~$0.006–0.009 each) or
+    LITEON `LTST-C170GKT` (LCSC C125090, ~$0.017–0.029)
+  - 3 mm THT: Kingbright WP7113 (green)
+- No courtyard on the LED footprint: both parts sit inside the keyswitch
+  envelope, so the switch footprint's courtyard has a notch for the LED pads
+  instead of fighting them.
+
+### Assembly (Seeed Fusion)
+
+- **All SMD on both sides is fab-assembled**: 24 × 0805 LEDs on the front,
+  resistors/caps/SOIC/TSSOP on the back. SMD LEDs are machine-placed; Seeed
+  explicitly warns that LEDs are temperature-sensitive in manual soldering.
+- **THT is hand work**: 24 switches, 3 connectors, and the THT LEDs if that
+  variant is built. Keeping the LEDs SMT avoids 24 hand-soldered LED joints.
+- DIY builders can hand-solder the 0805 LEDs (or use the THT variant) instead
+  of ordering the LED line.
 
 ### Back-side parts
 
 - `U1`, `U2`, `U5` = 74HC165, `U3`, `U4`, `U6` = 74HC595 (SOIC-16)
 - `U10` = PY32F002A (TSSOP-20), `J4` = SWD header
 - `R`/`C` = 0805 SMD
+
+Placement is grouped by shift-chain segment so routing is short and crossing-free:
+
+- each 165 sits in a column gap next to the eight buttons it scans
+  (`U1` = SW1-8, `U2` = SW9-16, `U5` = SW17-24)
+- each 595 sits beside the eight LEDs it drives (`U3` = D1-8, `U4` = D9-16,
+  `U6` = D17-24)
+- each key's **LED series resistor** is in the gap above the key, each
+  **button pull-up** in the gap below it — both land straight on the pad they
+  serve, so the back layer is a set of short vertical runs
+- one decoupling cap per IC, and U10's NRST/BOOT0/MISO-chain parts in one
+  column next to U10
+- `J2`/`J3` keep the top-right bus position, `J4` is on the bottom edge
 
 Nets are assigned from the schematic; the board is **not routed yet** (321
 unconnected items = the ratsnest). DRC is clean apart from those unconnected

@@ -3383,7 +3383,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 109.22 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -3471,7 +3471,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 116.84 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -3559,7 +3559,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 124.46 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -3647,7 +3647,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 132.08 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -3735,7 +3735,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 109.22 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -3823,7 +3823,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 116.84 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -3911,7 +3911,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 124.46 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -3999,7 +3999,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 132.08 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -5045,7 +5045,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 109.22 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -5133,7 +5133,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 116.84 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -5221,7 +5221,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 124.46 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -5309,7 +5309,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 132.08 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -5397,7 +5397,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 109.22 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -5485,7 +5485,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 116.84 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -5573,7 +5573,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 124.46 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -5661,7 +5661,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D3.0mm"
+		(property "Footprint" "uMODULAR:LED_3mm_0805_Dual"
 			(at 132.08 151.13 0)
 			(hide yes)
 			(show_name no)

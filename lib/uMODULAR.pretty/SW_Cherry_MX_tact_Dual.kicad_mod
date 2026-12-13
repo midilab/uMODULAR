@@ -135,45 +135,24 @@
 		(layer "Dwgs.User")
 		(uuid "68ba3686-54f3-42b1-847b-d7576a207bac")
 	)
-	(fp_line
-		(start -9.14 -1.52)
-		(end 4.06 -1.52)
+	(fp_poly
+		(pts
+			(xy -9.14 -1.52)
+			(xy 4.06 -1.52)
+			(xy 4.06 11.68)
+			(xy 0.3 11.68)
+			(xy 0.3 9)
+			(xy -5.4 9)
+			(xy -5.4 11.68)
+			(xy -9.14 11.68)
+		)
 		(stroke
 			(width 0.05)
 			(type solid)
 		)
+		(fill none)
 		(layer "F.CrtYd")
-		(uuid "3a139f5a-3d7f-49bd-b57b-3b3b63bd6f5a")
-	)
-	(fp_line
-		(start -9.14 11.68)
-		(end -9.14 -1.52)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "9d9006b1-c0da-4488-b6c4-3bf750600acd")
-	)
-	(fp_line
-		(start 4.06 -1.52)
-		(end 4.06 11.68)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "12a34f16-8b02-4a16-8e95-de8109927f8a")
-	)
-	(fp_line
-		(start 4.06 11.68)
-		(end -9.14 11.68)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "cb893612-c825-49d3-b7ba-e7e76ca792b9")
+		(uuid "e0c4b0de-3f0c-4a0f-9a9b-0c2e2a1e6f21")
 	)
 	(fp_line
 		(start -8.89 -1.27)

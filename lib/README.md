@@ -10,7 +10,13 @@ Reusable uMODULAR schematic modules and third-party parts.
 - `uMODULAR.kicad_sym` / `uMODULAR.pretty/` — project parts:
   - `PY32F002A` (TSSOP20) symbol + footprint (pinout from the PY32F002A datasheet V0.2)
   - `SW_Cherry_MX_tact_Dual` footprint: one pad set for a Cherry MX keyswitch or a
-    6 mm tactile switch (geometry from the aciduino v1 board).
+    6 mm tactile switch (geometry from the aciduino v1 board). Courtyard is notched
+    for the LED pads that sit inside the switch body.
+  - `LED_3mm_0805_Dual` footprint: one keyswitch LED position, populate either a
+    3 mm THT LED (5.08 mm below key centre, in the Cherry MX LED bore) or an 0805
+    SMD LED (7.8 mm from the centre; boards place the whole footprint rotated 180
+    so the LED ends up above the key). Origin = key centre; no
+    courtyard (the part lives inside the keyswitch envelope).
 
 The library nicknames used by the v2 projects are `Espressif` and `uMODULAR`.
 
