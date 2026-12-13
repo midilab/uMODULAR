@@ -2292,7 +2292,7 @@
 		)
 		(uuid "42fd09eb-4863-4895-bbf8-4a42bd22848a")
 	)
-	(hierarchical_label "SPI_CS"
+	(hierarchical_label "SPI_CS_LED"
 		(shape input)
 		(at 48.26 146.05 180)
 		(effects
@@ -2468,7 +2468,7 @@
 		)
 		(uuid "b23f7287-085d-4a9e-9db4-fa2090ec5a60")
 	)
-	(hierarchical_label "SPI_CS"
+	(hierarchical_label "SPI_CS_LED"
 		(shape input)
 		(at 48.26 63.5 180)
 		(effects
@@ -2609,7 +2609,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 			(at 64.77 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -2739,7 +2739,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 68.58 39.0652 0)
 			(hide yes)
 			(show_name no)
@@ -2831,7 +2831,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 101.346 56.896 90)
 			(hide yes)
 			(show_name no)
@@ -2923,7 +2923,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 108.966 59.436 90)
 			(hide yes)
 			(show_name no)
@@ -3015,7 +3015,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 86.106 61.976 90)
 			(hide yes)
 			(show_name no)
@@ -3107,7 +3107,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 93.726 64.516 90)
 			(hide yes)
 			(show_name no)
@@ -3199,7 +3199,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 101.346 67.056 90)
 			(hide yes)
 			(show_name no)
@@ -3291,7 +3291,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 108.966 69.596 90)
 			(hide yes)
 			(show_name no)
@@ -3383,7 +3383,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 109.22 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -3471,7 +3471,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 116.84 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -3559,7 +3559,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 124.46 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -3647,7 +3647,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 132.08 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -3735,7 +3735,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 109.22 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -3823,7 +3823,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 116.84 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -3911,7 +3911,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 124.46 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -3999,7 +3999,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 132.08 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -4087,7 +4087,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 93.726 54.356 90)
 			(hide yes)
 			(show_name no)
@@ -4179,7 +4179,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 86.106 51.816 90)
 			(hide yes)
 			(show_name no)
@@ -4271,7 +4271,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 			(at 64.77 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -4401,7 +4401,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 68.58 121.6152 0)
 			(hide yes)
 			(show_name no)
@@ -4493,7 +4493,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 101.346 139.446 90)
 			(hide yes)
 			(show_name no)
@@ -4585,7 +4585,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 108.966 141.986 90)
 			(hide yes)
 			(show_name no)
@@ -4677,7 +4677,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 86.106 144.526 90)
 			(hide yes)
 			(show_name no)
@@ -4769,7 +4769,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 93.726 147.066 90)
 			(hide yes)
 			(show_name no)
@@ -4861,7 +4861,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 101.346 149.606 90)
 			(hide yes)
 			(show_name no)
@@ -4953,7 +4953,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 108.966 152.146 90)
 			(hide yes)
 			(show_name no)
@@ -5045,7 +5045,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 109.22 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -5133,7 +5133,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 116.84 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -5221,7 +5221,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 124.46 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -5309,7 +5309,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 132.08 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -5397,7 +5397,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 109.22 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -5485,7 +5485,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 116.84 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -5573,7 +5573,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 124.46 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -5661,7 +5661,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D3.0mm"
 			(at 132.08 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -5749,7 +5749,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 93.726 136.906 90)
 			(hide yes)
 			(show_name no)
@@ -5841,7 +5841,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 86.106 134.366 90)
 			(hide yes)
 			(show_name no)
@@ -7608,7 +7608,7 @@
 		)
 		(uuid "4b001b77-401c-4da7-a49e-92bbccf46137")
 	)
-	(hierarchical_label "SPI_CS"
+	(hierarchical_label "SPI_CS_BTN"
 		(shape input)
 		(at 228.6 57.15 0)
 		(effects
@@ -7707,7 +7707,7 @@
 		)
 		(uuid "8c7f7d76-279c-44c1-b1a1-a75dbeaf7c91")
 	)
-	(hierarchical_label "SPI_CS"
+	(hierarchical_label "SPI_CS_BTN"
 		(shape input)
 		(at 228.6 135.89 0)
 		(effects
@@ -7890,7 +7890,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 			(at 209.55 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -8018,7 +8018,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 225.806 90.424 90)
 			(hide yes)
 			(show_name no)
@@ -8102,7 +8102,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 241.3 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -8186,7 +8186,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 246.38 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -8270,7 +8270,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 266.7 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -8354,7 +8354,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 252.476 81.026 90)
 			(hide yes)
 			(show_name no)
@@ -8438,7 +8438,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 260.096 78.486 90)
 			(hide yes)
 			(show_name no)
@@ -8522,7 +8522,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 267.716 75.946 90)
 			(hide yes)
 			(show_name no)
@@ -8606,7 +8606,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 275.336 73.406 90)
 			(hide yes)
 			(show_name no)
@@ -8690,7 +8690,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 282.956 70.866 90)
 			(hide yes)
 			(show_name no)
@@ -8774,7 +8774,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 290.576 68.326 90)
 			(hide yes)
 			(show_name no)
@@ -8858,7 +8858,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 298.196 65.786 90)
 			(hide yes)
 			(show_name no)
@@ -8942,7 +8942,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 205.74 93.0148 0)
 			(hide yes)
 			(show_name no)
@@ -9026,7 +9026,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 191.516 83.566 90)
 			(hide yes)
 			(show_name no)
@@ -9110,7 +9110,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 251.46 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -9194,7 +9194,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 256.54 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -9278,7 +9278,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 261.62 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -9362,7 +9362,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 271.78 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -9446,7 +9446,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 276.86 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -9530,7 +9530,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 305.816 63.246 90)
 			(hide yes)
 			(show_name no)
@@ -9614,7 +9614,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 			(at 209.55 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -9740,7 +9740,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 205.74 171.7548 0)
 			(hide yes)
 			(show_name no)
@@ -9826,7 +9826,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 225.806 169.164 90)
 			(hide yes)
 			(show_name no)
@@ -9910,7 +9910,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 241.3 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -9994,7 +9994,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 246.38 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -10078,7 +10078,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 251.46 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -10162,7 +10162,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 256.54 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -10246,7 +10246,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 261.62 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -10330,7 +10330,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 266.7 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -10414,7 +10414,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 271.78 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -10498,7 +10498,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "uMODULAR:SW_Cherry_MX_tact_Dual"
 			(at 276.86 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -10582,7 +10582,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 252.476 159.766 90)
 			(hide yes)
 			(show_name no)
@@ -10666,7 +10666,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 260.096 157.226 90)
 			(hide yes)
 			(show_name no)
@@ -10750,7 +10750,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 267.716 154.686 90)
 			(hide yes)
 			(show_name no)
@@ -10834,7 +10834,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 275.336 152.146 90)
 			(hide yes)
 			(show_name no)
@@ -10918,7 +10918,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 282.956 149.606 90)
 			(hide yes)
 			(show_name no)
@@ -11002,7 +11002,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 290.576 147.066 90)
 			(hide yes)
 			(show_name no)
@@ -11086,7 +11086,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 298.196 144.526 90)
 			(hide yes)
 			(show_name no)
@@ -11170,7 +11170,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 305.816 141.986 90)
 			(hide yes)
 			(show_name no)

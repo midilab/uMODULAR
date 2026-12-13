@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "uMODULAR") (type "KiCad") (uri "${KIPRJMOD}/../../lib/uMODULAR.pretty") (options "") (descr "uMODULAR project parts"))
+)

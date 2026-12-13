@@ -1,45 +1,116 @@
 # TRACK_STRIP — 24 buttons + 24 LEDs
 
-Schematic for one v2 track strip: `CTRL_STRIP (LED8 + PUSH8)` and
-`MAIN_STRIP (PUSH16 + LED16)`, built from the sheets in `lib/`.
+One v2 strip: `CTRL_STRIP (LED8 + PUSH8)` and `MAIN_STRIP (PUSH16 + LED16)`
+built from the sheets in `lib/`, behind a single `PY32F002A` bridge.
 
 ## Files
 
-- `track_strip.kicad_sch` — root schematic (A3)
+- `track_strip.kicad_sch` — root schematic: two I/O sheets, bridge, connectors
 - `ctrl_strip.kicad_sch` — merged `LED8 + PUSH8` sheet
 - `main_strip.kicad_sch` — merged `PUSH16 + LED16` sheet
+- `track_strip.kicad_pcb` — 100 × 100 mm board, 24 dual keyswitches + 24 LEDs
+- `fp-lib-table` / `sym-lib-table` — point at `lib/uMODULAR.*`
 
-## Chain
+## Architecture
+
+The strip is a **bus node**, not a SPI peripheral. `U10` (PY32F002A) is the
+only thing the brain talks to:
 
 ```
-MOSI: SPI_MOSI -> CTRL_STRIP LED8 -> MOSI_MID
-                  MOSI_MID -> MAIN_STRIP LED16 -> SPI_MOSI_OUT (next strip)
-
-MISO: SPI_MISO_IN (next strip) -> CTRL_STRIP PUSH8 DS
-      PUSH8 Q7 -> MISO_MID
-                  MISO_MID -> MAIN_STRIP PUSH16 DS
-      PUSH16 Q7 -> SPI_MISO (to brain)
+brain --I2C--> U10 --SPI--> 74HC595 LED chain  (LED8 -> LED16)
+                 \---SPI--> 74HC165 button chain (PUSH8 -> PUSH16)
 ```
 
-`SPI_CLOCK` and `SPI_CS` are shared by both modules. Everything is 3.3 V.
+The chain is unchanged; it just moved from the brain's SPI to the bridge's
+SPI. The bridge clocks/latches it, debounces buttons locally, and exposes
+events + LED targets over I²C. Nothing on the strip talks to the brain's SPI.
 
-The Lib `SPI_MISO`/`SPI_MISO_OUT` names are from the module's point of view:
-`SPI_MISO` is Q7 (output) and `SPI_MISO_OUT` is DS (chain input). The same is true for
-`SPI_MOSI` (SER input) / `SPI_MOSI_OUT` (QH' output), but those already read in chain order.
+### U10 pin map (TSSOP20)
 
-## Bus
+| Pin | Port | Net | Use |
+|---|---|---|---|
+| 1 | VSS | GND | |
+| 2 | PA13 | SWDIO | programming |
+| 3 | PA14 | SWCLK | programming |
+| 5 | PB6 | BOOT0 | 10k to GND |
+| 6 | PA6 | SPI_MISO | 165 chain Q7 |
+| 7 | PA5 | I2C_IRQ | open-drain event line |
+| 10 | NRST | NRST | 10k up, 100n to GND |
+| 11 | PA0 | SPI_CS_BTN | 165 SH/LD |
+| 12 | PA1 | SPI_CLOCK | both chains |
+| 13 | PA2 | I2C_SDA | |
+| 14 | PA3 | I2C_SCL | |
+| 15 | PA4 | SPI_CS_LED | 595 RCLK |
+| 16 | PA7 | SPI_MOSI | 595 SER |
+| 20 | VCC | +3V3 | |
 
-Global labels: `SPI_CLOCK`, `SPI_CS`, `SPI_MOSI` in; `SPI_MISO` out.
-Daisy-chain ports: `SPI_MOSI_OUT` (to the next strip) and `SPI_MISO_IN` (from the next strip).
-The two merged sheets connect to each other through `MOSI_MID` and `MISO_MID`.
+Spare: PB3, PF0, PF1, PB0, PB1, PB2. No address strap yet — firmware uses the
+chip UID or a per-strip assignment.
 
-There is no physical bus connector yet. Because the strip is a root sheet with no
-on-board clock/CS/MOSI source, ERC reports three "input pin not driven" errors on the
-first 74HC165/595 of the clock/CS/MOSI chains. Those disappear once the bus connector
-or a parent sheet is added.
+### Bus
 
-## Notes
+`J2` / `J3` are 5-pin JST-PH 2.0 mm, wired 1:1 (pass-through):
 
-- Switch and LED `Value` fields keep their module-local names (`push1..push16`,
-  `D1..D16`, etc.). Use chain order in firmware.
-- Module footprints from `lib/` are still blank; assign them before starting the PCB.
+| Pin | Net |
+|---|---|
+| 1 | GND |
+| 2 | +3V3 |
+| 3 | I2C_SDA |
+| 4 | I2C_SCL |
+| 5 | I2C_IRQ |
+
+## PCB
+
+100 × 100 mm, 19.05 mm pitch, keys on the front, all electronics on the back.
+The grid is packed as tightly as 1u keycaps allow (caps just touch) and then
+centred, so the keycap margin is 2.375 mm on all four sides (switch body
+margin 4.1 mm).
+
+```
+8b-1   8b-2   8b-3   8b-4
+16b-1  16b-2  16b-3  16b-4   8b-5
+16b-5  16b-6  16b-7  16b-8   8b-6
+16b-9  16b-10 16b-11 16b-12  8b-7
+16b-13 16b-14 16b-15 16b-16  8b-8
+```
+
+`8b-N` = `SW(16+N)` / `D(16+N)`; `16b-N` = `SW N` / `D N`. The grid order is
+the intended panel order, **not** the shift-chain order — firmware maps one to
+the other.
+
+### Keyswitch footprint
+
+`uMODULAR:SW_Cherry_MX_tact_Dual` (from the aciduino v1 board) takes either a
+Cherry MX keyswitch **or** a 6 mm tactile switch on the same pads:
+
+- Cherry MX: pads 1/2 at the standard Cherry positions
+- 6 mm tact: pads 1/1/2 at `(0.3, 7.4)`, `(-6.2, 7.4)`, `(0.3, 2.9)`; the fourth
+  leg is left unsoldered. Body stays centred on the key, like the aciduino.
+
+Same pad numbering either way: pin 1 = signal, pin 2 = GND. Each key has its
+own 3 mm THT LED (`D1`..`D24`), driven from the 595 chain.
+
+Part families that fit the pads:
+
+- **Keyswitch** — any Cherry MX-compatible PCB-mount switch: Cherry MX1A
+  (Red/Brown/Blue), Gateron KS-8/KS-9, Kailh MX. 2 electrical pins + centre peg.
+- **Tactile** — 6 × 6 mm THT, 4 legs: Omron B3F-1000, generic TS-1088. Clip the
+  fourth leg (the pad is omitted to clear the Cherry pin).
+- **LED** — 3 mm THT, e.g. Kingbright WP7113; 220 R series gives ~6 mA.
+
+### Back-side parts
+
+- `U1`, `U2`, `U5` = 74HC165, `U3`, `U4`, `U6` = 74HC595 (SOIC-16)
+- `U10` = PY32F002A (TSSOP-20), `J4` = SWD header
+- `R`/`C` = 0805 SMD
+
+Nets are assigned from the schematic; the board is **not routed yet** (321
+unconnected items = the ratsnest). DRC is clean apart from those unconnected
+items.
+
+## Open
+
+- Route the board (2-layer is enough).
+- SWD header is in the middle of the back; move it to an edge if the board will
+  be mounted with no back access.
+- Add a fixed I²C address scheme when a second strip is built.
