@@ -39,14 +39,44 @@ Two per module (IN + OUT), wired 1:1 — the daisy chain is a pass-through.
 
 | Pin | Net | Notes |
 |---|---|---|
-| 1 | GND | |
-| 2 | +3V3 | 2 A/contact; do not exceed ~1 A per contact on LED loads |
-| 3 | SDA | |
-| 4 | SCL | |
-| 5 | IRQ | open-drain, shared per bus; unused/reserved on `I2C-B` |
+| 1 | GND | pin 1, square pad + silk "1" |
+| 2 | +3V3_BUS | 2 A/contact; do not exceed ~1 A per contact on LED loads |
+| 3 | IRQ | open-drain, shared per bus; two pins away from the clock |
+| 4 | SDA | |
+| 5 | SCL | 400–800 kHz on `I2C-A` |
 
-IRQ is what converts polling latency into event latency: bridge asserts,
-brain reads immediately, no poll interval.
+This order is fixed and is the same on the brain and on every module. IRQ sits
+next to the power pair (the loudest loop) and two pins away from the clock, so
+the edge-sensitive interrupt sees the least SCL coupling. IRQ is what converts
+polling latency into event latency: bridge asserts, brain reads immediately, no
+poll interval.
+
+Net names: the cable rail is `+3V3_BUS` everywhere. The brain names the lines
+`I2C_A_SDA/SCL/IRQ` and `I2C_B_SDA/SCL/IRQ`; a module only ever sees
+`I2C_SDA/SCL/IRQ` (it does not know which bus it is on).
+
+## Bus protection
+
+The chain shares fate: one shorted module or mis-crimped harness can take down
+everything behind it. So protection is per connector, on both sides.
+
+| Where | Parts | Job |
+|---|---|---|
+| Every module | `USBLC6-4SC6` 4-line ESD array on SDA/SCL/IRQ at the connector | cable ESD / hot-plug clamp |
+| Every module | 0.5 A polyfuse on the **module's own** +3V3 tap (bus rail passes J2→J3 untouched) | a dead module cannot brown out the chain |
+| Every module | 100 Ω series R between the bus nets and the bridge pins | limits fault current into the PY32, keeps VOL in spec (220 Ω would put 0.6 V on the bus), pass-through stays direct |
+| Brain | 1.2 k pull-ups on SDA, SCL, IRQ per bus (only here) | bus bias, 100 pF–400 pF rise time |
+| Brain | ESD array per connector + 1 A polyfuse between the DevKitC 3V3 pin and `+3V3_BUS` | protects the LDO and the ESP32 pins |
+| Brain | no series R | the master drives the bus directly; a series R would eat VOL margin |
+
+Adding series R on the module tap (not the through-path) is what makes this
+work: the next module still sees a direct, low-capacitance bus, while a short
+in this module or its cable is limited to the bridge's own pin current.
+
+Power budget: the DevKitC 3V3 pin (AMS1117, 1 A rated, thermally lower) feeds
+the whole chain through the brain fuse. One `track_strip` is ~120 mA, so ~4–6
+strips are realistic before the rail needs its own supply. `+3V3` on the cable
+is a convenience rail, not a power distribution network.
 
 ## Module classes
 
@@ -114,7 +144,11 @@ jitter on `I2C-A`.
 - Assign a fixed I²C address per module (UID now; a 2–3 pin strap is the cheap
   option if two identical strips must share a bus without a UID scan).
 - `track_strip` bridge conversion is done (symbol + footprint vendored,
-  `SPI_CS` split, 100 × 100 mm board generated). Next: route the board.
-- Reference "smart module" schematic (bridge + connector + one I/O block)
-  before per-module boards.
+  `SPI_CS` split, 100 × 100 mm board generated, bus protection fitted).
+  Next: route the board.
+- Brain I²C front end is done (`v2/brain/esp32/uone.kicad_sch`): two connectors,
+  1.2 k pull-ups, ESD arrays, 1 A bus fuse. The old SPI / `PUSH8` sheet is still
+  in that schematic and is obsolete under v2.
+- Reference "smart module" schematic (bridge + connector + protection block +
+  one I/O block) before per-module boards — copy the block from `track_strip`.
 - Confirm 12→16-bit DAC footprint compatibility (`MCP4922` → `DAC8565`).

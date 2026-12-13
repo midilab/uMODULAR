@@ -34,30 +34,46 @@ events + LED targets over I²C. Nothing on the strip talks to the brain's SPI.
 | 3 | PA14 | SWCLK | programming |
 | 5 | PB6 | BOOT0 | 10k to GND |
 | 6 | PA6 | SPI_MISO | 165 chain Q7 |
-| 7 | PA5 | I2C_IRQ | open-drain event line |
+| 7 | PA5 | IRQ_MCU | open-drain event line (100 R to `I2C_IRQ`) |
 | 10 | NRST | NRST | 10k up, 100n to GND |
 | 11 | PA0 | SPI_CS_BTN | 165 SH/LD |
 | 12 | PA1 | SPI_CLOCK | both chains |
-| 13 | PA2 | I2C_SDA | |
-| 14 | PA3 | I2C_SCL | |
+| 13 | PA2 | SDA_MCU | via 100 R to `I2C_SDA` |
+| 14 | PA3 | SCL_MCU | via 100 R to `I2C_SCL` |
 | 15 | PA4 | SPI_CS_LED | 595 RCLK |
 | 16 | PA7 | SPI_MOSI | 595 SER |
-| 20 | VCC | +3V3 | |
+| 20 | VCC | +3V3 | module rail, fed from `+3V3_BUS` through F1 |
 
 Spare: PB3, PF0, PF1, PB0, PB1, PB2. No address strap yet — firmware uses the
 chip UID or a per-strip assignment.
 
 ### Bus
 
-`J2` / `J3` are 5-pin JST-PH 2.0 mm, wired 1:1 (pass-through):
+`J2` / `J3` are 5-pin JST-PH 2.0 mm, wired 1:1 (pass-through). This pin order is
+the standard for every uMODULAR module and for the brain:
 
-| Pin | Net |
-|---|---|
-| 1 | GND |
-| 2 | +3V3 |
-| 3 | I2C_SDA |
-| 4 | I2C_SCL |
-| 5 | I2C_IRQ |
+| Pin | Net | Notes |
+|---|---|---|
+| 1 | GND | square pad, silk "1" at both connectors |
+| 2 | +3V3_BUS | passes J2→J3 untouched; the module taps it through `F1` |
+| 3 | I2C_IRQ | two pins away from the clock |
+| 4 | I2C_SDA | |
+| 5 | I2C_SCL | |
+
+### Bus protection
+
+Fitted on the module so a fault stays on the module:
+
+- `D25` `USBLC6-4SC6` — 4-line ESD array on SDA/SCL/IRQ at the connector
+  (one part covers both J2 and J3; the pass-through is the same net).
+- `F1` 0.5 A polyfuse — from `+3V3_BUS` to the module's own `+3V3` rail. The bus
+  rail itself is not fused in-line, so a dead strip cannot brown out the chain.
+- `R62`–`R64` 100 Ω — between the bus nets and U10's `SDA_MCU`/`SCL_MCU`/
+  `IRQ_MCU`, limiting fault current into the bridge. They sit on the tap, not in
+  the through-path, so the next module still sees the direct bus. 100 Ω keeps
+  the low-level at ~0.32 V; 220 Ω would push it to ~0.6 V and eat the I²C VOL
+  margin.
+- Pull-ups are **not** on the module; the brain owns them (1.2 k per line).
 
 ## PCB
 
@@ -103,7 +119,7 @@ which may be built either way:
 
 | Variant | Pads | Position | Notes |
 |---|---|---|---|
-| 3 mm THT | 1.8/0.9 mm, 2.54 pitch, pad 1 square = cathode | 5.08 mm above key centre | inside the Cherry MX LED bore (aciduino position); hand-solder |
+| 3 mm THT | 1.8/0.9 mm, 2.54 pitch, pad 1 square = cathode, silk cathode bar | 5.08 mm above key centre | inside the Cherry MX LED bore (aciduino position); hand-solder |
 | 0805 SMD | 0.975 × 1.4 mm, cathode bar on silk | 7.8 mm above key centre | just above the switch base, inside the key footprint; 1.1 mm copper gap to the THT pads, 0.3 mm to the switch base; pick-and-place |
 
 Both the switch and the LED footprint are placed **rotated 180°**: the LED
@@ -137,6 +153,9 @@ file, so either population works without extra routing. Populate one, not both.
 - `U1`, `U2`, `U5` = 74HC165, `U3`, `U4`, `U6` = 74HC595 (SOIC-16)
 - `U10` = PY32F002A (TSSOP-20), `J4` = SWD header
 - `R`/`C` = 0805 SMD
+- `F1` polyfuse (1206), `D25` ESD array (SOT-23-6), `R62`–`R64` 100 R — the bus
+  protection block, next to `J2` in the free strip above key row 1
+- silk `1` at pin 1 of `J2` and `J3` (GND) so a harness cannot be crimped backwards
 
 Placement is grouped by shift-chain segment so routing is short and crossing-free:
 
