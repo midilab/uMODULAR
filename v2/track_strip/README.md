@@ -185,8 +185,8 @@ file, so either population works without extra routing. Populate one, not both.
 - `U1`, `U2`, `U5` = 74HC165, `U3`, `U4`, `U6` = 74HC595 (SOIC-16)
 - `U10` = PY32F003 (TSSOP-20, pinout F1), `J4` = SWD header
 - `R`/`C` = 0805 SMD
-- `F1` polyfuse (1206), `D25` ESD array (SOT-23-6), `R62`–`R64` 100 R — the bus
-  protection block, next to `J2` in the free strip above key row 1
+- `F1` polyfuse (1206), `D25` ESD array (SOT-23-6) — the protection block, in
+  the free strip above key row 1
 - silk `1` at pin 1 of `J2` and `J3` (GND) so a harness cannot be crimped backwards
 
 Placement is grouped by shift-chain segment so routing is short and crossing-free:
@@ -198,10 +198,26 @@ Placement is grouped by shift-chain segment so routing is short and crossing-fre
 - each key's **LED series resistor** is in the gap above the key, each
   **button pull-up** in the gap below it — both land straight on the pad they
   serve, so the back layer is a set of short vertical runs
-- one decoupling cap per IC, and U10's NRST/BOOT0/MISO-chain parts in one
-  column next to U10
-- `J2`/`J3` keep the top-right bus position; `J4` sits on the bottom edge, in
-  the gap between the `R16` and `R17` pull-ups (the 1x05 body needs the room)
+- one decoupling cap per IC
+
+### External-interface cluster (top-right)
+
+The free cell at the top-right corner holds every external-interface part, so
+the strict I²C link, its protection and the service port stay in one place:
+
+- `J2` (bus in) and `J3` (bus out) side by side on the top edge
+- `U10` directly below them, `J4` (SWD) on the right edge under `J3`
+- `C8` (decoupling), `C7`/`R60` (NRST), `R61` (BOOT0) packed around `U10`
+- `R62`–`R64` (100 R bus taps) between the connectors and `U10`
+
+This is what keeps `SDA_MCU`/`SCL_MCU` at 3.0 mm and 9.2 mm and `NRST`/`SWDIO`/
+`SWCLK` at 13/26/18 mm of ratsnest. The cost is on the shift chains, which are
+long nets anyway; total ratsnest still fell ~7 % versus a centre-placed bridge.
+
+The MISO chain pull-ups (`R1`, `R9`, `R11`, `R36`, `R38`) stay in the
+`COLX[2]` column gap. They belong to `U1`/`U2`/`U5`, not to `U10`, so
+`SPI_MISO` is the one net that got longer (+64 mm) now that the bridge moved
+away from that column.
 
 Nets are assigned from the schematic; the board is **not routed yet** (331
 unconnected items = the ratsnest). DRC is clean apart from those unconnected
