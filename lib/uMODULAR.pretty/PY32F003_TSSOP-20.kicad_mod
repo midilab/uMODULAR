@@ -1,4 +1,4 @@
-(footprint "PY32F002A_TSSOP-20"
+(footprint "PY32F003_TSSOP-20"
 	(version 20260206)
 	(generator "kicad-footprint-generator")
 	(layer "F.Cu")
@@ -14,7 +14,7 @@
 			)
 		)
 	)
-	(property "Value" "PY32F002A"
+	(property "Value" "PY32F003"
 		(at 0 4.2 0)
 		(layer "F.Fab")
 		(effects

@@ -1,7 +1,7 @@
 # TRACK_STRIP — 24 buttons + 24 LEDs
 
 One v2 strip: `CTRL_STRIP (LED8 + PUSH8)` and `MAIN_STRIP (PUSH16 + LED16)`
-built from the sheets in `lib/`, behind a single `PY32F002A` bridge.
+built from the sheets in `lib/`, behind a single `PY32F003` bridge.
 
 ## Files
 
@@ -13,7 +13,7 @@ built from the sheets in `lib/`, behind a single `PY32F002A` bridge.
 
 ## Architecture
 
-The strip is a **bus node**, not a SPI peripheral. `U10` (PY32F002A) is the
+The strip is a **bus node**, not a SPI peripheral. `U10` (PY32F003) is the
 only thing the brain talks to:
 
 ```
@@ -29,23 +29,26 @@ events + LED targets over I²C. Nothing on the strip talks to the brain's SPI.
 
 | Pin | Port | Net | Use |
 |---|---|---|---|
-| 1 | VSS | GND | |
-| 2 | PA13 | SWDIO | programming |
-| 3 | PA14 | SWCLK | programming |
-| 5 | PB6 | BOOT0 | 10k to GND |
-| 6 | PA6 | SPI_MISO | 165 chain Q7 |
-| 7 | PA5 | IRQ_MCU | open-drain event line (100 R to `I2C_IRQ`) |
-| 10 | NRST | NRST | 10k up, 100n to GND |
-| 11 | PA0 | SPI_CS_BTN | 165 SH/LD |
-| 12 | PA1 | SPI_CLOCK | both chains |
-| 13 | PA2 | SDA_MCU | via 100 R to `I2C_SDA` |
-| 14 | PA3 | SCL_MCU | via 100 R to `I2C_SCL` |
-| 15 | PA4 | SPI_CS_LED | 595 RCLK |
-| 16 | PA7 | SPI_MOSI | 595 SER |
-| 20 | VCC | +3V3 | module rail, fed from `+3V3_BUS` through F1 |
+| 1 | PA2 | SDA_MCU | via 100 R to `I2C_SDA` |
+| 2 | PA3 | SCL_MCU | via 100 R to `I2C_SCL` |
+| 3 | PA4 | SPI_CS_LED | 595 RCLK |
+| 4 | PA5 | IRQ_MCU | open-drain event line (100 R to `I2C_IRQ`) |
+| 5 | PA6 | SPI_MISO | 165 chain Q7 |
+| 6 | PA7 | SPI_MOSI | 595 SER |
+| 7 | VSS | GND | |
+| 9 | VCC | +3V3 | module rail, fed from `+3V3_BUS` through F1 |
+| 10 | PA13 | SWDIO | programming |
+| 11 | PA14 | SWCLK | programming |
+| 15 | PF4 | BOOT0 | 10k to GND |
+| 18 | NRST | NRST | 10k up, 100n to GND |
+| 19 | PA0 | SPI_CS_BTN | 165 SH/LD |
+| 20 | PA1 | SPI_CLOCK | both chains |
 
-Spare: PB3, PF0, PF1, PB0, PB1, PB2. No address strap yet — firmware uses the
+Spare: PA12, PB5, PB6, PB7, PF0, PF1. No address strap yet — firmware uses the
 chip UID or a per-strip assignment.
+
+This is the `PY32F003F18P6TU` **pinout F1**. The F002A is not pin-compatible —
+every pin number moved and BOOT0 moved from PB6 to PF4.
 
 ### Bus
 
@@ -151,7 +154,7 @@ file, so either population works without extra routing. Populate one, not both.
 ### Back-side parts
 
 - `U1`, `U2`, `U5` = 74HC165, `U3`, `U4`, `U6` = 74HC595 (SOIC-16)
-- `U10` = PY32F002A (TSSOP-20), `J4` = SWD header
+- `U10` = PY32F003 (TSSOP-20, pinout F1), `J4` = SWD header
 - `R`/`C` = 0805 SMD
 - `F1` polyfuse (1206), `D25` ESD array (SOT-23-6), `R62`–`R64` 100 R — the bus
   protection block, next to `J2` in the free strip above key row 1

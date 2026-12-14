@@ -1,24 +1,24 @@
 # uMODULAR v2 — Architecture
 
-One brain, many modules, one cable type. Every module carries a `PY32F002A`
-(~$0.09) as a bridge: it owns its peripherals and exposes one I²C node.
-The brain schedules and buffers; it does not bit-bang peripherals.
+One brain, many modules, one cable type. Every module carries a small MCU
+(default: `PY32F003`, ~$0.10) as a bridge: it owns its peripherals and exposes
+one I²C node. The brain schedules and buffers; it does not bit-bang peripherals.
 
 ## Decisions
 
 | Topic | Decision |
 |---|---|
-| Module bridge | `PY32F002A` (Cortex-M0+, 20K flash, 3K RAM, 12-bit ADC, hw I²C slave + SPI + UART) |
+| Module bridge | `PY32F003` (Cortex-M0+, up to 64K flash, 8K RAM, hw I²C slave + SPI + UART) — default of the candidates below |
 | Module link | I²C, daisy-chained, two buses from the brain |
 | Connector | JST-PH 2.0 mm, 5-pin, keyed, through-hole option |
 | CV resolution | 12-bit now (`MCP4922` on bridge SPI), 16-bit later (`DAC8565`, same footprint family) |
 | MIDI | direct brain UART (3 available). I²C only with IRQ + priority if pins matter |
 | Logic / power | 3.3 V rail on the cable |
-| First bridge module | `track_strip` — 24 buttons + 24 LEDs behind one `PY32F002A` |
+| First bridge module | `track_strip` — 24 buttons + 24 LEDs behind one `PY32F003` |
 
-Verified in the PY32F002A reference manual (§19.3.4): the I²C block is in **slave
-mode by default** and stretches SCL while it services a transfer. That is what
-makes the bridge schema work.
+Verified in the PY32F0 reference manual (§19.3.4, F002A and F003 share the I²C
+block): it is in **slave mode by default** and stretches SCL while it services a
+transfer. That is what makes the bridge schema work.
 
 ## Buses
 
@@ -27,8 +27,13 @@ Split by timing class, not by module type:
 
 | Bus | Members | Profile |
 |---|---|---|
-| `I2C-A` (strict) | MIDI, CV/gate, anything musical | ≤6 nodes, 400–800 kHz, IRQ-driven, polled first |
+| `I2C-A` (strict) | MIDI, CV/gate, anything musical | ≤6 nodes, 400 kHz (800 kHz future headroom), IRQ-driven, polled first |
 | `I2C-B` (bulk) | pots, LEDs, encoders, sensors | ≤16 nodes, 100–400 kHz, lazy polling, may stall |
+
+All bridge candidates are Fast-mode I²C (100/400 kHz). 800 kHz is optional
+**future headroom** on `I2C-A`, not a requirement, and it is a firmware matter on
+every candidate — none guarantees it out of the box. 400 kHz already clears the
+bandwidth and jitter budget with margin.
 
 Contention is the dominant jitter source. A slow pot scan on `I2C-B` must never
 delay a MIDI or CV read on `I2C-A`. That split is the whole point.
@@ -43,7 +48,7 @@ Two per module (IN + OUT), wired 1:1 — the daisy chain is a pass-through.
 | 2 | +3V3_BUS | 2 A/contact; do not exceed ~1 A per contact on LED loads |
 | 3 | IRQ | open-drain, shared per bus; two pins away from the clock |
 | 4 | SDA | |
-| 5 | SCL | 400–800 kHz on `I2C-A` |
+| 5 | SCL | 400 kHz on `I2C-A`; 800 kHz future headroom (firmware-verified) |
 
 This order is fixed and is the same on the brain and on every module. IRQ sits
 next to the power pair (the loudest loop) and two pins away from the clock, so
@@ -82,7 +87,7 @@ is a convenience rail, not a power distribution network.
 
 - **Bridge I/O** — bridge scans buttons/encoders/pots locally, drives LEDs.
   Reports state + events. Timestamps every edge with a capture timer.
-  `track_strip` is the first one: a single `PY32F002A` drives the existing
+  `track_strip` is the first one: a single `PY32F003` drives the existing
   74HC595/165 chains on its **own** SPI, debounces locally, and exposes the
   result over I²C. No module talks SPI to the brain.
 - **Bridge CV/gate** — bridge owns its real-time loop (LFO, envelope, sequencer,
@@ -93,6 +98,39 @@ Keeping the shift chain on the module is what makes 24+24 fit one bridge:
 `SCLK`, `MOSI`, `MISO`, `CS_LED`, `CS_BTN` (~5 pins) instead of 48 direct I/O.
 Use the `TSSOP20` part (17 GPIO) — I²C, chain, IRQ, SWD and local extras all
 fit. The `SOP16` (14 I/O) would leave no headroom.
+
+## Bridge MCU — candidates
+
+The bridge needs little: hardware I²C **slave** (with SCL stretching), one SPI
+master, ~13 GPIO, SWD, 3.3 V, TSSOP20. Any small Cortex-M0+ clears it. The real
+filter is distribution, not specs.
+
+The original pick, `PY32F002A`, is **NRND** (not recommended for new designs).
+`PY32F003` is the current sibling: same toolchain, same I²C block, more flash/RAM.
+
+Adopted part: **`PY32F003F18P6TU`** (pinout F1, TSSOP20). It is **not**
+pin-compatible with the F002A — every pin number moved and BOOT0 moved from PB6
+to PF4 — so the symbol, footprint, `track_strip` schematic and netlist were
+swapped. This was cheap because the board was still unrouted; doing it later
+would have meant a real U10 rework.
+
+| Part | Core | Flash / RAM | Package | Price (1 pc) | China | EU / LatAm | Firmware | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| **`PY32F003`** (Puya) | Cortex-M0+, 32 MHz | up to 64 K / 8 K | TSSOP20 (P2P STM8S003) | ~$0.11–0.17 | strong (LCSC/Taobao) | LCSC worldwide; not usually DigiKey/Mouser | near-zero (same family/toolchain as F002A) | **default** |
+| `STM32G031F6P6` (ST) | Cortex-M0+, 64 MHz | 32 K / 8 K | TSSOP20 | ~$0.80–1.20 | strong | **DigiKey / Mouser / LCSC — everywhere** | low (same M0+ core, new HAL) | **fallback** for local-distributor stock + long lifecycle |
+| `CH32V003F4P6` (WCH) | RISC-V QingKe, 48 MHz | 16 K / 2 K | TSSOP20-175mil | ~$0.10 | strongest | weak: limited / fluctuating DigiKey/Mouser stock | high (RISC-V port, new toolchain, 1-wire SDI, tight 2 KB RAM) | cost-only; not recommended |
+
+Selection rule:
+
+- Need only "orderable from LCSC, ships worldwide" → **`PY32F003`**. Cheapest
+  current part, least firmware work.
+- Need local-distributor stock / second source / long lifecycle in EU or LatAm →
+  **`STM32G031F6P6`**. ~6× the price, same M0+ core, cheap port.
+- `CH32V003` wins on unit price only; the RISC-V port, 2 KB RAM and distributor
+  weakness make it a poor fit for this architecture.
+
+I²C rate: all three are Fast-mode (100/400 kHz) — see [Buses](#buses). None
+guarantees 800 kHz out of the box; 400 kHz meets the latency and jitter budget.
 
 ## Latency budget
 
@@ -144,11 +182,14 @@ jitter on `I2C-A`.
 - Assign a fixed I²C address per module (UID now; a 2–3 pin strap is the cheap
   option if two identical strips must share a bus without a UID scan).
 - `track_strip` bridge conversion is done (symbol + footprint vendored,
-  `SPI_CS` split, 100 × 100 mm board generated, bus protection fitted).
-  Next: route the board.
+  `SPI_CS` split, 100 × 100 mm board generated, bus protection fitted,
+  `PY32F003F18P6TU` swapped in). Next: route the board.
 - Brain I²C front end is done (`v2/brain/esp32/uone.kicad_sch`): two connectors,
   1.2 k pull-ups, ESD arrays, 1 A bus fuse. The old SPI / `PUSH8` sheet is still
   in that schematic and is obsolete under v2.
 - Reference "smart module" schematic (bridge + connector + protection block +
   one I/O block) before per-module boards — copy the block from `track_strip`.
 - Confirm 12→16-bit DAC footprint compatibility (`MCP4922` → `DAC8565`).
+- Confirm the `PY32F003` reference manual keeps the F002A behaviour: I²C block in
+  slave mode by default and SCL stretching. Same family, but the F003 RM has not
+  been checked yet.

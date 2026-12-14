@@ -10,7 +10,7 @@
 		(company "midilab")
 	)
 	(lib_symbols
-		(symbol "uMODULAR:PY32F002A"
+		(symbol "uMODULAR:PY32F003"
 			(pin_names
 				(offset 1.016)
 			)
@@ -29,7 +29,7 @@
 					)
 				)
 			)
-			(property "Value" "PY32F002A"
+			(property "Value" "PY32F003"
 				(at 0 -15.24 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -39,7 +39,7 @@
 					)
 				)
 			)
-			(property "Footprint" "uMODULAR:PY32F002A_TSSOP-20"
+			(property "Footprint" "uMODULAR:PY32F003_TSSOP-20"
 				(at 0 0 0)
 				(hide yes)
 				(effects
@@ -48,7 +48,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "PY32F002A Datasheet V0.2"
+			(property "Datasheet" "PY32F003 Datasheet V1.9"
 				(at 0 0 0)
 				(hide yes)
 				(effects
@@ -57,7 +57,7 @@
 					)
 				)
 			)
-			(property "Description" "32-bit ARM Cortex-M0+ MCU, 24 MHz, 20 KB flash, 3 KB SRAM, TSSOP20"
+			(property "Description" "32-bit ARM Cortex-M0+ MCU, 32 MHz, up to 64 KB flash, 8 KB SRAM, TSSOP20 (pinout F1)"
 				(at 0 0 0)
 				(hide yes)
 				(effects
@@ -66,7 +66,7 @@
 					)
 				)
 			)
-			(symbol "PY32F002A_0_1"
+			(symbol "PY32F003_0_1"
 				(rectangle
 					(start -7.62 13.97)
 					(end 7.62 -13.97)
@@ -79,7 +79,7 @@
 					)
 				)
 			)
-			(symbol "PY32F002A_1_1"
+			(symbol "PY32F003_1_1"
 				(pin power_in line
 					(at -12.7 11.43 0)
 					(length 5.08)
@@ -90,7 +90,7 @@
 							)
 						)
 					)
-					(number "1"
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -108,7 +108,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -126,7 +126,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "11"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -137,14 +137,14 @@
 				(pin bidirectional line
 					(at -12.7 3.81 0)
 					(length 5.08)
-					(name "PB3"
+					(name "PA12"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "4"
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -155,14 +155,14 @@
 				(pin input line
 					(at -12.7 1.27 0)
 					(length 5.08)
-					(name "PB6/BOOT0"
+					(name "PF4/BOOT0"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "5"
+					(number "15"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -180,7 +180,7 @@
 							)
 						)
 					)
-					(number "6"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -198,7 +198,7 @@
 							)
 						)
 					)
-					(number "7"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -216,7 +216,7 @@
 							)
 						)
 					)
-					(number "8"
+					(number "16"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -234,7 +234,7 @@
 							)
 						)
 					)
-					(number "9"
+					(number "17"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -252,7 +252,7 @@
 							)
 						)
 					)
-					(number "10"
+					(number "18"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -270,7 +270,7 @@
 							)
 						)
 					)
-					(number "20"
+					(number "9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -281,14 +281,14 @@
 				(pin bidirectional line
 					(at 12.7 8.89 180)
 					(length 5.08)
-					(name "PB1"
+					(name "PB7"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "19"
+					(number "14"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -299,14 +299,14 @@
 				(pin bidirectional line
 					(at 12.7 6.35 180)
 					(length 5.08)
-					(name "PB2"
+					(name "PB6"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "18"
+					(number "13"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -317,14 +317,14 @@
 				(pin bidirectional line
 					(at 12.7 3.81 180)
 					(length 5.08)
-					(name "PB0"
+					(name "PB5"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "17"
+					(number "12"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -342,7 +342,7 @@
 							)
 						)
 					)
-					(number "16"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -360,7 +360,7 @@
 							)
 						)
 					)
-					(number "15"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -378,7 +378,7 @@
 							)
 						)
 					)
-					(number "14"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -396,7 +396,7 @@
 							)
 						)
 					)
-					(number "13"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -414,7 +414,7 @@
 							)
 						)
 					)
-					(number "12"
+					(number "20"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -432,7 +432,7 @@
 							)
 						)
 					)
-					(number "11"
+					(number "19"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3046,7 +3046,7 @@
 		)
 		(uuid "0b3e8044-706e-4df3-93e4-7de182bf2c80")
 	)
-	(text "U10 (PY32F002A) is the strip's only bus node. It drives both shift chains on its own SPI:\nMOSI: U10 PA7 -> CTRL_STRIP (LED8) -> MAIN_STRIP (LED16) -> SPI_MOSI_OUT (unused)\nMISO: U10 PA6 <- SPI_MISO <- MAIN_STRIP (PUSH16) <- CTRL_STRIP (PUSH8) <- SPI_MISO_IN (unused)\nCS_LED = PA4 (595 RCLK), CS_BTN = PA0 (165 SH/LD). SCK = PA1. 3.3V logic rail."
+	(text "U10 (PY32F003, pinout F1) is the strip's only bus node. It drives both shift chains on its own SPI:\nMOSI: U10 PA7 (6) -> CTRL_STRIP (LED8) -> MAIN_STRIP (LED16) -> SPI_MOSI_OUT (unused)\nMISO: U10 PA6 (5) <- SPI_MISO <- MAIN_STRIP (PUSH16) <- CTRL_STRIP (PUSH8) <- SPI_MISO_IN (unused)\nCS_LED = PA4 (3, 595 RCLK), CS_BTN = PA0 (19, 165 SH/LD). SCK = PA1 (20). 3.3V logic rail."
 		(at 20.32 258 0)
 		(effects
 			(font
@@ -4108,7 +4108,7 @@
 		)
 	)
 	(symbol
-		(lib_id "uMODULAR:PY32F002A")
+		(lib_id "uMODULAR:PY32F003")
 		(at 152.4 160.02 0)
 		(unit 1)
 		(in_bom yes)
@@ -4123,7 +4123,7 @@
 				)
 			)
 		)
-		(property "Value" "PY32F002A"
+		(property "Value" "PY32F003"
 			(at 152.4 162.56 0)
 			(effects
 				(font
@@ -4131,7 +4131,7 @@
 				)
 			)
 		)
-		(property "Footprint" "uMODULAR:PY32F002A_TSSOP-20"
+		(property "Footprint" "uMODULAR:PY32F003_TSSOP-20"
 			(at 152.4 160.02 0)
 			(hide yes)
 			(effects

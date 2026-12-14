@@ -2,7 +2,7 @@
 	(version 20251024)
 	(generator "kicad_symbol_editor")
 	(generator_version "10.0")
-	(symbol "PY32F002A"
+	(symbol "PY32F003"
 		(pin_names
 			(offset 1.016)
 		)
@@ -21,7 +21,7 @@
 				)
 			)
 		)
-		(property "Value" "PY32F002A"
+		(property "Value" "PY32F003"
 			(at 0 -15.24 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31,7 +31,7 @@
 				)
 			)
 		)
-		(property "Footprint" "uMODULAR:PY32F002A_TSSOP-20"
+		(property "Footprint" "uMODULAR:PY32F003_TSSOP-20"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -40,7 +40,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "PY32F002A Datasheet V0.2"
+		(property "Datasheet" "PY32F003 Datasheet V1.9"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -49,7 +49,7 @@
 				)
 			)
 		)
-		(property "Description" "32-bit ARM Cortex-M0+ MCU, 24 MHz, 20 KB flash, 3 KB SRAM, TSSOP20"
+		(property "Description" "32-bit ARM Cortex-M0+ MCU, 32 MHz, up to 64 KB flash, 8 KB SRAM, TSSOP20 (pinout F1)"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -58,7 +58,7 @@
 				)
 			)
 		)
-		(symbol "PY32F002A_0_1"
+		(symbol "PY32F003_0_1"
 			(rectangle
 				(start -7.62 13.97)
 				(end 7.62 -13.97)
@@ -71,7 +71,7 @@
 				)
 			)
 		)
-		(symbol "PY32F002A_1_1"
+		(symbol "PY32F003_1_1"
 			(pin power_in line
 				(at -12.7 11.43 0)
 				(length 5.08)
@@ -82,7 +82,7 @@
 						)
 					)
 				)
-				(number "1"
+				(number "7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -100,7 +100,7 @@
 						)
 					)
 				)
-				(number "2"
+				(number "10"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -118,7 +118,7 @@
 						)
 					)
 				)
-				(number "3"
+				(number "11"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -129,14 +129,14 @@
 			(pin bidirectional line
 				(at -12.7 3.81 0)
 				(length 5.08)
-				(name "PB3"
+				(name "PA12"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "4"
+				(number "8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -147,14 +147,14 @@
 			(pin input line
 				(at -12.7 1.27 0)
 				(length 5.08)
-				(name "PB6/BOOT0"
+				(name "PF4/BOOT0"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "5"
+				(number "15"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -172,7 +172,7 @@
 						)
 					)
 				)
-				(number "6"
+				(number "5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -190,7 +190,7 @@
 						)
 					)
 				)
-				(number "7"
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -208,7 +208,7 @@
 						)
 					)
 				)
-				(number "8"
+				(number "16"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -226,7 +226,7 @@
 						)
 					)
 				)
-				(number "9"
+				(number "17"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -244,7 +244,7 @@
 						)
 					)
 				)
-				(number "10"
+				(number "18"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -262,7 +262,7 @@
 						)
 					)
 				)
-				(number "20"
+				(number "9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -273,14 +273,14 @@
 			(pin bidirectional line
 				(at 12.7 8.89 180)
 				(length 5.08)
-				(name "PB1"
+				(name "PB7"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "19"
+				(number "14"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -291,14 +291,14 @@
 			(pin bidirectional line
 				(at 12.7 6.35 180)
 				(length 5.08)
-				(name "PB2"
+				(name "PB6"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "18"
+				(number "13"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -309,14 +309,14 @@
 			(pin bidirectional line
 				(at 12.7 3.81 180)
 				(length 5.08)
-				(name "PB0"
+				(name "PB5"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "17"
+				(number "12"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -334,7 +334,7 @@
 						)
 					)
 				)
-				(number "16"
+				(number "6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -352,7 +352,7 @@
 						)
 					)
 				)
-				(number "15"
+				(number "3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -370,7 +370,7 @@
 						)
 					)
 				)
-				(number "14"
+				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -388,7 +388,7 @@
 						)
 					)
 				)
-				(number "13"
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -406,7 +406,7 @@
 						)
 					)
 				)
-				(number "12"
+				(number "20"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -424,7 +424,7 @@
 						)
 					)
 				)
-				(number "11"
+				(number "19"
 					(effects
 						(font
 							(size 1.27 1.27)
