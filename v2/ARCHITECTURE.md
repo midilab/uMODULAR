@@ -132,6 +132,43 @@ Selection rule:
 I²C rate: all three are Fast-mode (100/400 kHz) — see [Buses](#buses). None
 guarantees 800 kHz out of the box; 400 kHz meets the latency and jitter budget.
 
+## Programming and debug
+
+Every module carries the same **1x05 SWD header**: `1 SWDIO, 2 SWCLK, 3 GND,
+4 +3V3, 5 NRST` (`J4` on `track_strip`).
+
+Rules that come out of that, and apply to every module:
+
+- **No BOOT0 on the header.** The factory ISP bootloader needs a UART on
+  `PA2`/`PA3` (or `PA9`/`PA10`/`PA14`/`PA15`). On `PY32F003` pinout F1 `PA2`/`PA3`
+  are the I²C pins, so ISP is **unreachable** on a bridge as built. A BOOT0 pin
+  would therefore buy nothing and only add a way to boot a module into system
+  memory by accident — a dead module on the bench. BOOT0 stays 10k to GND.
+- **NRST must be on the header.** With no ISP, connect-under-reset is the only
+  recovery path for a bridge that hangs before it brings SWD up, or whose
+  watchdog resets the core faster than a debugger can attach.
+- **Never remap `PA13`/`PA14` to GPIO in firmware.** That kills SWD with no ISP
+  fallback, leaving a module that needs the chip reworked to reflash.
+- **`+3V3` on the header is the rail *after* the module polyfuse.** Use it as
+  VTref (sense only). Never let a programmer drive 3V3 into it: that back-feeds
+  the bus through the fuse.
+
+Toolchain, best option first:
+
+| Tool | Notes |
+|---|---|
+| `pyocd` + Puya DFP | `-t py32f003x8` for the 64 K/8 K part. The Puya DFP is not in the CMSIS index, so install it by hand. |
+| Puya-patched OpenOCD 0.12 | vendor build, ships in Puya's `PY32_GCC` |
+| `probe-rs` | built-in PY32 target support |
+| J-Link | works, but needs Puya's `JLinkDevices`; stock SEGGER has no PY32 |
+
+`ST-LINK` is not supported. Cheap DAPLink clones work; the `Unexpected ACK
+value (5)` reports are usually an under-powered probe, not a chip fault.
+
+**Not yet verified on silicon:** the probe path above is researched, not
+proven. Before trusting it, flash a real `PY32F003` with `pyocd` and confirm
+connect-under-reset on `J4` actually recovers a hung image.
+
 ## Latency budget
 
 Music rule: latency ≤5 ms is fine; **jitter** is the enemy. Target <1–2 ms
@@ -190,3 +227,6 @@ jitter on `I2C-A`.
 - Reference "smart module" schematic (bridge + connector + protection block +
   one I/O block) before per-module boards — copy the block from `track_strip`.
 - Confirm 12→16-bit DAC footprint compatibility (`MCP4922` → `DAC8565`).
+- Prove the programming path on real silicon: flash a `PY32F003` with `pyocd`
+  and confirm connect-under-reset via `J4.5` rescues a hung image. The toolchain
+  in [Programming and debug](#programming-and-debug) is researched, not tested.

@@ -40,7 +40,7 @@ events + LED targets over I²C. Nothing on the strip talks to the brain's SPI.
 | 10 | PA13 | SWDIO | programming |
 | 11 | PA14 | SWCLK | programming |
 | 15 | PF4 | BOOT0 | 10k to GND |
-| 18 | NRST | NRST | 10k up, 100n to GND |
+| 18 | NRST | NRST | 10k up, 100n to GND, on `J4.5` |
 | 19 | PA0 | SPI_CS_BTN | 165 SH/LD |
 | 20 | PA1 | SPI_CLOCK | both chains |
 
@@ -49,6 +49,35 @@ chip UID or a per-strip assignment.
 
 This is the `PY32F003F18P6TU` **pinout F1**. The F002A is not pin-compatible —
 every pin number moved and BOOT0 moved from PB6 to PF4.
+
+### Programming
+
+`J4` is the SWD header: `1 SWDIO, 2 SWCLK, 3 GND, 4 +3V3, 5 NRST`.
+
+`NRST` is on the header on purpose. It is the only way to do *connect under
+reset*, which is what recovers a bridge whose firmware hangs before it brings
+SWD up, or whose watchdog resets the core faster than a debugger can attach.
+
+The factory **ISP bootloader is not usable on this board**, so there is no other
+way in. It needs a UART on `PA2`/`PA3` (the alternative pairs
+`PA9`/`PA10`/`PA14`/`PA15` are either absent from pinout F1 or already used),
+and here `PA2`/`PA3` are the I²C lines behind 100 R. SWD is the only programming
+path, and `J4` carries it.
+
+| Tool | Transport | Notes |
+|---|---|---|
+| `pyocd` + Puya DFP | SWD via CMSIS-DAP or J-Link | `-t py32f003x8` (this part is 64 KB flash / 8 KB RAM). The Puya DFP is not in the CMSIS index, so it has to be installed by hand. |
+| Puya-patched OpenOCD 0.12 | SWD | vendor build ships in Puya's `PY32_GCC` package |
+| `probe-rs` | SWD | built-in PY32 target support |
+| J-Link | SWD | stock SEGGER support has no PY32; needs Puya's `JLinkDevices` installed |
+
+Not recommended: `ST-LINK` (no PY32 support), and `puyaisp` / `PY32IspTool`
+(ISP only — see above). Cheap DAPLink clones work, but a few report
+`Unexpected ACK value (5)`, which is usually the probe not being powered properly
+rather than a real fault.
+
+`J4.4` is `+3V3`, the rail *after* `F1`. Use it as VTref (sense only); do not let
+a programmer drive 3V3 into it, or it back-feeds the bus through the fuse.
 
 ### Bus
 
@@ -171,15 +200,18 @@ Placement is grouped by shift-chain segment so routing is short and crossing-fre
   serve, so the back layer is a set of short vertical runs
 - one decoupling cap per IC, and U10's NRST/BOOT0/MISO-chain parts in one
   column next to U10
-- `J2`/`J3` keep the top-right bus position, `J4` is on the bottom edge
+- `J2`/`J3` keep the top-right bus position; `J4` sits on the bottom edge, in
+  the gap between the `R16` and `R17` pull-ups (the 1x05 body needs the room)
 
-Nets are assigned from the schematic; the board is **not routed yet** (321
+Nets are assigned from the schematic; the board is **not routed yet** (331
 unconnected items = the ratsnest). DRC is clean apart from those unconnected
 items.
 
 ## Open
 
 - Route the board (2-layer is enough).
-- SWD header is in the middle of the back; move it to an edge if the board will
-  be mounted with no back access.
 - Add a fixed I²C address scheme when a second strip is built.
+- `J4` has no `BOOT0`, by design: ISP is unreachable on this board, so a BOOT0
+  pin would only add a way to boot a module into system memory by accident.
+  Firmware must not remap `PA13`/`PA14` to GPIO — reset-and-connect on `J4` is
+  the only recovery path.
