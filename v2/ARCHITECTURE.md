@@ -16,9 +16,9 @@ one I²C node. The brain schedules and buffers; it does not bit-bang peripherals
 | Logic / power | 3.3 V rail on the cable |
 | First bridge module | `track_strip` — 24 buttons + 24 LEDs behind one `PY32F003` |
 
-Verified in the PY32F0 reference manual (§19.3.4, F002A and F003 share the I²C
-block): it is in **slave mode by default** and stretches SCL while it services a
-transfer. That is what makes the bridge schema work.
+Verified in the PY32F003 datasheet (§2.14): the I²C block supports **slave mode**
+and **clock stretching** (optional in the shared F002A/F003 I²C IP, enabled for
+slave operation). That is what makes the bridge schema work.
 
 ## Buses
 
@@ -190,6 +190,3 @@ jitter on `I2C-A`.
 - Reference "smart module" schematic (bridge + connector + protection block +
   one I/O block) before per-module boards — copy the block from `track_strip`.
 - Confirm 12→16-bit DAC footprint compatibility (`MCP4922` → `DAC8565`).
-- Confirm the `PY32F003` reference manual keeps the F002A behaviour: I²C block in
-  slave mode by default and SCL stretching. Same family, but the F003 RM has not
-  been checked yet.
