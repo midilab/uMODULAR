@@ -169,6 +169,46 @@ value (5)` reports are usually an under-powered probe, not a chip fault.
 proven. Before trusting it, flash a real `PY32F003` with `pyocd` and confirm
 connect-under-reset on `J4` actually recovers a hung image.
 
+## Firmware protocol: uLink
+
+Brain and modules talk **uLink** (repo `uLink/`, spec in `uLink/PROTOCOL.md`).
+It is the contract any brain can implement, with or without uCtrl. In short:
+
+- **Self-describing parameters.** Every module exposes a table of 16-bit
+  parameters in typed groups (`PARAM_DESC`). The brain sets and gets them, and
+  bulk-sets ranges (24 LEDs in one 52-byte write).
+- **Events, not polling, on `I2C-A`.** Notifying parameters queue events
+  timestamped at the edge (100 µs ticks). A node holds IRQ low while its queue
+  is non-empty, so the line is level-triggered (HID-over-I²C style) and an edge
+  can't be lost. Reads carry a sequence ack, so a corrupted read is resent, not dropped.
+- **`LATCH` broadcast** (I²C general call). `LATCHED` parameters (CV, gates)
+  stage on `SET` and all change on one general-call write, across modules.
+- **Integrity.** SMBus PEC (CRC-8) on every frame. Frames are ≤ 72 bytes, so they
+  fit the default Wire buffers.
+- **Addressing (closes the open item).** No straps. A new module picks an
+  address from a 32-address dynamic pool by hashing its UID. The brain reads
+  IDENTIFY; two modules on one address merge on SDA and fail the PEC, so the
+  brain re-rolls them, then assigns a stable address keyed by UID. The module
+  persists it. Simulated: 16 random new modules enumerate in ~0.3 s; after that,
+  boot is a single scan.
+- **Field update without SWD.** A uLink bootloader on every module, reflashed by
+  the brain from SD card or UART (`.ulf` files, `uLink/tools/ulf.py`).
+
+### Bridge flash layout (`PY32F003x8`)
+
+| Region | Address | Notes |
+|---|---|---|
+| uLink bootloader | `0x08000000` | 4 KB target (8 KB if the measured Thumb size needs it), write-protected |
+| image header | `0x08001000` | 32 B header, area padded to 256 B for vector-table alignment |
+| app | `0x08001100` | link address of every module app; VTOR relocated |
+| node config | last page | persisted uLink address |
+
+Power-loss safety comes from the order of writes. `BEGIN` erases the header
+first and `COMMIT` writes it last, after an image CRC-32 check, so any
+interruption leaves a module that boots into its bootloader and can be flashed
+again. SWD + NRST on `J4` stay the factory and last-resort path, and every rule
+in [Programming and debug](#programming-and-debug) still applies.
+
 ## Latency budget
 
 Music rule: latency ≤5 ms is fine; **jitter** is the enemy. Target <1–2 ms
@@ -216,8 +256,14 @@ jitter on `I2C-A`.
 
 ## Open items
 
-- Assign a fixed I²C address per module (UID now; a 2–3 pin strap is the cheap
-  option if two identical strips must share a bus without a UID scan).
+- ~~Assign a fixed I²C address per module~~ → resolved by uLink UID addressing
+  (see [Firmware protocol: uLink](#firmware-protocol-ulink)); no straps needed.
+- **Phase 0 silicon gate** for uLink on `PY32F003`: I²C slave at 400 kHz with
+  clock stretching against the ESP32-S3, **general-call** acceptance, VTOR
+  relocation to `0x08001100`, flash page erase/program from code (confirm the
+  128 B page / 4 KB sector), WRP on the bootloader sectors, bootloader code size
+  with `arm-none-eabi-gcc -Os`, and whether Arduino-PY32 Wire works in target
+  mode (decides the Arduino vs LL path for module apps).
 - `track_strip` bridge conversion is done (symbol + footprint vendored,
   `SPI_CS` split, 100 × 100 mm board generated, bus protection fitted,
   `PY32F003F18P6TU` swapped in). Next: route the board.
