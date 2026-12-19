@@ -895,7 +895,7 @@
 					)
 				)
 			)
-	(embedded_fonts no)
+			(embedded_fonts no)
 		)
 		(symbol "Connector:Micro_SD_Card_Det_Hirose_DM3AT"
 			(property "Reference" "J"
@@ -2959,6 +2959,222 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x04"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x04"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x04_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(no_connect
 		(at 85.09 104.14)
@@ -3411,6 +3627,34 @@
 		)
 		(uuid "39470bef-d388-456e-a172-680aa235668a")
 	)
+	(wire
+		(pts
+			(xy 195.58 243.84)
+			(xy 190.5 243.84)
+		)
+		(uuid "5af12dca-992a-4985-878e-d237810ce45a")
+	)
+	(wire
+		(pts
+			(xy 195.58 246.38)
+			(xy 190.5 246.38)
+		)
+		(uuid "7f18cd54-8d08-4779-a092-07a57511527d")
+	)
+	(wire
+		(pts
+			(xy 195.58 248.92)
+			(xy 190.5 248.92)
+		)
+		(uuid "81ae41e1-4419-43e7-b8d1-3ebd09e7f5aa")
+	)
+	(wire
+		(pts
+			(xy 195.58 251.46)
+			(xy 190.5 251.46)
+		)
+		(uuid "3c98c5cb-bca5-49ff-b84d-02c50d63b357")
+	)
 	(text "UONE educore / ESP32-S3-DevKitC-1"
 		(at 20 20 0)
 		(effects
@@ -3440,6 +3684,16 @@
 			(justify left bottom)
 		)
 		(uuid "6578d116-1e75-4d0a-a672-eb2384c0a4a5")
+	)
+	(text "Module bus - two I2C front ends, one connector each. JST-PH 5-pin, wired 1:1, same pin order on the brain and on every module:\n1 GND, 2 +3V3_BUS, 3 IRQ, 4 SDA, 5 SCL (IRQ next to the power pair, two pins away from the clock).\nI2C-A (strict): GPIO1 SDA / GPIO2 SCL / GPIO15 IRQ.  I2C-B (bulk): GPIO8 SDA / GPIO9 SCL / GPIO16 IRQ.\n1.2k pull-ups only here (SDA, SCL and IRQ per bus) - a module must never add its own.\nF1 1A polyfuse feeds +3V3_BUS from the DevKitC 3V3 pin; every module fuses its own 0.5A tap.\nD1/D2 (USBLC6-4SC6) clamp SDA/SCL/IRQ at the connector. No series resistor on the master:\nit drives the bus directly, and every slave already carries 220R on its tap."
+		(at 140 200 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "9c1d2b4e-6a77-4d0e-8f3a-1b2c3d4e5f61")
 	)
 	(label "SD_CLK"
 		(at 135.89 152.4 0)
@@ -4319,6 +4573,50 @@
 			(justify left)
 		)
 		(uuid "a4cbe21a-192b-4f73-8846-722e5a2693d5")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 190.5 243.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5daa43ea-a2f0-44ec-8fb7-06a71b15ee38")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 190.5 246.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e5b34f4f-1200-4f28-94b1-1568e01d4c73")
+	)
+	(global_label "I2C_B_SCL"
+		(shape bidirectional)
+		(at 190.5 248.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "91978c0d-0d78-4820-8740-182c28de05f2")
+	)
+	(global_label "I2C_B_SDA"
+		(shape bidirectional)
+		(at 190.5 251.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f3c9f785-4b31-404e-9d53-a7004982457a")
 	)
 	(sheet
 		(at 234.95 30.48)
@@ -5665,15 +5963,65 @@
 			)
 		)
 	)
-	(text "Module bus - two I2C front ends, one connector each. JST-PH 5-pin, wired 1:1, same pin order on the brain and on every module:\n1 GND, 2 +3V3_BUS, 3 IRQ, 4 SDA, 5 SCL (IRQ next to the power pair, two pins away from the clock).\nI2C-A (strict): GPIO1 SDA / GPIO2 SCL / GPIO15 IRQ.  I2C-B (bulk): GPIO8 SDA / GPIO9 SCL / GPIO16 IRQ.\n1.2k pull-ups only here (SDA, SCL and IRQ per bus) - a module must never add its own.\nF1 1A polyfuse feeds +3V3_BUS from the DevKitC 3V3 pin; every module fuses its own 0.5A tap.\nD1/D2 (USBLC6-4SC6) clamp SDA/SCL/IRQ at the connector. No series resistor on the master:\nit drives the bus directly, and every slave already carries 220R on its tap."
-		(at 140 200 0)
-		(effects
-			(font
-				(size 1.5 1.5)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 200.66 246.38 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2edc3619-6966-4589-bc5b-648353ece0cb")
+		(property "Reference" "J4"
+			(at 200.66 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify left bottom)
 		)
-		(uuid "9c1d2b4e-6a77-4d0e-8f3a-1b2c3d4e5f61")
+		(property "Value" "OLED_2.42_SSD1309_I2C"
+			(at 200.66 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "uMODULAR:OLED_2.42in_SSD1309_128x64_Window"
+			(at 200.66 246.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 246.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 200.66 246.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(embedded_fonts no)
 	(sheet_instances

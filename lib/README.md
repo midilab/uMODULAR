@@ -2,11 +2,8 @@
 
 Reusable uMODULAR schematic modules and third-party parts.
 
-## Vendored parts
+## Parts
 
-- `Espressif.kicad_sym` / `Espressif.pretty/ESP32-S3-DevKitC.kicad_mod` — copied from
-  [espressif/kicad-libraries](https://github.com/espressif/kicad-libraries), only the
-  `ESP32-S3-DevKitC` symbol and footprint. Licence: CC-BY-SA 4.0.
 - `uMODULAR.kicad_sym` / `uMODULAR.pretty/` — project parts:
   - `PY32F003` (TSSOP20, pinout F1) symbol + footprint (from the PY32F003 datasheet V1.9;
     the F002A original is NRND and not pin-compatible)
@@ -20,7 +17,9 @@ Reusable uMODULAR schematic modules and third-party parts.
     courtyard (the part lives inside the keyswitch envelope). Both variants carry
     a silk cathode bar, and the THT cathode pad is square.
 
-The library nicknames used by the v2 projects are `Espressif` and `uMODULAR`.
+The `uMODULAR` library here holds the track_strip parts. Brain-only parts
+(`Espressif.*` and the brain's own `uMODULAR.pretty`, with the 2.42" OLED) live in
+`v2/brain/`; see `v2/brain/README.md`.
 
 ## Module sheets
 

@@ -8,7 +8,8 @@ track_strip bus and are **obsolete under v2** (every module is I²C now).
 
 - `uone.kicad_sch` — root schematic (A3)
 - `push8.kicad_sch` — local copy of `lib/push8.kicad_sch` (legacy, v1 bus)
-- `sym-lib-table` / `fp-lib-table` — point at `lib/Espressif.*`
+- `sym-lib-table` / `fp-lib-table` — point at `../Espressif.*` and `../uMODULAR.pretty`
+  (brain parts library, see `v2/brain/README.md`)
 
 ## Power
 
@@ -71,9 +72,41 @@ Front end per connector:
 - no series resistor: the master drives the bus directly, a series R would only
   eat VOL margin (the slaves carry 100 Ω on their taps instead)
 
+## Display
+
+`J4` is a 2.42" 128x64 SSD1309 OLED, I²C version (AITEWIN ROBOT listing; same board
+as QDtech/LCDwiki **MC242GX**). Footprint `uMODULAR:OLED_2.42in_SSD1309_128x64_Window`
+is drawn from the
+[MC242GX outline drawing](https://www.lcdwiki.com/res/MC242GX/2.42inch_IIC_Module_MC242GX_Size.pdf)
+(module 72 x 43 mm, iron frame 62.1 x 38.8 x 2.85 mm, active area 55.01 x 27.49 mm).
+The footprint cuts a 57.5 x 29.4 mm window in the board (Edge.Cuts), the size of the
+iron frame's opening. The module mounts on the back with the frame against the board,
+so only the display shows through the front. Four M2 holes (2.2 mm) match the module's
+68 x 39 mm hole pattern.
+
+**Header:** the module ships with its header on the back, pointing away from this board.
+Fit a 4-pin header from the module's **front** instead. Its 2.5 mm plastic spacer
+roughly matches the 2.85 mm frame height. Module pin 5 (RES) is not fitted by default
+and is not used: the module resets itself at power-up.
+
+| Pin | Net |
+|---|---|
+| 1 | GND |
+| 2 | +3V3 |
+| 3 | I2C_B_SCL |
+| 4 | I2C_B_SDA |
+
+- It is on **I²C-B** (the bulk bus), so frame updates (~1 KB each) don't add latency on I²C-A.
+- It is powered from `+3V3`, not `+3V3_BUS`, so it doesn't use the cable chain's polyfuse budget.
+- SSD1309 address is 0x3C by default (the datasheet writes it as 8-bit 0x78). Move the
+  module's address resistor to the 0x7A side for 0x3D. No module on I²C-B may use it.
+- It draws up to 52 mA (onboard 3.3 V regulator plus an SX1308 boost to ~12.6 V for the panel).
+- The module carries its own SDA/SCL pull-ups (R2/R3 on its schematic) in parallel with
+  R18/R19 (1.2 k). Remove them from the module if the bus sink current gets too high.
+
 ## Notes
 
 - GPIO35–37 are unused, so an N16R8 (PSRAM) DevKitC is safe.
-- Module footprints from `lib/` are still blank; only U1, J1, J2 and J3 have
+- Module footprints from `lib/` are still blank; only U1, J1, J2, J3 and J4 have
   footprints.
 - The microSD is the Hirose DM3AT push-pull socket with card detect.
