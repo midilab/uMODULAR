@@ -69,16 +69,89 @@
     (layer "F.Fab")
     (uuid "9e169d49-355f-40b2-90ab-6839d9a67e55")
   )
-  (fp_rect
-    (start -28.75 -14.7)
-    (end 28.75 14.7)
+  (fp_line
+    (start -27.75 -14.7)
+    (end 27.75 -14.7)
     (stroke
       (width 0.1)
       (type solid)
     )
-    (fill no)
     (layer "Edge.Cuts")
-    (uuid "90362c5a-0e50-4fd1-aecd-b1fe8d6af582")
+    (uuid "3a2f4226-7630-4d02-9ad7-f23ddb026ac7")
+  )
+  (fp_arc
+    (start 27.75 -14.7)
+    (mid 28.4571 -14.4071)
+    (end 28.75 -13.7)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (layer "Edge.Cuts")
+    (uuid "19175e5f-8d56-4bea-a801-6fb2af09775b")
+  )
+  (fp_line
+    (start 28.75 -13.7)
+    (end 28.75 13.7)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (layer "Edge.Cuts")
+    (uuid "e169f28c-e047-4e26-95e2-1b8dd363d58b")
+  )
+  (fp_arc
+    (start 28.75 13.7)
+    (mid 28.4571 14.4071)
+    (end 27.75 14.7)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (layer "Edge.Cuts")
+    (uuid "72e4a8da-41e5-49cb-84bd-00657a93b08f")
+  )
+  (fp_line
+    (start 27.75 14.7)
+    (end -27.75 14.7)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (layer "Edge.Cuts")
+    (uuid "06ed996e-7c82-4942-afc6-9554f374b8d2")
+  )
+  (fp_arc
+    (start -27.75 14.7)
+    (mid -28.4571 14.4071)
+    (end -28.75 13.7)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (layer "Edge.Cuts")
+    (uuid "050e5325-ff9b-45b2-b24b-1f6e85ae11ad")
+  )
+  (fp_line
+    (start -28.75 13.7)
+    (end -28.75 -13.7)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (layer "Edge.Cuts")
+    (uuid "dcb5c46d-5f0f-424d-b2ea-0d16cc1f9f2c")
+  )
+  (fp_arc
+    (start -28.75 -13.7)
+    (mid -28.4571 -14.4071)
+    (end -27.75 -14.7)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (layer "Edge.Cuts")
+    (uuid "a62c0257-2185-4b98-9491-ffe5d6edb283")
   )
   (fp_poly
     (pts

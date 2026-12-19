@@ -179,7 +179,7 @@ as ±0.3 mm and **check with calipers before ordering boards**.
 Footprint `uMODULAR:OLED_2.42in_SSD1309_128x64_Window` (origin = window centre, viewed from
 the board front = the display face; the module PCB centre is at y = +2.65 mm):
 
-- Edge.Cuts window **57.5 x 29.4 mm**, the iron frame's opening.
+- Edge.Cuts window **57.5 x 29.4 mm** with **1 mm corner radii**, the iron frame's opening (the active area corners stay inside the arcs).
 - Left header: pads 1–4 in a vertical column at x = −33.15 mm, **GND at the top**
   (square pad 1 at y = −1.16), then VDD, SCL, SDA down to y = +6.46 mm.
 - Top header: pads 1–4 in a row at y = −18.8 mm, **GND on the left** (square pad 1 at
