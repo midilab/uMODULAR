@@ -3177,98 +3177,6 @@
 		)
 	)
 	(no_connect
-		(at 85.09 104.14)
-		(uuid "88fecb2e-6e3c-4628-883c-0699648ec07a")
-	)
-	(no_connect
-		(at 135.89 160.02)
-		(uuid "3e9fa342-de0b-4080-ac07-3612b6d75e6a")
-	)
-	(no_connect
-		(at 135.89 162.56)
-		(uuid "6ed91c72-5d31-4013-a460-0bdb4f61e6cf")
-	)
-	(no_connect
-		(at 135.89 129.54)
-		(uuid "702deda4-5841-411e-bf6f-fa5c63ea3c55")
-	)
-	(no_connect
-		(at 135.89 180.34)
-		(uuid "7e7f169f-ca78-4760-9250-a5f20515d73a")
-	)
-	(no_connect
-		(at 109.22 99.06)
-		(uuid "a9f77875-b9a3-4814-aa19-3663bff49d99")
-	)
-	(no_connect
-		(at 135.89 114.3)
-		(uuid "ef5c0dca-984c-4a48-9ba2-f1cd6da853dc")
-	)
-	(no_connect
-		(at 135.89 111.76)
-		(uuid "79151443-b08e-4cb4-89d2-1b2d1945e7cd")
-	)
-	(no_connect
-		(at 135.89 165.1)
-		(uuid "eda1afc0-5a5e-4f30-add4-6add9f6aa82c")
-	)
-	(no_connect
-		(at 135.89 182.88)
-		(uuid "fd3a31c5-af73-48f0-a098-86fb3df0b2d5")
-	)
-	(no_connect
-		(at 135.89 185.42)
-		(uuid "be73027b-8527-478b-8077-3200b39984c2")
-	)
-	(no_connect
-		(at 135.89 177.8)
-		(uuid "e405b5f8-597d-4772-9f90-f745b32b763d")
-	)
-	(no_connect
-		(at 135.89 121.92)
-		(uuid "56f974f0-6851-4a82-9d48-ed0164967614")
-	)
-	(no_connect
-		(at 135.89 167.64)
-		(uuid "aa803537-83b9-4b1f-8a77-d3c32df25c46")
-	)
-	(no_connect
-		(at 135.89 170.18)
-		(uuid "121d90f0-1f18-4b72-b364-f188fa5e6671")
-	)
-	(no_connect
-		(at 135.89 172.72)
-		(uuid "2c6d629e-9f4c-4a55-b2c8-4cf8968df8e2")
-	)
-	(no_connect
-		(at 135.89 175.26)
-		(uuid "73888954-589a-4fcd-8018-6eb55225c908")
-	)
-	(no_connect
-		(at 85.09 121.92)
-		(uuid "ca47faef-07fc-4d3c-aaa8-ca7374f69724")
-	)
-	(no_connect
-		(at 85.09 124.46)
-		(uuid "94d2148a-4436-4a52-b0d9-952b6cb7f393")
-	)
-	(no_connect
-		(at 85.09 127)
-		(uuid "fee90147-6210-4277-ac79-34683f8251a0")
-	)
-	(no_connect
-		(at 85.09 129.54)
-		(uuid "0ae2457a-38be-410f-89df-b2a7ebbae5b0")
-	)
-	(no_connect
-		(at 135.89 106.68)
-		(uuid "a0b362e2-5dd0-4e1b-b8b4-bf238d6fa2bc")
-	)
-	(no_connect
-		(at 135.89 104.14)
-		(uuid "3329f6dc-3cee-4a50-b1c0-89ca8ebd81e9")
-	)
-	(no_connect
 		(at 327.66 170.18)
 		(uuid "bee20432-b276-4f3f-ae10-647a258ddb55")
 	)
@@ -3283,13 +3191,6 @@
 	(no_connect
 		(at 59.69 248.92)
 		(uuid "01022f2a-0510-40a3-a309-b22bb5afd046")
-	)
-	(wire
-		(pts
-			(xy 135.89 132.08)
-			(xy 140.97 132.08)
-		)
-		(uuid "0d63518a-d228-4e58-b56e-de1020df6155")
 	)
 	(wire
 		(pts
@@ -3489,48 +3390,6 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 124.46)
-			(xy 138.43 124.46)
-		)
-		(uuid "4bc16090-32f9-4457-94e9-3e57a24d54f9")
-	)
-	(wire
-		(pts
-			(xy 135.89 127)
-			(xy 138.43 127)
-		)
-		(uuid "a70b4be0-4078-4c5d-a201-f5739cc11f51")
-	)
-	(wire
-		(pts
-			(xy 135.89 142.24)
-			(xy 138.43 142.24)
-		)
-		(uuid "f330a539-d448-4708-9441-5ca026c5203c")
-	)
-	(wire
-		(pts
-			(xy 135.89 144.78)
-			(xy 138.43 144.78)
-		)
-		(uuid "7b7c4e93-1577-4e65-b2c7-e01a288a27cc")
-	)
-	(wire
-		(pts
-			(xy 85.09 111.76)
-			(xy 82.55 111.76)
-		)
-		(uuid "088b07a2-e10a-4e83-b81c-4635c04d0ec2")
-	)
-	(wire
-		(pts
-			(xy 85.09 114.3)
-			(xy 82.55 114.3)
-		)
-		(uuid "a2dd344a-d988-4b66-bf86-f3974970440f")
-	)
-	(wire
-		(pts
 			(xy 106.68 195.58)
 			(xy 104.14 195.58)
 		)
@@ -3615,13 +3474,6 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 215.9)
-			(xy 148.59 215.9)
-		)
-		(uuid "e0c45baa-1814-4f08-b113-2f033ba31e16")
-	)
-	(wire
-		(pts
 			(xy 146.05 226.06)
 			(xy 148.59 226.06)
 		)
@@ -3655,25 +3507,47 @@
 		)
 		(uuid "3c98c5cb-bca5-49ff-b84d-02c50d63b357")
 	)
-	(text "UONE educore / ESP32-S3-DevKitC-1"
-		(at 20 20 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left bottom)
+	(wire
+		(pts
+			(xy 144.78 133.35)
+			(xy 149.86 133.35)
 		)
-		(uuid "300079f5-f5c8-47a0-b345-42897c531463")
+		(uuid "fa7194bb-5895-4534-abbf-720d8ad3b930")
 	)
-	(text "3.3V logic rail. 5V pin is left unconnected: power the dev board over USB.\nSPI2 (FSPI): microSD - CS10 CLK12 MOSI11 MISO13 CD14.\nSPI3 (GPIO matrix): key/strip bus - CS4 CLK5 MOSI6 MISO7.\nPUSH8 is the LAST 74HC165 in the MISO chain: strip MISO -> PUSH8 -> GPIO7.\nGPIO35-37 are unused (safe for a PSRAM module)."
-		(at 20 25 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left bottom)
+	(wire
+		(pts
+			(xy 144.78 135.89)
+			(xy 149.86 135.89)
 		)
-		(uuid "32ee2975-7812-498f-b324-85e417b56355")
+		(uuid "9670253e-3f73-44b8-9745-9ef9fe94bf94")
+	)
+	(wire
+		(pts
+			(xy 144.78 138.43)
+			(xy 149.86 138.43)
+		)
+		(uuid "0d900410-8f38-4a20-8bc2-860bb9fe8a28")
+	)
+	(wire
+		(pts
+			(xy 144.78 140.97)
+			(xy 149.86 140.97)
+		)
+		(uuid "e85628b7-2574-4fee-ad6c-4e01bbcb58e7")
+	)
+	(wire
+		(pts
+			(xy 144.78 143.51)
+			(xy 149.86 143.51)
+		)
+		(uuid "a214610c-1202-4d22-a24a-728648b52f33")
+	)
+	(wire
+		(pts
+			(xy 144.78 146.05)
+			(xy 149.86 146.05)
+		)
+		(uuid "b7f35d86-74c9-4af3-8e3b-06c2e6599426")
 	)
 	(text "External bus (global labels): SPI_CLOCK, SPI_CS, SPI_MOSI out; SPI_MISO in from the last track_strip."
 		(at 20 75 0)
@@ -3685,27 +3559,6 @@
 		)
 		(uuid "6578d116-1e75-4d0a-a672-eb2384c0a4a5")
 	)
-	(text "Module bus - two I2C front ends, one connector each. JST-PH 5-pin, wired 1:1, same pin order on the brain and on every module:\n1 GND, 2 +3V3_BUS, 3 IRQ, 4 SDA, 5 SCL (IRQ next to the power pair, two pins away from the clock).\nI2C-A (strict): GPIO1 SDA / GPIO2 SCL / GPIO15 IRQ.  I2C-B (bulk): GPIO8 SDA / GPIO9 SCL / GPIO16 IRQ.\n1.2k pull-ups only here (SDA, SCL and IRQ per bus) - a module must never add its own.\nF1 1A polyfuse feeds +3V3_BUS from the DevKitC 3V3 pin; every module fuses its own 0.5A tap.\nD1/D2 (USBLC6-4SC6) clamp SDA/SCL/IRQ at the connector. No series resistor on the master:\nit drives the bus directly, and every slave already carries 220R on its tap."
-		(at 140 200 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "9c1d2b4e-6a77-4d0e-8f3a-1b2c3d4e5f61")
-	)
-	(label "SD_CLK"
-		(at 135.89 152.4 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6d3bc997-46ac-48ba-a219-a3b8207efee3")
-	)
 	(label "SD_CLK"
 		(at 327.66 180.34 180)
 		(fields_autoplaced yes)
@@ -3716,17 +3569,6 @@
 			(justify right bottom)
 		)
 		(uuid "2f3df694-a7c0-4fe3-96be-3f9eba5e352c")
-	)
-	(label "SD_MOSI"
-		(at 135.89 149.86 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4a4702a8-5a59-4778-a1ef-8e5a42c87253")
 	)
 	(label "SD_MOSI"
 		(at 327.66 175.26 180)
@@ -3751,17 +3593,6 @@
 		(uuid "f69f3c41-56ba-4437-ad7d-a1a04340b6fb")
 	)
 	(label "SD_MISO"
-		(at 135.89 154.94 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6c4f5021-4664-4a57-b2e3-67f9cb94a2be")
-	)
-	(label "SD_MISO"
 		(at 327.66 185.42 180)
 		(fields_autoplaced yes)
 		(effects
@@ -3782,17 +3613,6 @@
 			(justify left bottom)
 		)
 		(uuid "590f74af-906c-4069-8be6-8c59b392fa56")
-	)
-	(label "SD_CS"
-		(at 135.89 147.32 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8fe5d530-4f4e-4023-94ef-3e21d731abff")
 	)
 	(label "SD_CS"
 		(at 327.66 172.72 180)
@@ -3817,17 +3637,6 @@
 		(uuid "0b56d9fd-b2b9-4065-b7bb-3c482690591c")
 	)
 	(label "SD_CD"
-		(at 135.89 157.48 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "af9540d6-a175-4461-acde-f39f6aca75ff")
-	)
-	(label "SD_CD"
 		(at 327.66 193.04 180)
 		(fields_autoplaced yes)
 		(effects
@@ -3850,17 +3659,6 @@
 		(uuid "54921153-31a6-49ac-a79e-300428426931")
 	)
 	(label "SPI_MISO_MCU"
-		(at 135.89 139.7 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "54e27a2a-8804-462f-ab9f-8d7e0b87d63f")
-	)
-	(label "SPI_MISO_MCU"
 		(at 229.87 43.18 180)
 		(effects
 			(font
@@ -3870,27 +3668,65 @@
 		)
 		(uuid "75c209c3-0ae1-4c6e-933c-238a40dbe12f")
 	)
-	(global_label "SPI_CS"
-		(shape output)
-		(at 140.97 132.08 0)
+	(label "SPI_MISO_MCU"
+		(at 149.86 133.35 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify left bottom)
 		)
-		(uuid "2e3879d2-6b01-4faf-bc1a-5d484d46f7f9")
+		(uuid "67efdf31-477f-4d2c-8666-254c38de8e2a")
 	)
-	(global_label "+3V3"
-		(shape input)
-		(at 111.76 99.06 0)
+	(label "SD_CS"
+		(at 149.86 135.89 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify left bottom)
 		)
-		(uuid "b6b90081-eecc-47cc-a989-d48a117b7129")
+		(uuid "7bc46883-fcfe-4650-a607-313813d771e3")
+	)
+	(label "SD_MOSI"
+		(at 149.86 138.43 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "27b46547-0cbc-4ebd-a857-20ebfa1ac885")
+	)
+	(label "SD_CLK"
+		(at 149.86 140.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9acfa909-b96f-43cc-a5cd-75eb00fcd16d")
+	)
+	(label "SD_MISO"
+		(at 149.86 143.51 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9f0f09ec-3119-4f22-9cbf-80c6920a7a98")
+	)
+	(label "SD_CD"
+		(at 149.86 146.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "90f62bee-5ed0-4006-a575-4b6824b5be13")
 	)
 	(global_label "+3V3"
 		(shape input)
@@ -3971,17 +3807,6 @@
 	)
 	(global_label "GND"
 		(shape input)
-		(at 110.49 190.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "fac7da5d-ca4b-4b74-8e08-be4fe5c45b13")
-	)
-	(global_label "GND"
-		(shape input)
 		(at 327.66 182.88 180)
 		(effects
 			(font
@@ -4034,28 +3859,6 @@
 			(justify left)
 		)
 		(uuid "de12a433-96f6-467c-85ae-070de7f01d8a")
-	)
-	(global_label "SPI_CLOCK"
-		(shape output)
-		(at 135.89 134.62 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a2aa9198-d862-4741-880a-0aa66c5a1b27")
-	)
-	(global_label "SPI_MOSI"
-		(shape output)
-		(at 135.89 137.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "124e3e1c-3f8c-4fb1-8478-f375a6d6e3c0")
 	)
 	(global_label "GND"
 		(shape input)
@@ -4354,72 +4157,6 @@
 		)
 		(uuid "8b50a49c-a93a-47a8-8ab3-ccb6b83d1700")
 	)
-	(global_label "I2C_A_SDA"
-		(shape input)
-		(at 138.43 124.46 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ed148ea4-2775-4ba2-a775-8272eb03a7ad")
-	)
-	(global_label "I2C_A_SCL"
-		(shape input)
-		(at 138.43 127 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "6b5b68f9-f018-45e9-9c0d-d47561e59314")
-	)
-	(global_label "I2C_B_SDA"
-		(shape input)
-		(at 138.43 142.24 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "07d8d93a-595a-45da-9451-f739fc9a2ad3")
-	)
-	(global_label "I2C_B_SCL"
-		(shape input)
-		(at 138.43 144.78 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "2996ad55-69ad-4d59-91e2-dae52ce524df")
-	)
-	(global_label "I2C_A_IRQ"
-		(shape input)
-		(at 82.55 111.76 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "3f81333e-e47e-4dcf-8c01-f549838b4a1d")
-	)
-	(global_label "I2C_B_IRQ"
-		(shape input)
-		(at 82.55 114.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a7a5db97-9695-44c8-925f-c66ceec8cb29")
-	)
 	(global_label "+3V3_BUS"
 		(shape input)
 		(at 104.14 195.58 180)
@@ -4552,17 +4289,6 @@
 		)
 		(uuid "32334e5c-1aef-402b-8eae-5a3ec6b0f46e")
 	)
-	(global_label "+3V3"
-		(shape input)
-		(at 148.59 215.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e0e9a5c7-c326-4d99-afc5-a619f9772df1")
-	)
 	(global_label "GND"
 		(shape input)
 		(at 148.59 226.06 0)
@@ -4688,69 +4414,92 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Espressif:ESP32-S3-DevKitC")
-		(at 110.49 144.78 0)
-		(unit 1)
+	(sheet
+		(at 93.98 130.81)
+		(size 50.8 30.48)
+		(fields_autoplaced)
+		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "37fd80ab-48a8-41af-b7eb-06c984a1d749")
-		(property "Reference" "U1"
-			(at 87.63 96.52 0)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "f5e043e4-22cc-4221-b538-3c9b877f1d83")
+		(property "Sheetname" "ESP32-S3"
+			(at 93.98 130.175 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify left bottom)
 			)
 		)
-		(property "Value" "ESP32-S3-DevKitC-1"
-			(at 87.63 99.06 0)
+		(property "Sheetfile" "esp32s3.kicad_sch"
+			(at 93.98 161.925 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify left top)
 			)
 		)
-		(property "Footprint" "uMODULAR:ESP32-S3-DevKitC"
-			(at 110.49 144.78 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(pin "SPI_MISO_MCU" input
+			(at 144.78 133.35 0)
+			(uuid "14af7e47-ee44-45de-8eb4-e6d18684c029")
 		)
-		(property "Datasheet" "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
-			(at 110.49 144.78 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(pin "SD_CS" output
+			(at 144.78 135.89 0)
+			(uuid "cd413028-75fa-42aa-ad41-6f476750ec74")
 		)
-		(property "Description" "ESP32-S3-DevKitC"
-			(at 110.49 144.78 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(pin "SD_MOSI" output
+			(at 144.78 138.43 0)
+			(uuid "0092f72b-075a-4fba-a7e1-d8ddef9c9ede")
+		)
+		(pin "SD_CLK" output
+			(at 144.78 140.97 0)
+			(uuid "d94a051e-e0f9-42af-b52f-15bd39f22b92")
+		)
+		(pin "SD_MISO" input
+			(at 144.78 143.51 0)
+			(uuid "97b37a57-fbda-4953-bf0f-ee02ee295c7f")
+		)
+		(pin "SD_CD" input
+			(at 144.78 146.05 0)
+			(uuid "b2034478-e5b7-4b77-9ab4-deddf5158140")
 		)
 		(instances
 			(project "uone"
 				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
-					(reference "U1")
-					(unit 1)
+					(page "3")
 				)
 			)
 		)
 	)
-	(symbol
+	
+  (text "UONE educore / ESP32-S3-WROOM-1-N16R8 (embedded, sheet ESP32-S3)"
+    (at 20 17 0)
+    (effects (font (size 2 2) (thickness 0.4) (bold yes)) (justify left bottom))
+    (uuid "1a1a1b2b-2132-4905-8021-e671d74c4dd1")
+  )
+  (text "3.3V logic rail from the on-board AMS1117-3.3 (USB-C VBUS in), ~1 A budget.\nSPI2 (FSPI): microSD - CS10 CLK12 MOSI11 MISO13 CD14.\nSPI3 (GPIO matrix): key/strip bus - CS4 CLK5 MOSI6 MISO7.\nPUSH8 is the LAST 74HC165 in the MISO chain: strip MISO -> PUSH8 -> GPIO7.\nGPIO35-37 are the N16R8 octal PSRAM: leave unconnected. USB on GPIO19/20, RGB LED on GPIO38."
+    (at 20 25 0)
+    (effects (font (size 1.5 1.5)) (justify left bottom))
+    (uuid "0c85ea47-f1e9-4fd8-adb6-5d55c4784287")
+  )
+  (text "Module bus - two I2C front ends, one connector each. JST-PH 5-pin, wired 1:1, same pin order on the brain and on every module:\n1 GND, 2 +3V3_BUS, 3 IRQ, 4 SDA, 5 SCL (IRQ next to the power pair, two pins away from the clock).\nI2C-A (strict): GPIO1 SDA / GPIO2 SCL / GPIO15 IRQ.  I2C-B (bulk): GPIO8 SDA / GPIO9 SCL / GPIO16 IRQ.\n1.2k pull-ups only here (SDA, SCL and IRQ per bus) - a module must never add its own.\nF1 1A polyfuse feeds +3V3_BUS from the on-board 3V3 LDO; every module fuses its own 0.5A tap.\nD1/D2 (USBLC6-4SC6) clamp SDA/SCL/IRQ at the connector. No series resistor on the master:\nit drives the bus directly, and every slave already carries 220R on its tap."
+    (at 140 200 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "c1183110-77ce-45b4-bd5a-861269bc0a57")
+  )(symbol
 		(lib_id "Connector:Micro_SD_Card_Det_Hirose_DM3AT")
 		(at 350.52 180.34 0)
 		(unit 1)
@@ -5170,67 +4919,6 @@
 			(project "uone"
 				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
 					(reference "C2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 146.05 215.9 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "9a28caa7-37b6-4469-89d5-6b5909db1d1d")
-		(property "Reference" "#FLG01"
-			(at 146.05 213.995 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 146.05 212.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 146.05 215.9 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 146.05 215.9 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 146.05 215.9 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
-					(reference "#FLG01")
 					(unit 1)
 				)
 			)

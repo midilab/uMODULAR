@@ -1,7 +1,7 @@
 # brain (v2) — ESP32-S3 core board (`uone`)
 
 The v2 brain: the board that sits at the start of the I²C module chain. It carries the
-MCU (ESP32-S3-DevKitC-1), the SD card, the two module buses and a 2.42" OLED
+MCU (ESP32-S3-WROOM-1-N16R8 module, embedded on the `ESP32-S3` sub-sheet), the SD card, the two module buses and a 2.42" OLED
 front-panel display. 100 x 100 mm.
 
 The remaining `push8.kicad_sch` sheet and the `SPI_*` labels are the v1
@@ -12,7 +12,11 @@ track_strip bus and are **obsolete under v2** (every module is I²C now).
 | Path | What it is |
 |---|---|
 | `uone.kicad_pro` / `.kicad_sch` / `.kicad_pcb` | KiCad project, root schematic (A3) and board |
+| `esp32s3.kicad_sch` | `ESP32-S3` sub-sheet (A3): WROOM-1 module, USB-C, 3V3 LDO, BOOT/RST, power and RGB LEDs |
 | `push8.kicad_sch` | Local copy of `lib/push8.kicad_sch` (legacy, v1 bus) |
+| `ESP32S3_EMBED.md` | Research and JLCPCB cost for embedding the ESP32-S3 (replaces the plug-in DevKitC-1) |
+| `DIRECTIONAL.md` | Research on directional / joystick + encoder parts |
+| `design-intake.md` | Design requirements record (rails, fab, assembly…) |
 | `components.kicad_sym` | The project's symbol library (nickname `Espressif` in `sym-lib-table`): vendored Espressif `ESP32-S3-DevKitC` symbol, CC-BY-SA 4.0 |
 | `components.pretty/` | The project's footprint library (nickname `uMODULAR` in `fp-lib-table`): `ESP32-S3-DevKitC` (Espressif, CC-BY-SA 4.0), `OLED_2.42in_SSD1309_128x64_Window`, and copies of the `lib/uMODULAR.pretty` parts (`PY32F003_TSSOP-20`, `SW_Cherry_MX_tact_Dual`, `LED_3mm_0805_Dual`) |
 | `sym-lib-table` / `fp-lib-table` | Project library tables, all paths `${KIPRJMOD}/…` so the folder is self-contained |
@@ -30,7 +34,14 @@ The symbol library nickname is `Espressif` (file `components.kicad_sym`); the fo
 
 | Ref | Part | Value / rating | Footprint | Notes |
 |---|---|---|---|---|
-| U1 | Espressif **ESP32-S3-DevKitC-1** | N16R8 (PSRAM) is fine: GPIO35–37 unused | `uMODULAR:ESP32-S3-DevKitC` | MCU board, plugs in on 2 x 22 pin headers. Its 3V3 pin feeds `+3V3`. Power over USB. |
+| U1 | Espressif **ESP32-S3-WROOM-1-N16R8** (LCSC C2913202) | 16 MB flash, 8 MB octal PSRAM | `RF_Module:ESP32-S3-WROOM-1` | On the `ESP32-S3` sub-sheet. GPIO35–37 (PSRAM) left unconnected. Antenna must sit at a board edge with Espressif's keep-out. |
+| J5 | HRO **TYPE-C-31-M-12** (C165948) | USB-C 16P, USB 2.0 | `Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12` | Power and native USB (GPIO19/20, USB-Serial/JTAG). R21/R22 5.1 kΩ on CC1/CC2 (sink). |
+| U4 | **USBLC6-2SC6** (C2827654) | 2-line USB ESD | `Package_TO_SOT_SMD:SOT-23-6` | On D+/D−, rail pin on VBUS. |
+| U3 | **AMS1117-3.3** (C6186) | 1 A LDO, SOT-223 | `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | VBUS → `+3V3`. C5 10 µF in, C6 22 µF out. |
+| SW9, SW10 | XKB **TS-1187A-B-A-B** (C318884) | 5.1 x 5.1 mm tact | `Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A` | SW9 = RST (EN to GND), SW10 = BOOT (GPIO0 to GND). EN has R23 10 kΩ + C4 1 µF. |
+| D3 | **KT-0603R** red LED (C2286) | 0603 | `LED_SMD:LED_0603_1608Metric` | Power LED on `+3V3` through R24 1 kΩ. |
+| D4 | **WS2812B-2020** (C52917434) | addressable RGB, 3.3–5.3 V | `LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm` | Status LED on GPIO38 (`RGB_DIN`), powered from `+3V3`, C9 100 nF. |
+| C7, C8 | Capacitor | 10 µF 0805, 100 nF 0603 | | Module `3V3` decoupling. |
 | J1 | Hirose **DM3AT-SF-PEJM5** | microSD, push-pull, card detect | `Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5` | SPI mode on SPI2/FSPI. |
 | J2 | JST **B5B-PH-K** | 5-pin, 2.0 mm, vertical | `Connector_JST:JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical` | I²C-A bus (strict: MIDI, CV/gate). |
 | J3 | JST **B5B-PH-K** | 5-pin, 2.0 mm, vertical | same as J2 | I²C-B bus (bulk: pots, LEDs, display). |
@@ -48,33 +59,40 @@ The bus pull-ups sit **on the brain only**; modules never add their own
 
 ## Power
 
-Everything runs from **3.3 V**. The DevKitC 3V3 pin feeds the `+3V3` rail; the 5V pin is
-left unconnected (power the board over USB). `PWR_FLAG` is fitted to `+3V3` and `GND`.
+Everything runs from **3.3 V**. USB-C `VBUS` (J5) feeds the on-board **AMS1117-3.3** (U3),
+which drives `+3V3`. `PWR_FLAG` is on `VBUS` (in the `ESP32-S3` sheet) and `GND`.
+
+The `+3V3` budget is **~1 A total** (ESP32 Wi-Fi peaks ~0.5 A, OLED ~50 mA, the module
+chain). At 1 A the LDO dissipates (5 − 3.3) × 1 = 1.7 W, so give U3's tab a generous copper
+area. The AMS1117 needs VBUS ≥ ~4.4 V (1.1 V dropout).
 
 `F1` (1 A polyfuse) sits between `+3V3` and the cable rail `+3V3_BUS`, so a short
-on a module or a harness cannot take the DevKitC's LDO down. The DevKitC 3V3 pin
-is the whole chain's supply — one `track_strip` is ~120 mA, so ~4–6 strips fit
-before the chain needs its own regulator.
+on a module or a harness cannot take the LDO down. One `track_strip` is ~120 mA,
+so ~4–6 strips fit before the chain needs its own regulator.
 
 ## Pin map
 
-| Signal | ESP32-S3 pin | GPIO | Notes |
+| Signal | WROOM-1 pad | GPIO | Notes |
 |---|---|---|---|
-| `SD_CS` (DAT3) | 16 | 10 | |
-| `SD_MOSI` (CMD) | 17 | 11 | |
-| `SD_CLK` | 18 | 12 | |
-| `SD_MISO` (DAT0) | 19 | 13 | |
-| `SD_CD` (DET_B) | 20 | 14 | |
-| `I2C_A_SDA` | 41 | 1 | strict bus, SDA |
-| `I2C_A_SCL` | 40 | 2 | strict bus, SCL |
+| `SD_CS` (DAT3) | 18 | 10 | |
+| `SD_MOSI` (CMD) | 19 | 11 | |
+| `SD_CLK` | 20 | 12 | |
+| `SD_MISO` (DAT0) | 21 | 13 | |
+| `SD_CD` (DET_B) | 22 | 14 | |
+| `I2C_A_SDA` | 39 | 1 | strict bus, SDA |
+| `I2C_A_SCL` | 38 | 2 | strict bus, SCL |
 | `I2C_A_IRQ` | 8 | 15 | strict bus, shared IRQ |
 | `I2C_B_SDA` | 12 | 8 | bulk bus, SDA |
-| `I2C_B_SCL` | 15 | 9 | bulk bus, SCL |
+| `I2C_B_SCL` | 17 | 9 | bulk bus, SCL |
 | `I2C_B_IRQ` | 9 | 16 | bulk bus, shared IRQ |
 | `SPI_CS` | 4 | 4 | legacy v1 bus |
 | `SPI_CLOCK` | 5 | 5 | legacy v1 bus |
 | `SPI_MOSI` | 6 | 6 | legacy v1 bus |
 | `SPI_MISO_MCU` | 7 | 7 | legacy v1 bus |
+| `USB_D-` / `USB_D+` | 13 / 14 | 19 / 20 | native USB (USB-Serial/JTAG) on J5 |
+| `BOOT` | 27 | 0 | SW10 to GND (download mode) |
+| `EN` | 3 | — | SW9 to GND, 10 k / 1 µF RC |
+| `RGB_DIN` | 31 | 38 | WS2812B-2020 status LED (D4) |
 
 `SD_*` uses SPI2/FSPI. DET_A is tied to GND and DET_B has a 10 k pull-up, so a
 card reads low.
@@ -177,15 +195,17 @@ row, or at least the one you will populate.
 
 ## Notes
 
-- GPIO35–37 are unused, so an N16R8 (PSRAM) DevKitC is safe.
-- Module footprints from `lib/` are still blank; only U1, J1, J2, J3 and J4 have
-  footprints.
+- GPIO35–37 are used by the N16R8's octal PSRAM and are left unconnected.
+- `SPI_MOSI` (GPIO6) has no load on this board (ERC warns it is a one-pin net); it is kept for the legacy v1 bus.
+- Module footprints from `lib/` are still blank.
 - The microSD is the Hirose DM3AT push-pull socket with card detect.
 ## References
 
-**ESP32-S3-DevKitC-1**
-- User guide: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
-- KiCad symbol and footprint source: https://github.com/espressif/kicad-libraries (CC-BY-SA 4.0)
+**ESP32-S3-WROOM-1 (embedded)**
+- Module datasheet: https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+- Reference design (DevKitC-1 v1.1 schematic): https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf
+- Hardware design guidelines: https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/
+- Research and cost: `ESP32S3_EMBED.md`
 
 **Hirose DM3AT-SF-PEJM5 (microSD)**
 - DM3 series catalogue: https://www.hirose.com/product/en/download_file/key_name/DM3/category/Catalog/doc_file_id/49662/?file_category_id=4&item_id=195&is_series=1
