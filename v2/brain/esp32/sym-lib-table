@@ -1,4 +1,4 @@
 (sym_lib_table
 	(version 7)
-	(lib (name "Espressif") (type "KiCad") (uri "${KIPRJMOD}/../Espressif.kicad_sym") (options "") (descr "Espressif official parts (CC-BY-SA 4.0)"))
+	(lib (name "Espressif") (type "KiCad") (uri "${KIPRJMOD}/components.kicad_sym") (options "") (descr "Espressif official parts (CC-BY-SA 4.0)"))
 )

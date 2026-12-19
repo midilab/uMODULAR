@@ -96,7 +96,7 @@
 		(layer "F.Cu")
 		(uuid "a237cd8c-a75e-4cae-9016-8774435ef7f6")
 		(at 130 57.3)
-		(descr "2.42in 128x64 SSD1309 OLED I2C module (QDtech/LCDwiki MC242GX outline, sold as AITEWIN ROBOT 2.42 I2C). Module mounts on the back, iron frame against the PCB; Edge.Cuts window = iron-frame VA 57.5x29.4mm. Origin = window centre. Pads 1-4 GND VCC SCL SDA (pin 5 RES not used). 4x M2 holes at 68x39mm. Header must be fitted from the module's front side so pins point into this board. https://www.lcdwiki.com/res/MC242GX/2.42inch_IIC_Module_MC242GX_Size.pdf")
+		(descr "2.42in 128x64 SSD1309 OLED I2C module, generic \"2.42OLED-IIC VER:1.1\" board (GME12864-100 panel, sold as AITEWIN ROBOT 2.42 I2C), 4-pin header on the left AND duplicated on the top. Module PCB ~70x48mm with a 22x3.75mm FPC notch at the bottom; its 4 mounting holes (~66.0x43.4mm) are marked as circles on B.SilkS only (no holes in this PCB). Dimensions measured from the seller photo using the 2.54mm pin pitch. Module mounts on the back, iron frame against this PCB; Edge.Cuts window = iron-frame VA 57.5x29.4mm. Origin = window centre. Pads 1-4 GND VDD SCL SDA on both rows (same numbers: fit either header). Header must be fitted from the module's front side so pins point into this board.")
 		(property "Reference" "J4"
 			(at 0 -1 0)
 			(unlocked yes)
@@ -148,37 +148,105 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
-			(start -36.12 -18.92)
-			(end 36.12 24.32)
+			(start -34.35 -2.36)
+			(end -31.95 7.66)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(fill no)
 			(layer "B.SilkS")
-			(uuid "22ad3dd9-7fa5-4e5b-a471-4d4f34591b0d")
+			(uuid "69e4b0c9-8771-44d4-8730-002871526039")
 		)
 		(fp_rect
-			(start -34.75 -2.31)
-			(end -32.35 7.71)
+			(start -5.01 -20)
+			(end 5.01 -17.6)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(fill no)
 			(layer "B.SilkS")
-			(uuid "c6dbbda0-e55c-4a0e-86f4-ec4988c15cf2")
+			(uuid "2e2e7b8a-e00c-4cf5-859d-70e5a9613412")
 		)
 		(fp_circle
-			(center -31.6 6.51)
-			(end -31.35 6.51)
+			(center -33 -19)
+			(end -31.4 -19)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "0f16d8c4-676f-44a0-aa81-1f34d8b30c16")
+		)
+		(fp_circle
+			(center -33 24.4)
+			(end -31.4 24.4)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "57d2b581-bdf8-43d2-961b-24fb4ce1dfda")
+		)
+		(fp_circle
+			(center -31.2 -1.16)
+			(end -30.95 -1.16)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill yes)
 			(layer "B.SilkS")
-			(uuid "4401ffb9-6b97-45f1-8ca8-b8b363b963df")
+			(uuid "ff79ac50-18f6-4a66-a579-ac211d749db0")
+		)
+		(fp_circle
+			(center -3.81 -16.85)
+			(end -3.56 -16.85)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "b282f7d6-481b-4e4a-8520-65dc1bc353de")
+		)
+		(fp_circle
+			(center 33 -19)
+			(end 34.6 -19)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "48f80537-2f82-4a32-8769-a6c5e7da3c82")
+		)
+		(fp_circle
+			(center 33 24.4)
+			(end 34.6 24.4)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "67db29a3-7813-4842-997d-68c20aa6b70e")
+		)
+		(fp_poly
+			(pts
+				(xy -35.12 -21.47) (xy 35.12 -21.47) (xy 35.12 26.77) (xy 10.88 26.77) (xy 10.88 23.02) (xy -10.88 23.02)
+				(xy -10.88 26.77) (xy -35.12 26.77)
+			)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "5b9359c9-2c2d-44a6-9200-551dff828250")
 		)
 		(fp_rect
 			(start -28.75 -14.7)
@@ -192,37 +260,26 @@
 			(uuid "b939444e-cbdb-4d22-99f8-36e262050d52")
 		)
 		(fp_rect
-			(start -36.5 -19.3)
-			(end 36.5 24.7)
+			(start -35.5 -21.85)
+			(end 35.5 27.15)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "B.CrtYd")
-			(uuid "04643f8e-866b-4374-bf11-1a77840b6abb")
+			(uuid "9a28c634-5109-47a4-bc5f-03716a176dc6")
 		)
 		(fp_rect
-			(start -36.5 -19.3)
-			(end 36.5 24.7)
+			(start -35.5 -21.85)
+			(end 35.5 27.15)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "5fa5cc48-7e6e-4ca9-9b11-c61bd2d253f9")
-		)
-		(fp_rect
-			(start -36 -18.8)
-			(end 36 24.2)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "5f6a40fc-0678-41c7-9034-b11fc97c498d")
+			(uuid "c5afee18-23af-49b8-858b-e07dcd8869ff")
 		)
 		(fp_rect
 			(start -31.05 -16.7)
@@ -257,6 +314,19 @@
 			(layer "F.Fab")
 			(uuid "cf280edb-1985-4a2f-97a4-6010eb06b42d")
 		)
+		(fp_poly
+			(pts
+				(xy -35 -21.35) (xy 35 -21.35) (xy 35 26.65) (xy 11 26.65) (xy 11 22.9) (xy -11 22.9) (xy -11 26.65)
+				(xy -35 26.65)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "b0d5729f-29d2-4278-aaad-f39e9d25e907")
+		)
 		(fp_text user "REF**"
 			(at 0 -22.85 0)
 			(unlocked yes)
@@ -281,36 +351,8 @@
 				)
 			)
 		)
-		(pad "" np_thru_hole circle
-			(at -34 -16.8)
-			(size 2.2 2.2)
-			(drill 2.2)
-			(layers "*.Cu" "*.Mask")
-			(uuid "4c3c0db5-8e4e-4e81-bdc2-7c320337daf3")
-		)
-		(pad "" np_thru_hole circle
-			(at -34 22.2)
-			(size 2.2 2.2)
-			(drill 2.2)
-			(layers "*.Cu" "*.Mask")
-			(uuid "ff7882dc-dbe1-49dd-bf6d-9d1a2b4c1b1f")
-		)
-		(pad "" np_thru_hole circle
-			(at 34 -16.8)
-			(size 2.2 2.2)
-			(drill 2.2)
-			(layers "*.Cu" "*.Mask")
-			(uuid "cf1e88fa-40d4-4959-b040-78120a4f926b")
-		)
-		(pad "" np_thru_hole circle
-			(at 34 22.2)
-			(size 2.2 2.2)
-			(drill 2.2)
-			(layers "*.Cu" "*.Mask")
-			(uuid "3855b4f6-9418-4b24-b1d1-dc04e1026a24")
-		)
 		(pad "1" thru_hole rect
-			(at -33.55 6.51)
+			(at -33.15 -1.16)
 			(size 1.7 1.7)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -318,8 +360,16 @@
 			(net "GND")
 			(uuid "dfefeb77-cc11-4032-8d41-5a203ea998c3")
 		)
+		(pad "1" thru_hole rect
+			(at -3.81 -18.8)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "f3b9f2bd-e013-444b-a1a3-cf3042f614cc")
+		)
 		(pad "2" thru_hole oval
-			(at -33.55 3.97)
+			(at -33.15 1.38)
 			(size 1.7 1.7)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -327,8 +377,16 @@
 			(net "+3V3")
 			(uuid "805c97b2-ee51-4657-abaa-5a6f345eaf03")
 		)
+		(pad "2" thru_hole oval
+			(at -1.27 -18.8)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "caf390bc-0797-43ea-b0c5-19b8debb770c")
+		)
 		(pad "3" thru_hole oval
-			(at -33.55 1.43)
+			(at -33.15 3.92)
 			(size 1.7 1.7)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -336,14 +394,30 @@
 			(net "I2C_B_SCL")
 			(uuid "465a2df4-293e-42bc-b267-694ceb11b714")
 		)
+		(pad "3" thru_hole oval
+			(at 1.27 -18.8)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "8f8fc5a3-229c-4fed-9aec-d2b14ae15bd4")
+		)
 		(pad "4" thru_hole oval
-			(at -33.55 -1.11)
+			(at -33.15 6.46)
 			(size 1.7 1.7)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "I2C_B_SDA")
 			(uuid "3094af3b-5dc8-4c86-bbb0-b906de76e481")
+		)
+		(pad "4" thru_hole oval
+			(at 3.81 -18.8)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "4a2a67ab-7a7c-4bf7-abfb-ba14e3166557")
 		)
 		(embedded_fonts no)
 	)
@@ -958,7 +1032,7 @@
 	(footprint "R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "4bb661d1-b665-4437-92be-ac498843e5ec")
-		(at 163.44272 39.49632)
+		(at 170 46.5)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1"
@@ -1110,7 +1184,7 @@
 	(footprint "R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "4e2e9a40-3f6c-4411-90f8-8f3506f1c212")
-		(at 163.44272 45.49632)
+		(at 170.175 40)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R3"
@@ -3377,7 +3451,7 @@
 			(uuid "74b52143-8b7e-4534-a34f-7d79813d71f9")
 		)
 		(fp_text user "GND"
-			(at 21.59 -53.34 -90)
+			(at 21.59 -53.34 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "45c4dc9b-1646-4344-a8d5-314e932435d5")
@@ -3390,7 +3464,7 @@
 			)
 		)
 		(fp_text user "GND"
-			(at 1.52032 -53.33728 -90)
+			(at 1.52032 -53.33728 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "47ef590e-a560-478c-bf7f-9eae996b1dd4")
@@ -3403,7 +3477,7 @@
 			)
 		)
 		(fp_text user "GND"
-			(at 21.59 -50.8 -90)
+			(at 21.59 -50.8 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "22db5fc3-9d0c-4df0-ac2b-7dbb4947db15")
@@ -3416,7 +3490,7 @@
 			)
 		)
 		(fp_text user "5V"
-			(at 1.52032 -50.79728 -90)
+			(at 1.52032 -50.79728 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "c6443e07-ac7b-46b5-b120-d74ae9b21747")
@@ -3429,7 +3503,7 @@
 			)
 		)
 		(fp_text user "GPIO19"
-			(at 21.59 -48.26 -90)
+			(at 21.59 -48.26 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "f0cd2866-bc10-4b09-b20f-8cb3b54a3ee1")
@@ -3442,7 +3516,7 @@
 			)
 		)
 		(fp_text user "GPIO14"
-			(at 1.27 -48.26 -90)
+			(at 1.27 -48.26 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "5e27e98d-9a42-46a6-b507-708d0f5aeb38")
@@ -3455,7 +3529,7 @@
 			)
 		)
 		(fp_text user "GPIO20"
-			(at 21.59 -45.72 -90)
+			(at 21.59 -45.72 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "8a704b6c-7f26-4983-b59f-34def9a89ecc")
@@ -3468,7 +3542,7 @@
 			)
 		)
 		(fp_text user "GPIO13"
-			(at 1.27 -45.72 -90)
+			(at 1.27 -45.72 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "07bf25eb-1507-4562-831c-e5ae7ad17082")
@@ -3481,7 +3555,7 @@
 			)
 		)
 		(fp_text user "GPIO21"
-			(at 21.59 -43.18 -90)
+			(at 21.59 -43.18 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "f7ec9cc1-8959-48f5-8768-1f04634c4718")
@@ -3494,7 +3568,7 @@
 			)
 		)
 		(fp_text user "GPIO12"
-			(at 1.27 -43.18 -90)
+			(at 1.27 -43.18 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "5340f141-b524-48ea-b0b1-1a09500976c7")
@@ -3507,7 +3581,7 @@
 			)
 		)
 		(fp_text user "GPIO47"
-			(at 21.59 -40.64 -90)
+			(at 21.59 -40.64 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "fa1bf16e-5e34-4f8b-8f64-8c61b6ee6531")
@@ -3520,7 +3594,7 @@
 			)
 		)
 		(fp_text user "GPIO11"
-			(at 1.27 -40.64 -90)
+			(at 1.27 -40.64 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "8e5c8271-c5dd-44ef-a380-dcb8909725c5")
@@ -3533,7 +3607,7 @@
 			)
 		)
 		(fp_text user "GPIO48"
-			(at 21.59 -38.1 -90)
+			(at 21.59 -38.1 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "b9a750b5-d0d6-4246-8581-999283210512")
@@ -3546,7 +3620,7 @@
 			)
 		)
 		(fp_text user "GPIO10"
-			(at 1.27 -38.1 -90)
+			(at 1.27 -38.1 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a01e6845-ee32-45ff-b7da-49000dd0beb5")
@@ -3559,7 +3633,7 @@
 			)
 		)
 		(fp_text user "GPIO45"
-			(at 21.59 -35.56 -90)
+			(at 21.59 -35.56 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "d7f8789a-53ba-4dab-98ce-8e99a8a6e7b4")
@@ -3572,7 +3646,7 @@
 			)
 		)
 		(fp_text user "GPIO9"
-			(at 1.27 -35.56 -90)
+			(at 1.27 -35.56 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "841d3b8e-8ee7-47fd-b480-43c7ddea3a09")
@@ -3585,7 +3659,7 @@
 			)
 		)
 		(fp_text user "GPIO0"
-			(at 21.59 -33.02 -90)
+			(at 21.59 -33.02 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "77835614-179e-4332-b32f-445ff8b7942e")
@@ -3598,7 +3672,7 @@
 			)
 		)
 		(fp_text user "GPIO46"
-			(at 1.27 -33.02 -90)
+			(at 1.27 -33.02 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "fd7261ce-8386-41dc-b231-db0c84158637")
@@ -3611,7 +3685,7 @@
 			)
 		)
 		(fp_text user "GPIO35"
-			(at 21.59 -30.48 -90)
+			(at 21.59 -30.48 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "22320053-0c6a-4a17-ab80-f5ceb698b9c9")
@@ -3624,7 +3698,7 @@
 			)
 		)
 		(fp_text user "GPIO3"
-			(at 1.27 -30.48 -90)
+			(at 1.27 -30.48 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "6fbdae22-89a4-4a48-aede-08b26ab93d39")
@@ -3637,7 +3711,7 @@
 			)
 		)
 		(fp_text user "GPIO36"
-			(at 21.59 -27.94 -90)
+			(at 21.59 -27.94 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "19fe0baa-7ce3-4e7e-a0e3-8a92e062b116")
@@ -3650,7 +3724,7 @@
 			)
 		)
 		(fp_text user "GPIO8"
-			(at 1.27 -27.94 -90)
+			(at 1.27 -27.94 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "91d158aa-9738-4b98-9278-b86822292b67")
@@ -3663,7 +3737,7 @@
 			)
 		)
 		(fp_text user "GPIO37"
-			(at 21.59 -25.4 -90)
+			(at 21.59 -25.4 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "874b3a92-7b9f-48d6-9331-84f5bfe67c06")
@@ -3676,7 +3750,7 @@
 			)
 		)
 		(fp_text user "GPIO18"
-			(at 1.27 -25.4 -90)
+			(at 1.27 -25.4 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "544668aa-e24e-49ff-adbc-b06f2b71e48b")
@@ -3689,7 +3763,7 @@
 			)
 		)
 		(fp_text user "GPIO38"
-			(at 21.59 -22.86 -90)
+			(at 21.59 -22.86 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "4db407e0-a766-43c3-b817-0ab2224de374")
@@ -3702,7 +3776,7 @@
 			)
 		)
 		(fp_text user "GPIO17"
-			(at 1.27 -22.86 -90)
+			(at 1.27 -22.86 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "5e4b5880-168d-4cee-830e-a31047b2df08")
@@ -3715,7 +3789,7 @@
 			)
 		)
 		(fp_text user "GPIO39/MTCK"
-			(at 21.59 -20.32 -90)
+			(at 21.59 -20.32 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "7209c931-f8e2-43f5-bb4d-39049ea7aad9")
@@ -3728,7 +3802,7 @@
 			)
 		)
 		(fp_text user "GPIO16"
-			(at 1.27 -20.32 -90)
+			(at 1.27 -20.32 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "649ececd-3dfe-4ce7-bc3e-f0bcce1b81ee")
@@ -3741,7 +3815,7 @@
 			)
 		)
 		(fp_text user "GPIO40/MTDO"
-			(at 21.59 -17.78 -90)
+			(at 21.59 -17.78 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a8a8e87e-0638-4a7c-afa0-7a3607a19ed7")
@@ -3754,7 +3828,7 @@
 			)
 		)
 		(fp_text user "GPIO15"
-			(at 1.27 -17.78 -90)
+			(at 1.27 -17.78 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "9759ac0a-4cad-4dd6-a712-6cc737ac5657")
@@ -3767,7 +3841,7 @@
 			)
 		)
 		(fp_text user "GPIO41/MTDI"
-			(at 21.59 -15.24 -90)
+			(at 21.59 -15.24 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "c2390189-bab9-4b1f-a228-4f054af0a725")
@@ -3780,7 +3854,7 @@
 			)
 		)
 		(fp_text user "GPIO7"
-			(at 1.27 -15.24 -90)
+			(at 1.27 -15.24 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "315acf50-457d-43b6-a6f3-915296856353")
@@ -3793,7 +3867,7 @@
 			)
 		)
 		(fp_text user "GPIO42/MTMS"
-			(at 21.59 -12.7 -90)
+			(at 21.59 -12.7 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "b75188f3-d2df-4365-ab0c-f8b42980a4ea")
@@ -3806,7 +3880,7 @@
 			)
 		)
 		(fp_text user "GPIO6"
-			(at 1.27 -12.7 -90)
+			(at 1.27 -12.7 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "098dfcb6-e61d-4e57-8404-8a91051bd59e")
@@ -3819,7 +3893,7 @@
 			)
 		)
 		(fp_text user "GPIO2"
-			(at 21.59 -10.16 -90)
+			(at 21.59 -10.16 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "f0736135-2cf2-4f78-baa0-4743be506e35")
@@ -3832,7 +3906,7 @@
 			)
 		)
 		(fp_text user "GPIO5"
-			(at 1.27 -10.16 -90)
+			(at 1.27 -10.16 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "e6e7c2a8-4bae-43e8-aa48-52a5de6bddaf")
@@ -3845,7 +3919,7 @@
 			)
 		)
 		(fp_text user "GPIO1"
-			(at 21.59 -7.62 -90)
+			(at 21.59 -7.62 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "b4bf3640-3c2a-408f-a61b-ca3ece87a93f")
@@ -3858,7 +3932,7 @@
 			)
 		)
 		(fp_text user "GPIO4"
-			(at 1.27 -7.62 -90)
+			(at 1.27 -7.62 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a8e7a19d-9908-4ff3-b450-2fc7a49a9b17")
@@ -3871,7 +3945,7 @@
 			)
 		)
 		(fp_text user "GPIO44/U0RXD"
-			(at 21.59 -5.08 -90)
+			(at 21.59 -5.08 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "e0d3ed46-e34b-4eb2-9c48-9a2e72848eb1")
@@ -3884,7 +3958,7 @@
 			)
 		)
 		(fp_text user "EN/RESET"
-			(at 8.88632 -5.07728 -90)
+			(at 8.88632 -5.07728 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "86219249-394e-4531-9e67-26bed3d006ec")
@@ -3897,7 +3971,7 @@
 			)
 		)
 		(fp_text user "GPIO43/U0TXD"
-			(at 21.59 -2.54 -90)
+			(at 21.59 -2.54 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "8e3bc0dd-a696-49b0-888c-b96429776648")
@@ -3910,7 +3984,7 @@
 			)
 		)
 		(fp_text user "3V3"
-			(at 1.27 -2.54 -90)
+			(at 1.27 -2.54 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "15eb44e0-438e-4361-a6ee-0281ffc47641")
@@ -3923,7 +3997,7 @@
 			)
 		)
 		(fp_text user "GND"
-			(at 21.59 0 -90)
+			(at 21.59 0 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "5145d213-d5a8-4a33-b7ce-979f4350cf43")
@@ -3936,7 +4010,7 @@
 			)
 		)
 		(fp_text user "3V3"
-			(at 1.27 0 -90)
+			(at 1.27 0 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "62be52d1-8de3-462c-beec-7741cf0a63b4")
@@ -4790,7 +4864,7 @@
 	(footprint "R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "b3ae1827-8bc5-4cb9-996b-5571f05ab4bb")
-		(at 163.44272 48.49632)
+		(at 170.175 37)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R4"
@@ -4942,13 +5016,13 @@
 	(footprint "R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "f1443635-ddc8-4397-8c09-d0d1cbff85c1")
-		(at 163.44272 42.49632)
+		(at 170.175 43)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R2"
 			(at 0 1.43 180)
 			(layer "B.SilkS")
-			(uuid "841b1c93-6598-4eef-a9f3-e1a0bee9e905")
+			(uuid "de947183-cd6f-4746-bbdf-433545cc8625")
 			(effects
 				(font
 					(size 1 1)
@@ -4960,7 +5034,7 @@
 		(property "Value" "10k"
 			(at 0 -1.43 180)
 			(layer "B.Fab")
-			(uuid "24c2b579-232b-4a07-9838-4572d9efcae5")
+			(uuid "d2afa37a-98a6-4944-bf2d-2836acdf13ff")
 			(effects
 				(font
 					(size 1 1)
@@ -4973,7 +5047,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "e843ebca-25dd-4eb3-982c-9d9bedffbd56")
+			(uuid "5e295333-eed0-4676-b4c0-7c1f89e23896")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4985,7 +5059,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "96449d66-8079-4366-8776-e75ec62ee4bf")
+			(uuid "59d7ad13-88e1-4ad2-a160-1429959638c5")
 			(effects
 				(font
 					(size 1.27 1.27)

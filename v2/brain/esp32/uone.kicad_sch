@@ -4714,7 +4714,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Espressif:ESP32-S3-DevKitC"
+		(property "Footprint" "uMODULAR:ESP32-S3-DevKitC"
 			(at 110.49 144.78 0)
 			(hide yes)
 			(effects

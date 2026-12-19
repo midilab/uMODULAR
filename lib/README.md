@@ -17,9 +17,11 @@ Reusable uMODULAR schematic modules and third-party parts.
     courtyard (the part lives inside the keyswitch envelope). Both variants carry
     a silk cathode bar, and the THT cathode pad is square.
 
-The `uMODULAR` library here holds the track_strip parts. Brain-only parts
-(`Espressif.*` and the brain's own `uMODULAR.pretty`, with the 2.42" OLED) live in
-`v2/brain/`; see `v2/brain/README.md`.
+The `uMODULAR` library here holds the track_strip parts. The brain project
+`v2/brain/esp32/` is self-contained: its `components.kicad_sym` and its own
+`components.pretty` (ESP32-S3-DevKitC, the 2.42" OLED, plus copies of the parts here) live
+in that folder; see `v2/brain/esp32/README.md`. Changes to footprints here are not
+picked up by the brain automatically — copy them over.
 
 ## Module sheets
 
