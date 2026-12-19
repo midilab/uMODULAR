@@ -1036,7 +1036,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "4bb661d1-b665-4437-92be-ac498843e5ec")
-		(at 170.175 74.44368)
+		(at 170.175 77.29868)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1"
@@ -1189,7 +1189,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "4e2e9a40-3f6c-4411-90f8-8f3506f1c212")
-		(at 170.35 67.94368)
+		(at 170.35 70.79868)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R3"
@@ -1999,7 +1999,7 @@
 	(footprint "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5"
 		(layer "B.Cu")
 		(uuid "5fa601d2-cd7d-466e-8300-f303bba8608c")
-		(at 181.035 70.47 -90)
+		(at 181.035 73.325 -90)
 		(descr "Micro SD, SMD, right-angle, push-pull (https://www.hirose.com/product/en/download_file/key_name/DM3AT-SF-PEJM5/category/Drawing%20(2D)/doc_file_id/44099/?file_category_id=6&item_id=06090031000&is_series=)")
 		(tags "Micro SD")
 		(property "Reference" "J1"
@@ -2641,7 +2641,7 @@
 			)
 			(polygon
 				(pts
-					(xy 177.01 63.995) (xy 177.01 63.245) (xy 173.76 63.245) (xy 173.76 63.995)
+					(xy 177.01 66.85) (xy 177.01 66.1) (xy 173.76 66.1) (xy 173.76 66.85)
 				)
 			)
 		)
@@ -2671,7 +2671,7 @@
 			)
 			(polygon
 				(pts
-					(xy 179.61 64.345) (xy 179.61 65.045) (xy 187.21 65.045) (xy 187.21 64.345)
+					(xy 179.61 67.2) (xy 179.61 67.9) (xy 187.21 67.9) (xy 187.21 67.2)
 				)
 			)
 		)
@@ -2701,7 +2701,7 @@
 			)
 			(polygon
 				(pts
-					(xy 179.91 73.745) (xy 179.91 65.045) (xy 178.31 65.045) (xy 178.31 73.745)
+					(xy 179.91 76.6) (xy 179.91 67.9) (xy 178.31 67.9) (xy 178.31 76.6)
 				)
 			)
 		)
@@ -2731,7 +2731,7 @@
 			)
 			(polygon
 				(pts
-					(xy 181.81 63.995) (xy 181.81 63.245) (xy 178.21 63.245) (xy 178.21 63.995)
+					(xy 181.81 66.85) (xy 181.81 66.1) (xy 178.21 66.1) (xy 178.21 66.85)
 				)
 			)
 		)
@@ -2761,7 +2761,7 @@
 			)
 			(polygon
 				(pts
-					(xy 188.01 73.395) (xy 188.01 75.945) (xy 189.36 75.945) (xy 189.36 73.395)
+					(xy 188.01 76.25) (xy 188.01 78.8) (xy 189.36 78.8) (xy 189.36 76.25)
 				)
 			)
 		)
@@ -4845,7 +4845,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "b3ae1827-8bc5-4cb9-996b-5571f05ab4bb")
-		(at 170.35 64.94368)
+		(at 170.35 67.79868)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R4"
@@ -4998,7 +4998,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "f1443635-ddc8-4397-8c09-d0d1cbff85c1")
-		(at 170.35 70.94368)
+		(at 170.35 73.79868)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R2"
@@ -5155,7 +5155,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "D2"
-			(at 0 2.4 180)
+			(at 0 5.255 180)
 			(layer "B.SilkS")
 			(uuid "13fb4471-ee62-407f-88e2-32985b1cf5fb")
 			(effects
