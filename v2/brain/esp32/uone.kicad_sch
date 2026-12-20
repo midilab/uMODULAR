@@ -3175,6 +3175,216 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Audio:AudioJack3"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "AudioJack3"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Audio Jack, 3 Poles (Stereo / TRS)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "audio jack receptacle stereo headphones phones TRS connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Jack*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AudioJack3_0_1"
+				(rectangle
+					(start -5.08 -5.08)
+					(end -6.35 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 -2.54)
+						(xy -1.27 -3.175)
+						(xy -0.635 -2.54)
+						(xy -0.635 0)
+						(xy 2.54 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54)
+						(xy 0.635 -3.175)
+						(xy 1.27 -2.54)
+						(xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.54 3.81)
+					(end -5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54)
+						(xy -2.54 2.54)
+						(xy -2.54 -2.54)
+						(xy -3.175 -3.175)
+						(xy -3.81 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "AudioJack3_1_1"
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "R"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "T"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(no_connect
 		(at 327.66 170.18)
@@ -3549,6 +3759,55 @@
 		)
 		(uuid "b7f35d86-74c9-4af3-8e3b-06c2e6599426")
 	)
+	(wire
+		(pts
+			(xy 93.98 133.35)
+			(xy 88.9 133.35)
+		)
+		(uuid "86e8fae2-0dcd-4e23-9aa7-79cf64089b9e")
+	)
+	(wire
+		(pts
+			(xy 93.98 175.26)
+			(xy 88.9 175.26)
+		)
+		(uuid "2808d435-ac6e-4804-ab7e-7bb3b82709a9")
+	)
+	(wire
+		(pts
+			(xy 93.98 177.8)
+			(xy 88.9 177.8)
+		)
+		(uuid "0675ede0-5db7-4d6c-bbc5-88f6f2722e31")
+	)
+	(wire
+		(pts
+			(xy 93.98 180.34)
+			(xy 88.9 180.34)
+		)
+		(uuid "a0f01f6e-2aa6-4587-a2ec-ddf252a2b8dd")
+	)
+	(wire
+		(pts
+			(xy 55.88 182.88)
+			(xy 58.42 182.88)
+		)
+		(uuid "62b605f9-f1db-4161-87e4-3e3f2c57f047")
+	)
+	(wire
+		(pts
+			(xy 55.88 180.34)
+			(xy 58.42 180.34)
+		)
+		(uuid "f3f919e4-7e31-4ebd-ab48-fdcc1498ff87")
+	)
+	(wire
+		(pts
+			(xy 55.88 177.8)
+			(xy 58.42 177.8)
+		)
+		(uuid "76f88bb2-8478-4c3c-835a-db00784ba6e6")
+	)
 	(text "External bus (global labels): SPI_CLOCK, SPI_CS, SPI_MOSI out; SPI_MISO in from the last track_strip."
 		(at 20 75 0)
 		(effects
@@ -3558,6 +3817,38 @@
 			(justify left bottom)
 		)
 		(uuid "6578d116-1e75-4d0a-a672-eb2384c0a4a5")
+	)
+	(text "UONE educore / ESP32-S3-WROOM-1-N16R8 (embedded, sheet ESP32-S3)"
+		(at 20 17 0)
+		(effects
+			(font
+				(size 2 2)
+				(thickness 0.4)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "1a1a1b2b-2132-4905-8021-e671d74c4dd1")
+	)
+	(text "3.3V logic rail from the on-board AMS1117-3.3 (USB-C VBUS in), ~1 A budget.\nSPI2 (FSPI): microSD - CS10 CLK12 MOSI11 MISO13 CD14.\nSPI3 (GPIO matrix): key/strip bus - CS4 CLK5 MOSI6 MISO7.\nPUSH8 is the LAST 74HC165 in the MISO chain: strip MISO -> PUSH8 -> GPIO7.\nGPIO35-37 are the N16R8 octal PSRAM: leave unconnected. USB on GPIO19/20, RGB LED on GPIO38."
+		(at 20 25 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "0c85ea47-f1e9-4fd8-adb6-5d55c4784287")
+	)
+	(text "Module bus - two I2C front ends, one connector each. JST-PH 5-pin, wired 1:1, same pin order on the brain and on every module:\n1 GND, 2 +3V3_BUS, 3 IRQ, 4 SDA, 5 SCL (IRQ next to the power pair, two pins away from the clock).\nI2C-A (strict): GPIO1 SDA / GPIO2 SCL / GPIO15 IRQ.  I2C-B (bulk): GPIO8 SDA / GPIO9 SCL / GPIO16 IRQ.\n1.2k pull-ups only here (SDA, SCL and IRQ per bus) - a module must never add its own.\nF1 1A polyfuse feeds +3V3_BUS from the on-board 3V3 LDO; every module fuses its own 0.5A tap.\nD1/D2 (USBLC6-4SC6) clamp SDA/SCL/IRQ at the connector. No series resistor on the master:\nit drives the bus directly, and every slave already carries 220R on its tap."
+		(at 140 200 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c1183110-77ce-45b4-bd5a-861269bc0a57")
 	)
 	(label "SD_CLK"
 		(at 327.66 180.34 180)
@@ -3727,6 +4018,66 @@
 			(justify left bottom)
 		)
 		(uuid "90f62bee-5ed0-4006-a575-4b6824b5be13")
+	)
+	(label "VBUS"
+		(at 88.9 133.35 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fc1f1773-df5d-436c-adb5-c3894728cf1a")
+	)
+	(label "VBUS"
+		(at 88.9 175.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "19cb41ed-dc07-426d-a617-9621281b4b6d")
+	)
+	(label "AUDIO_OUT_L"
+		(at 88.9 177.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "712a692b-32ed-4490-9287-27519db745c3")
+	)
+	(label "AUDIO_OUT_R"
+		(at 88.9 180.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c79524e2-011f-4b1f-b467-fd153da30d22")
+	)
+	(label "AUDIO_OUT_L"
+		(at 58.42 182.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c27dc4fb-71d3-4544-8ed0-ab17abc670b2")
+	)
+	(label "AUDIO_OUT_R"
+		(at 58.42 180.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cabdd5cb-5804-4abd-811c-77bdc246e9a7")
 	)
 	(global_label "+3V3"
 		(shape input)
@@ -4344,6 +4695,17 @@
 		)
 		(uuid "f3c9f785-4b31-404e-9d53-a7004982457a")
 	)
+	(global_label "GND"
+		(shape passive)
+		(at 58.42 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9bb7bd33-5b1b-4e33-a45e-19152f00df96")
+	)
 	(sheet
 		(at 234.95 30.48)
 		(size 95 75)
@@ -4476,6 +4838,10 @@
 			(at 144.78 146.05 0)
 			(uuid "b2034478-e5b7-4b77-9ab4-deddf5158140")
 		)
+		(pin "VBUS" output
+			(at 93.98 133.35 180)
+			(uuid "dbe49bf1-dfcb-4008-a5c2-0e7b710ad083")
+		)
 		(instances
 			(project "uone"
 				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
@@ -4484,22 +4850,65 @@
 			)
 		)
 	)
-	
-  (text "UONE educore / ESP32-S3-WROOM-1-N16R8 (embedded, sheet ESP32-S3)"
-    (at 20 17 0)
-    (effects (font (size 2 2) (thickness 0.4) (bold yes)) (justify left bottom))
-    (uuid "1a1a1b2b-2132-4905-8021-e671d74c4dd1")
-  )
-  (text "3.3V logic rail from the on-board AMS1117-3.3 (USB-C VBUS in), ~1 A budget.\nSPI2 (FSPI): microSD - CS10 CLK12 MOSI11 MISO13 CD14.\nSPI3 (GPIO matrix): key/strip bus - CS4 CLK5 MOSI6 MISO7.\nPUSH8 is the LAST 74HC165 in the MISO chain: strip MISO -> PUSH8 -> GPIO7.\nGPIO35-37 are the N16R8 octal PSRAM: leave unconnected. USB on GPIO19/20, RGB LED on GPIO38."
-    (at 20 25 0)
-    (effects (font (size 1.5 1.5)) (justify left bottom))
-    (uuid "0c85ea47-f1e9-4fd8-adb6-5d55c4784287")
-  )
-  (text "Module bus - two I2C front ends, one connector each. JST-PH 5-pin, wired 1:1, same pin order on the brain and on every module:\n1 GND, 2 +3V3_BUS, 3 IRQ, 4 SDA, 5 SCL (IRQ next to the power pair, two pins away from the clock).\nI2C-A (strict): GPIO1 SDA / GPIO2 SCL / GPIO15 IRQ.  I2C-B (bulk): GPIO8 SDA / GPIO9 SCL / GPIO16 IRQ.\n1.2k pull-ups only here (SDA, SCL and IRQ per bus) - a module must never add its own.\nF1 1A polyfuse feeds +3V3_BUS from the on-board 3V3 LDO; every module fuses its own 0.5A tap.\nD1/D2 (USBLC6-4SC6) clamp SDA/SCL/IRQ at the connector. No series resistor on the master:\nit drives the bus directly, and every slave already carries 220R on its tap."
-    (at 140 200 0)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "c1183110-77ce-45b4-bd5a-861269bc0a57")
-  )(symbol
+	(sheet
+		(at 93.98 172.72)
+		(size 40.64 15.24)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "52046974-c537-422f-8488-23859231d0a8")
+		(property "Sheetname" "Audio"
+			(at 93.98 172.085 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "audio.kicad_sch"
+			(at 93.98 188.595 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "VBUS" input
+			(at 93.98 175.26 180)
+			(uuid "a8658e7e-f9a8-403a-83e1-6cd6a944e095")
+		)
+		(pin "AUDIO_OUT_L" output
+			(at 93.98 177.8 180)
+			(uuid "6d2eee17-758e-4551-b54b-105445e19ff1")
+		)
+		(pin "AUDIO_OUT_R" output
+			(at 93.98 180.34 180)
+			(uuid "926dbeb0-136d-4975-b845-72228f440977")
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(page "4")
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:Micro_SD_Card_Det_Hirose_DM3AT")
 		(at 350.52 180.34 0)
 		(unit 1)
@@ -5675,7 +6084,7 @@
 				)
 			)
 		)
-		(property "Footprint" "uMODULAR:OLED_2.42in_SSD1309_128x64_Window"
+		(property "Footprint" "uMODULAR:OLED_2.42in_SSD1309_128x64_Window_TopHeader"
 			(at 200.66 246.38 0)
 			(hide yes)
 			(effects
@@ -5711,6 +6120,84 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Connector_Audio:AudioJack3")
+		(at 50.8 180.34 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "47b746b5-5967-4537-b13d-0d1db232d96f")
+		(property "Reference" "J6"
+			(at 50.8 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PJ-313D"
+			(at 50.8 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal"
+			(at 50.8 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://jlcpcb.com/partdetail/C668608"
+			(at 50.8 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Audio Jack, 3 Poles (Stereo / TRS)"
+			(at 50.8 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C668608"
+			(at 50.8 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "PJ-313D"
+			(at 50.8 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(embedded_fonts no)
 	(sheet_instances
 		(path "/"

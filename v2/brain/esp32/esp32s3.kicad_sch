@@ -3358,18 +3358,6 @@
 		(uuid "822683ff-b183-48dd-9c64-0e9edb3805c4")
 	)
 	(no_connect
-		(at 265.43 149.86)
-		(uuid "f5807f1e-4bd2-4259-957e-49e86e7954d3")
-	)
-	(no_connect
-		(at 265.43 152.4)
-		(uuid "f3d1484a-ad46-4f82-af5d-787e5559322d")
-	)
-	(no_connect
-		(at 265.43 154.94)
-		(uuid "526a8818-c5d4-4b06-8af7-f3b4d74ead4e")
-	)
-	(no_connect
 		(at 265.43 157.48)
 		(uuid "f873d184-0b35-4ac8-8f1d-20db3bc9b7eb")
 	)
@@ -3894,6 +3882,38 @@
 			(xy 93.98 58.42)
 		)
 		(uuid "a2f0a3ef-d7e5-4c78-862a-b0b855d568b9")
+	)
+	(wire
+		(pts
+			(xy 265.43 149.86)
+			(xy 267.97 149.86)
+		)
+		(uuid "8bccbe81-41c2-4b63-a133-4b83b11d6833")
+	)
+	(wire
+		(pts
+			(xy 265.43 152.4)
+			(xy 267.97 152.4)
+		)
+		(uuid "993cae3a-fd22-4c21-b27d-8ae595f08b0b")
+	)
+	(wire
+		(pts
+			(xy 265.43 154.94)
+			(xy 267.97 154.94)
+		)
+		(uuid "0d1c7a28-6960-4856-9a9d-20096c6dc2e2")
+	)
+	(wire
+		(pts
+			(xy 93.98 58.42)
+			(xy 88.9 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9d92afd-0402-4cd4-8ab9-0e5b3923c54c")
 	)
 	(label "VBUS"
 		(at 68.58 124.46 0)
@@ -4570,6 +4590,39 @@
 		)
 		(uuid "218221fc-5e2e-4215-a37b-4053921e1960")
 	)
+	(global_label "DAC_BCK"
+		(shape output)
+		(at 267.97 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1fa56b97-097f-4bd9-81bd-e8b0456026b8")
+	)
+	(global_label "DAC_LRCK"
+		(shape output)
+		(at 267.97 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "caab8f3a-a0e5-4946-8a4a-ab7c9fff8e8d")
+	)
+	(global_label "DAC_DIN"
+		(shape output)
+		(at 267.97 154.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "29325a25-f53a-45e6-adf8-d415616ab768")
+	)
 	(hierarchical_label "SPI_MISO_MCU"
 		(shape input)
 		(at 229.87 144.78 180)
@@ -4635,6 +4688,17 @@
 			(justify right)
 		)
 		(uuid "ab6e8eaa-2bc2-4a56-a428-9925c3a321b4")
+	)
+	(hierarchical_label "VBUS"
+		(shape output)
+		(at 88.9 58.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "eb4e3cea-f1d0-43dc-96f8-70652aae8248")
 	)
 	(symbol
 		(lib_id "RF_Module:ESP32-S3-WROOM-1")
