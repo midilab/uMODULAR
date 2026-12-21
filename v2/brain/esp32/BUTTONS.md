@@ -225,6 +225,67 @@ stencil $16.42), so **+$57.83 per order** (JLCPCB fee page, 2026-10-22). The opt
   gull-wing switch joints to do by hand. The back is tight there, though: U1's courtyard
   covers x 78–119, y 89–137.
 
+## Smaller buttons (research, 2026-12-21)
+
+The goal: the same quality and life as the SKHM in a smaller part, with a stem that works
+bare on the panel and under a case's own key or plunger. Sources: the JLCPCB catalog (Konnect
+database, snapshot 2026-12-19), the maker datasheets and Alps' SKRP series page.
+
+| Part | LCSC | Size W × D × H (mm) | Stem | Force / life | Price (break) | Stock | Stock KiCad footprint | Courtyard |
+|---|---|---|---|---|---|---|---|---|
+| *SKHMQLE010 (current)* | C139767 | 6.2 × 6.5 × 3.1 | Ø3, 0.5 above body | 1.57 N / 300k | $0.12 (50+: $0.08) | 3,771 | none (custom) | 10.5 × 7.0 |
+| **Alps SKRPANE010** | **C470426** | **4.2 × 3.2 × 2.5** | **oval ≈ 3.0 × 2.2, 0.7 above body** | **1.57 N / 1,000,000** | **$0.205 (50+: $0.168)** | 8,062 | `SW_SPST_PTS810` | **5.7 × 3.7** |
+| Alps SKRPAKE010 | C19724062 | as SKRPANE010 | as SKRPANE010 | 1.0 N, 0.15 mm travel / 1,000,000 | $0.235 | 6,082 | same | same |
+| Alps SKRPASE010 | C470427 | as SKRPANE010 | as SKRPANE010 | 2.55 N / 500k | $0.165 | 18,792 | same | same |
+| Alps SKRPABE010 | C115360 | as SKRPANE010 | as SKRPANE010 | 1.57 N / 100k | $0.075 (100+: $0.061) | 33,972 | same | same |
+| Panasonic EVQP2202M | C528967 | 4.7 × 3.5 × 2.1 | rectangular push plate | 1.6 N / 1,000,000 | $0.337 (50+: $0.268) | 8,055 | `SW_SPST_EVQP2_ShortPushTravel_H2.1mm` | 7.1 × 4.0 |
+| C&K PTS647SM38 / SM50 / SM70 | C2689502 / C2689518 / C2689517 | 4.5 × 4.5 × 3.8 / 5.0 / 7.0 | Ø2.8 round | 1.8 N / 100k | $0.383 / $0.319 / $0.251 | 223 / 3,023 / 6,073 | `SW_SPST_PTS647_Sx38` / `Sx50` / `Sx70` | 7.3 × 5.4 |
+| E-Switch TL3305AF260QG | C2886902 | 4.5 × 4.5 × 3.8 | round | 2.6 N / 200k (the 1.6 N / 500k versions are out of stock) | $0.324 | 5,328 | `SW_SPST_TL3305A` | 9.3 × 5.0 |
+| Alps SKQGABE010 | C115351 | 5.2 × 5.2 × 1.5 | Ø2, low | 1.57 N / 500k | $0.126 | 31,766 | `SW_SPST_SKQG_WithStem` | 8.5 × 5.7 |
+| Panasonic EVQPLHA15 | C79172 | 4.9 × 4.9 × 1.5 | flat plate, low | 1.6 N / 500k | $0.127 | 81,622 | `SW_SPST_Panasonic_EVQPL_3PL_5PL_PT_A15` | 6.5 × 6.4 |
+| C&K KMR231GLFS | C99271 | 4.6 × 2.8 × 1.9, IP67, ground pin | low | 3 N / 150k | $0.602 | 3,428 | `SW_Push_1P1T-SH_NO_CK_KMR2xxG` | — |
+| XUNPU TS-1088-AR02016 (JLCPCB **Basic**) | C720477 | 3.9 × 3 × 2.0 | round | 1.6 N / 100k | $0.05 | 1,273,218 | `SW_SPST_TS-1088-xR020` | 6.0 × 3.5 |
+
+All stock KiCad footprints are in `Button_Switch_SMD`. All parts are JLCPCB Extended ($3.07
+feeder per order) except the XUNPU (Basic).
+
+**Pick: Alps SKRPANE010 (C470426).**
+
+- **Same maker and feel family as the SKHM** (Alps "sharp" tact, 0.2 mm travel), and the
+  **same 1.57 N** as the current SKHMQLE010.
+- **More than 3× the life:** 1,000,000 cycles against 300,000.
+- **About 70 % less board area:** courtyard 5.7 × 3.7 mm against 10.5 × 7.0 mm, 4 joints
+  instead of 5.
+- **Works bare and in a case.** The oval stem (≈ 3.0 × 2.2 mm) rises 0.7 mm above the body,
+  about the SKHM's 3 mm stem at 0.5 mm, so it presses well with a bare finger. Its flat top
+  takes a case key or plunger.
+- **No custom footprint.** The stock KiCad `Button_Switch_SMD:SW_SPST_PTS810` matches the Alps
+  land drawing exactly (pads 5.2 × 2.8 mm outside, 3.1 × 1.5 mm inside), so it also avoids
+  the "REF**" problem of Konnect-made footprints.
+- **One footprint, several feels:**
+  - SKRPAKE010 (1.0 N, close to the PO's 0.98 N);
+  - SKRPASE010 (2.55 N, 500k);
+  - SKRPABE010 (1.57 N, 100k, $0.075) as the budget option.
+  - The C&K PTS810 (the footprint's own part) is a second source in the same 4.2 × 3.2 mm
+    class, sold for "control panels, keyless entry products and remote control devices…
+    reliable and long-lasting in the face of constant use" (Littelfuse/C&K).
+- **All 8 SKRP parts are current** on Alps' series page (checked 2026-12-21).
+- **Cost:** 8 per board = $1.64 (from 7 boards up: $1.34), against $0.96 / $0.64 for the
+  SKHMQLE010.
+- **Trade-off:** no ground terminal. The `SH` → GND link goes away; use `Switch:SW_Push`. The
+  stem is plastic, so a static discharge has no metal to land on.
+
+**When a case needs a taller stem** (a stem poking through the case panel): C&K PTS647 offers
+3.8 / 5.0 / 7.0 mm stems on the same footprint, at only 100k cycles. **For longest life at a
+higher price:** Panasonic EVQP2202M (1,000,000 cycles, $0.337).
+
+**Not for bare use:** SKQG and EVQPL are 1.5 mm high, made to sit under a case key. The
+XUNPU TS-1088 is the cheapest (Basic, no feeder fee), but it is a no-name part with 100k
+cycles.
+
+**Pitch:** the smaller part does not set the button spacing; finger comfort does (≈ 7–8 mm).
+The gain is free board area between buttons for routing and labels, and a tighter bottom row.
+
 ## Open items
 
 - **J4 front courtyard (3 DRC errors).** The OLED footprint's courtyard covers the whole
@@ -255,6 +316,11 @@ stencil $16.42), so **+$57.83 per order** (JLCPCB fee page, 2026-10-22). The opt
 - op-forums, SKHMQKE010 dome swap: https://op-forums.com/t/pocket-operator-button-issue-no-sound/17487
 - TI SN74HC165 datasheet (timing, function table): https://www.ti.com/lit/ds/symlink/sn74hc165.pdf
 - Nexperia 74HC165D,653 (the part fitted): https://jlcpcb.com/partdetail/C5613
+- Alps SKRP series (current parts): https://tech.alpsalpine.com/e/products/category/tact-switch/sub/02/series/skrp/
+- Alps SKRPANE010 (part page with the datasheet: drawing, land pattern): https://jlcpcb.com/partdetail/C470426
+- C&K PTS810 (same 4.2 × 3.2 class): https://www.littelfuse.com/products/switches/tactile-switches/pts810
+- C&K PTS647 (part page with the datasheet): https://jlcpcb.com/partdetail/C2689518
+- Panasonic EVQP2 / EVQPL datasheets: https://jlcpcb.com/partdetail/C528967 · https://jlcpcb.com/partdetail/C79172
 - JLCPCB PCBA fees: https://jlcpcb.com/help/article/pcb-assembly-price
 - JLCPCB PCBA capabilities (Economic = one side): https://jlcpcb.com/capabilities/pcb-assembly-capabilities
 - Parts: https://jlcpcb.com/partdetail/C139767 · https://jlcpcb.com/partdetail/C202416
