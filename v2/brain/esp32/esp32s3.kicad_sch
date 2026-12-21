@@ -3334,10 +3334,6 @@
 		(uuid "189a9162-4195-4386-b678-1ff5c07ca017")
 	)
 	(no_connect
-		(at 265.43 137.16)
-		(uuid "68e6a29e-b994-41aa-a7fb-2a68d56cf512")
-	)
-	(no_connect
 		(at 265.43 139.7)
 		(uuid "6d6da2dc-ce6d-4621-8932-ac85f85d49fc")
 	)
@@ -3352,14 +3348,6 @@
 	(no_connect
 		(at 265.43 157.48)
 		(uuid "f873d184-0b35-4ac8-8f1d-20db3bc9b7eb")
-	)
-	(no_connect
-		(at 265.43 160.02)
-		(uuid "842cec37-acf6-4658-9101-a672069bfe82")
-	)
-	(no_connect
-		(at 265.43 162.56)
-		(uuid "a54889b7-178d-46d0-a026-b9c092f9c00b")
 	)
 	(no_connect
 		(at 265.43 165.1)
@@ -3920,6 +3908,27 @@
 			(xy 267.97 129.54)
 		)
 		(uuid "380d67b7-8b8d-405c-8b7e-25ac584c6eec")
+	)
+	(wire
+		(pts
+			(xy 265.43 137.16)
+			(xy 267.97 137.16)
+		)
+		(uuid "0d175302-b05d-427c-848a-6dfd7970b5bf")
+	)
+	(wire
+		(pts
+			(xy 265.43 160.02)
+			(xy 267.97 160.02)
+		)
+		(uuid "c96de88e-10ed-42ae-a104-9427fa2ab4ab")
+	)
+	(wire
+		(pts
+			(xy 265.43 162.56)
+			(xy 267.97 162.56)
+		)
+		(uuid "4884eddd-bddc-49e8-bebd-6f2e37b31e4c")
 	)
 	(label "VBUS"
 		(at 68.58 124.46 0)
@@ -4650,6 +4659,39 @@
 			(justify left)
 		)
 		(uuid "cc4e3753-c0d0-408b-bc37-c9e90369dc3e")
+	)
+	(global_label "CLOCK_IN"
+		(shape input)
+		(at 267.97 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a1ee22e9-a3f1-48e2-a007-18bb7366b601")
+	)
+	(global_label "GATE_1"
+		(shape output)
+		(at 267.97 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2e06d567-88aa-4c1b-b5c2-61bd1e2d3162")
+	)
+	(global_label "GATE_2"
+		(shape output)
+		(at 267.97 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2b797444-8b0c-4ee2-96bc-67dfdb812d29")
 	)
 	(hierarchical_label "SPI_MISO_MCU"
 		(shape input)

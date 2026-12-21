@@ -1,8 +1,8 @@
 # MIDI IN / OUT (uone brain)
 
 Research and decisions for the brain's MIDI ports. The circuit is on the `MIDI` sub-sheet
-(`midi.kicad_sch`): **J8 = MIDI IN**, **J9 = MIDI OUT**, two 3.5 mm TRS jacks beside the
-audio outs J6/J7.
+(`midi.kicad_sch`): **J8 = MIDI IN**, **J9 = MIDI OUT**, two 3.5 mm TRS jacks on the same
+board edge as the stereo audio out J6.
 
 - Researched: 2026-12-21.
 - Prices: JLCPCB catalog snapshot of 2026-12-19 (Konnect JLCPCB database). Re-check stock
@@ -45,7 +45,7 @@ since 2018: MMA **RP-054**, "Specification for Use of TRS Connectors with MIDI D
 - **Between Eurorack modules:** a plain TRS-TRS (stereo) cable. A mono TS cable cannot
   carry MIDI: its sleeve shorts the ring.
 - **Plug size:** the request said "P10" (6.35 mm in Brazil). MIDI over TRS and every
-  Eurorack device use 3.5 mm ("P2"), and so do J6/J7, so 3.5 mm was used.
+  Eurorack device use 3.5 mm ("P2"), and so does J6, so 3.5 mm was used.
 
 ### Why not one jack for IN and OUT
 
@@ -109,7 +109,7 @@ Ring → **R27 220 Ω** → **U7 H11L1** LED anode (pin 1). Tip → LED cathode 
 
 | Ref | Part | LCSC | Library | Unit price |
 |---|---|---|---|---|
-| J8, J9 | Shou Han PJ-313D | C668608 | Extended (feeder already paid by J6/J7) | $0.101 |
+| J8, J9 | Shou Han PJ-313D | C668608 | Extended (feeder shared with the audio jack J6) | $0.101 |
 | U7 | onsemi H11L1SR2M, SMDIP-6 | C20082 | **Extended** | $0.549 (1–9), $0.430 (10–29), $0.379 (30–99) |
 | U8 | Nexperia 74LVC1G07GW,125, SOT-353 | C282345 | **Extended** | $0.085 (1–49), $0.066 (50+) |
 | R31–R33 | 100 Ω 1206 | C17901 | Basic | $0.005 |
@@ -130,13 +130,20 @@ JLCPCB Economic PCBA: 45 joints × $0.0016 = $0.07 per board. Two new Extended p
 ## Board placement
 
 - **B.Cu (bottom), like everything else on uone.**
-- **J9 (OUT) and J8 (IN):** at the **top board edge**, next to the audio outs, on the same
-  12 mm pitch: J6 x = 105.5, J7 117.5, **J9 129.5, J8 141.5** (y = 34.5, rotation −90°).
-  The barrels overhang the edge 2.5 mm, as for J6/J7.
-- **The small parts:** two rows between the jacks and the OLED module's back-side area,
-  which starts at y = 52.5. The OUT parts (U8, C24, R29–R33) sit under J7/J9, the IN parts
-  (C23, R27, D5, R28) under J8.
-- **U7 and C22:** between J8 and the microSD socket.
+- **J8 (IN) and J9 (OUT):** on the **top board edge**: J8 x = 156, J9 x = 144 (y = 34.5,
+  rotation −90°), 12 mm apart. Jack order from the USB side: USB-C J5 (181), audio J6 (168),
+  **MIDI IN J8 (156), MIDI OUT J9 (144)**, then the clock / gate jacks J10 / J11 / J12 at
+  x = 132 / 120 / 108 (`GATE.md`). Each jack has a front-silkscreen label with a triangle
+  pointing at it (`MIDI IN`, `MIDI OUT`). The barrels overhang the edge 2.5 mm, as for J6.
+- **The small parts:** in two rows (y = 47.8 / 50.8) under their jack, clear of the OLED
+  module's back-side area:
+  - under J9 (OUT): R33, R32, R31 (row 1, x = 140.5 / 145.5 / 150.5), R30, U8, C24, R29
+    (row 2, x = 140.5 / 145 / 148.5 / 152);
+  - under J8 (IN): R27, C23 (row 1, x = 155.5 / 159), R28, D5 (row 2, x = 155.5 / 160);
+  - U7 and C22 stay further left, above the microSD socket (U7 at (107, 58)).
+- **History:** the user's layout of 2026-12-21 had J8 / J9 at x = 144 / 156. They were swapped
+  the same day so the jacks follow the front-label order. Earlier placements: x = 141.5 / 129.5,
+  then 105.5 / 117.5.
 - **Eurorack version (later, see `JACKS.md`):** the mono Thonkiconn used for the audio outs
   cannot carry MIDI. MIDI needs a vertical **stereo** (TRS) jack, such as Thonk's stereo
   Thonkiconn (PJ366ST). Not researched yet.

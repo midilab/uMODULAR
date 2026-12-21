@@ -4025,17 +4025,17 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 193.04)
-			(xy 58.42 193.04)
+			(xy 55.88 180.34)
+			(xy 58.42 180.34)
 		)
-		(uuid "f0ef3373-1618-4ce5-81b6-c890fa819539")
+		(uuid "5f8daa0a-cc75-404a-9f9f-8cd5f5408eb5")
 	)
 	(wire
 		(pts
-			(xy 55.88 187.96)
-			(xy 58.42 187.96)
+			(xy 152.4 187.96)
+			(xy 147.32 187.96)
 		)
-		(uuid "6a52a7a8-5e43-482f-85c8-7d6f243a7b1c")
+		(uuid "14b474ff-aaf2-4676-9c61-b3e0063747fa")
 	)
 	(text "External bus (global labels): SPI_CLOCK, SPI_CS, SPI_MOSI out; SPI_MISO in from the last track_strip."
 		(at 20 75 0)
@@ -4299,14 +4299,24 @@
 		(uuid "c27dc4fb-71d3-4544-8ed0-ab17abc670b2")
 	)
 	(label "AUDIO_OUT_R"
-		(at 58.42 193.04 0)
+		(at 58.42 180.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "87d0c289-9104-4b62-8146-76e82d6a4421")
+		(uuid "8fc6537b-be7e-4d0f-b97c-9631d7e6259b")
+	)
+	(label "VBUS"
+		(at 147.32 187.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5e5c9751-32a8-4e11-abd9-55162609de49")
 	)
 	(global_label "+3V3"
 		(shape input)
@@ -4935,17 +4945,6 @@
 		)
 		(uuid "9bb7bd33-5b1b-4e33-a45e-19152f00df96")
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 58.42 187.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "2fe0f3ff-4234-45f4-a687-2986c43ab693")
-	)
 	(sheet
 		(at 234.95 30.48)
 		(size 95 75)
@@ -5148,15 +5147,103 @@
 			)
 		)
 	)
-	
-  (no_connect
-    (at 55.88 180.34)
-    (uuid "e2732469-94b2-482c-84b7-2e25b7bf1e3c")
-  )
-  (no_connect
-    (at 55.88 190.5)
-    (uuid "44fd6d13-b939-4596-ad58-84a43824f65a")
-  )(symbol
+	(sheet
+		(at 152.4 165.1)
+		(size 40.64 12.7)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "d72de328-7833-4f08-a9e6-06d706bd68d3")
+		(property "Sheetname" "MIDI"
+			(at 152.4 164.465 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "midi.kicad_sch"
+			(at 152.4 178.435 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 152.4 185.42)
+		(size 40.64 12.7)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "d2bbcca6-5a50-4cbe-bcd1-ac220e9cecf9")
+		(property "Sheetname" "Gate"
+			(at 152.4 184.785 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "gate.kicad_sch"
+			(at 152.4 198.755 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "VBUS" input
+			(at 152.4 187.96 180)
+			(uuid "24403d59-ad2c-4d5b-b0fd-1254bde03391")
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(page "6")
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:Micro_SD_Card_Det_Hirose_DM3AT")
 		(at 350.52 180.34 0)
 		(unit 1)
@@ -6421,16 +6508,7 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
-					(reference "J6")
-					(unit 1)
-				)
-			)
-		)
-	
-		(property "Channel" "OUT L (mono: tip; ring not connected)"
+		(property "Channel" "OUT stereo (tip = L, ring = R, sleeve = GND)"
 			(at 50.8 180.34 0)
 			(hide yes)
 			(effects
@@ -6459,59 +6537,6 @@
 		)
 		(property "Manufacturer" "Shenzhen Shou Han"
 			(at 50.8 180.34 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
-	(symbol
-		(lib_id "Connector_Audio:AudioJack3")
-		(at 50.8 190.5 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "18be6a4b-1582-4817-84ba-fbbf57c04225")
-		(property "Reference" "J7"
-			(at 44.45 189.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "PJ-313D"
-			(at 44.45 191.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal"
-			(at 50.8 190.5 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://jlcpcb.com/partdetail/C668608"
-			(at 50.8 190.5 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Audio Jack, 3 Poles (Stereo / TRS)"
-			(at 50.8 190.5 0)
 			(hide yes)
 			(effects
 				(font
@@ -6522,77 +6547,12 @@
 		(instances
 			(project "uone"
 				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
-					(reference "J7")
+					(reference "J6")
 					(unit 1)
 				)
 			)
 		)
-	
-		(property "Channel" "OUT R (mono: tip; ring not connected)"
-			(at 50.8 190.5 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C668608"
-			(at 50.8 190.5 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "PJ-313D"
-			(at 50.8 190.5 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Shenzhen Shou Han"
-			(at 50.8 190.5 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
-	(sheet
-    (at 152.4 165.1)
-    (size 40.64 12.7)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
-    (stroke (width 0.1524) (type solid))
-    (fill (color 0 0 0 0.0))
-    (uuid "d72de328-7833-4f08-a9e6-06d706bd68d3")
-    (property "Sheetname" "MIDI"
-      (at 152.4 164.465 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "midi.kicad_sch"
-      (at 152.4 178.435 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "uone"
-        (path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed" (page "5"))
-      )
-    )
-  )
+	)
 	(embedded_fonts no)
 	(sheet_instances
 		(path "/"

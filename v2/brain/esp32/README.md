@@ -2,8 +2,9 @@
 
 The v2 brain: the board that sits at the start of the I²C module chain. It carries the
 MCU (ESP32-S3-WROOM-1-N16R8 module, embedded on the `ESP32-S3` sub-sheet), the SD card, the two module buses, a 2.42" OLED
-front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet) and MIDI IN / OUT on
-3.5 mm TRS jacks (`MIDI` sub-sheet). 100 x 100 mm.
+front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet), MIDI IN / OUT on
+3.5 mm TRS jacks (`MIDI` sub-sheet), and a Eurorack clock input and two gate outputs
+(`Gate` sub-sheet). 100 x 100 mm.
 
 The remaining `push8.kicad_sch` sheet and the `SPI_*` labels are the v1
 track_strip bus and are **obsolete under v2** (every module is I²C now).
@@ -16,15 +17,17 @@ track_strip bus and are **obsolete under v2** (every module is I²C now).
 | `esp32s3.kicad_sch` | `ESP32-S3` sub-sheet (A3): WROOM-1 module, USB-C, 3V3 LDO, BOOT/RST, power and RGB LEDs |
 | `audio.kicad_sch` | `Audio` sub-sheet (A4): PCM5100A stereo DAC with its own analog 3.3 V LDO, the DAC section of Mutable Instruments Plaits |
 | `midi.kicad_sch` | `MIDI` sub-sheet (A4): MIDI IN (H11L1 opto) and MIDI OUT (74LVC1G07 buffer) on TRS Type A jacks, CA-033 3.3 V values |
+| `gate.kicad_sch` | `Gate` sub-sheet (A4): Eurorack CLOCK IN (NPN level shifter, Mutable Marbles circuit) and two 0 / +5 V GATE OUTs (SN74LV1T34 buffer + 1 kΩ) |
 | `push8.kicad_sch` | Local copy of `lib/push8.kicad_sch` (legacy, v1 bus) |
 | `ESP32S3_EMBED.md` | Research and JLCPCB cost for embedding the ESP32-S3 (replaces the plug-in DevKitC-1) |
 | `AUDIO_DAC.md` | Research on I²S DACs / codecs, the chosen Plaits-derived design and its JLCPCB cost |
 | `MIDI.md` | MIDI research: UART choice, TRS Type A, receiver comparison, circuit values and JLCPCB cost |
+| `GATE.md` | Eurorack clock in / gate out research: Doepfer levels, five praised modules compared, chosen circuits, pins and JLCPCB cost |
 | `JACKS.md` | Output jack research and the two planned versions: desktop (PJ-313D, bottom, current) and Eurorack (Thonkiconn, top) |
 | `DIRECTIONAL.md` | Research on directional / joystick + encoder parts |
 | `design-intake.md` | Design requirements record (rails, fab, assembly…) |
 | `components.kicad_sym` | The project's symbol library (nickname `Espressif` in `sym-lib-table`): vendored Espressif `ESP32-S3-DevKitC` symbol, CC-BY-SA 4.0 |
-| `components.pretty/` | The project's footprint library (nickname `uMODULAR` in `fp-lib-table`): `ESP32-S3-DevKitC` (Espressif, CC-BY-SA 4.0), `OLED_2.42in_SSD1309_128x64_Window_TopHeader` (used) and `OLED_2.42in_SSD1309_128x64_Window` (dual header, kept for later), `Jack_3.5mm_ShouHan_PJ-313D_Horizontal` (J6–J9, drawn from the Shou Han datasheet), and copies of the `lib/uMODULAR.pretty` parts (`PY32F003_TSSOP-20`, `SW_Cherry_MX_tact_Dual`, `LED_3mm_0805_Dual`) |
+| `components.pretty/` | The project's footprint library (nickname `uMODULAR` in `fp-lib-table`): `ESP32-S3-DevKitC` (Espressif, CC-BY-SA 4.0), `OLED_2.42in_SSD1309_128x64_Window_TopHeader` (used) and `OLED_2.42in_SSD1309_128x64_Window` (dual header, kept for later), `Jack_3.5mm_ShouHan_PJ-313D_Horizontal` (J6, J8–J12, drawn from the Shou Han datasheet), and copies of the `lib/uMODULAR.pretty` parts (`PY32F003_TSSOP-20`, `SW_Cherry_MX_tact_Dual`, `LED_3mm_0805_Dual`) |
 | `sym-lib-table` / `fp-lib-table` | Project library tables, all paths `${KIPRJMOD}/…` so the folder is self-contained |
 
 The symbol library nickname is `Espressif` (file `components.kicad_sym`); the footprint library nickname is `uMODULAR` (folder `components.pretty`).
@@ -64,12 +67,22 @@ The symbol library nickname is `Espressif` (file `components.kicad_sym`); the fo
 | FB1 | Murata **BLM18PG121SN1D** (C14709) | 120 Ω @ 100 MHz, 0603 | `Inductor_SMD:L_0603_1608Metric` | Ferrite between VBUS and U6. |
 | C10–C19 | Capacitors | 10 µF / 100 nF / 2.2 µF / 1 nF | 0805 / 0603 | U5 decoupling (DVDD, AVDD, CPVDD), charge pump CAPP–CAPM and VNEG 2.2 µF, LDOO 100 nF, output RC 1 nF. |
 | R25, R26 | Resistor | 2.2 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Output RC with C18/C19 (≈ 72 kHz), as in Plaits. |
-| J6, J7 | Shou Han **PJ-313D** (C668608), ×2 | 3.5 mm TRS jack, horizontal SMD, no switch, used **mono** | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | Desktop-version line outs: J6 tip = `AUDIO_OUT_L`, J7 tip = `AUDIO_OUT_R`, sleeves GND, rings open (no-connect). On the root sheet. **Bottom side** (B.Cu) at the top board edge: the footprint origin is the jack's front face, on the board outline; the barrel overhangs 2.5 mm. The Eurorack version swaps in top-mounted Thonkiconns: see `JACKS.md`. |
-| J8, J9 | Shou Han **PJ-313D** (C668608), ×2 | 3.5 mm TRS jack, as J6/J7 | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | **J8 = MIDI IN, J9 = MIDI OUT**, TRS Type A (tip = DIN 5, ring = DIN 4, sleeve = DIN 2). On the `MIDI` sheet. Bottom side, top board edge, beside J6/J7. See [MIDI](#midi). |
+| J6 | Shou Han **PJ-313D** (C668608) | 3.5 mm stereo TRS jack, horizontal SMD, no switch | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | Desktop-version stereo line out: tip = `AUDIO_OUT_L`, ring = `AUDIO_OUT_R`, sleeve = GND. On the root sheet. **Bottom side** (B.Cu) at the top board edge: the footprint origin is the jack's front face, on the board outline; the barrel overhangs 2.5 mm. The Eurorack version uses two top-mounted mono Thonkiconns instead: see `JACKS.md`. |
+| J8, J9 | Shou Han **PJ-313D** (C668608), ×2 | 3.5 mm TRS jack, as J6 | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | **J8 = MIDI IN, J9 = MIDI OUT**, TRS Type A (tip = DIN 5, ring = DIN 4, sleeve = DIN 2). On the `MIDI` sheet. Bottom side, top board edge (J9 x = 144, J8 x = 156). See [MIDI](#midi). |
 | U7 | onsemi **H11L1SR2M** (C20082) | Schmitt-trigger opto, 3.0–15 V, SMDIP-6 | `Package_DIP:SMDIP-6_W9.53mm` | MIDI IN receiver. R27 220 Ω in, D5 1N4148W reverse, R28 270 Ω pull-up, C22 100 nF. |
 | U8 | Nexperia **74LVC1G07GW** (C282345) | open-drain buffer, SOT-353 | `Package_TO_SOT_SMD:SOT-353_SC-70-5` | MIDI OUT driver. R29 10 kΩ pull-up on its input, C24 100 nF. |
 | R30, R31–R33 | Resistor | 10 Ω / 3 × 100 Ω, 1206 | `Resistor_SMD:R_1206_3216Metric` | MIDI OUT RC (tip) and RA = 33.3 Ω 0.75 W (ring), CA-033 3.3 V values. |
 | C23 | Capacitor | 100 nF, 0603 | `Capacitor_SMD:C_0603_1608Metric` | MIDI IN sleeve to GND (RF only; no DC path, per CA-033). |
+| J10, J11, J12 | Shou Han **PJ-313D** (C668608), ×3 | 3.5 mm jack, as J6, used mono | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | **J10 = CLOCK IN, J11 = GATE OUT 1, J12 = GATE OUT 2** (tip = signal, sleeve = GND, ring not connected). On the `Gate` sheet. Bottom side, top board edge (J12 x = 108, J11 x = 120, J10 x = 132). See [Clock and gates](#clock-and-gates). |
+| Q1 | **MMBT3904** (C20526) | NPN, SOT-23 | `Package_TO_SOT_SMD:SOT-23` | CLOCK IN level shifter: R34 100 kΩ in, R35 100 kΩ base to GND, D6 1N4148W clamp, R36 10 kΩ pull-up to `+3V3`. |
+| U9, U10 | TI **SN74LV1T34DCKR** (C78541) | 3.3 → 5 V single buffer, SC-70-5 | `Package_TO_SOT_SMD:SOT-353_SC-70-5` | GATE OUT drivers on VBUS. R37/R38 100 kΩ pull-downs on the inputs, R39/R40 1 kΩ to the tips, C25/C26 100 nF. |
+
+**Jack order and front labels.** Along the top edge, from the USB side: J5 USB-C (x = 181),
+J6 audio (168), J8 MIDI IN (156), J9 MIDI OUT (144), J10 CLOCK IN (132), J11 GATE OUT 1 (120),
+J12 GATE OUT 2 (108). Each has a front-silkscreen (F.SilkS) label, 1.0 mm text, with a small
+filled triangle above it pointing at the jack: `USB-C`, `AUDIO`, `MIDI IN`, `MIDI OUT`,
+`CLOCK IN`, `GATE OUT 1`, `GATE OUT 2`. They sit between each jack's two locating-peg holes
+(triangle y = 38.2–39.3, text centre y = 40.3).
 
 The bus pull-ups sit **on the brain only**; modules never add their own
 (`../../ARCHITECTURE.md`).
@@ -120,17 +133,21 @@ a second `PWR_FLAG` marks U6's input (after the ferrite).
 | `DAC_DIN` | 34 | 41 | I²S data to U5 |
 | `MIDI_TX` | 10 | 17 | UART1 TX (U1TXD, IO-MUX pin) to the MIDI OUT buffer U8 |
 | `MIDI_RX` | 11 | 18 | UART1 RX (U1RXD, IO-MUX pin) from the MIDI IN opto U7 |
+| `CLOCK_IN` | 23 | 21 | Eurorack clock from J10 via Q1. **Active low**: interrupt on the falling edge |
+| `GATE_1` | 26 | 45 | Gate out J11 via U9. Strapping pin (VDD_SPI): R37 100 k pull-down keeps it 0 at reset |
+| `GATE_2` | 16 | 46 | Gate out J12 via U10. Strapping pin (boot mode): R38 100 k pull-down keeps it 0 at reset |
 
 `SD_*` uses SPI2/FSPI. DET_A is tied to GND and DET_B has a 10 k pull-up, so a
 card reads low.
 
 Both I²C buses go through the GPIO matrix, so the pin choice is firmware
 routing, not hardware. The chosen pins avoid the strapping pins (0/3/45/46),
-USB (19/20), UART0 (43/44) and the SD set.
+USB (19/20), UART0 (43/44) and the SD set. The two gate outputs use 45/46 on purpose:
+an output with a pull-down is the one safe load for a pin that must be low at reset.
 
-**Free GPIOs** after MIDI: 3, 21, 42, 47, 48 (clean), 43/44 (UART0: boot log on 43) and
-45/46 (strapping, must be low at reset). GPIO4–7 (legacy `SPI_*`) have no load on the PCB
-and can be reused.
+**Free GPIOs** after the clock and gates: 3 (the last ADC1 pin), 42, 47, 48 (clean) and
+43/44 (UART0: boot log on 43). 42 is planned for the push8 / led8 second latch and 47/48 for
+the encoder. GPIO4–7 (legacy `SPI_*`) have no load on the PCB and can be reused.
 
 ## Audio
 
@@ -149,12 +166,11 @@ usable on a 5 V USB-powered board:
   48 kHz / 16- or 32-bit.
 - **Outputs `AUDIO_OUT_L` / `AUDIO_OUT_R`:** 2.1 Vrms (≈ ±3 V peak) ground-centred line level
   after a 2.2 kΩ / 1 nF RC.
-  - They leave the sheet as sheet pins and go to **J6 (L)** and **J7 (R)** on the root
-    sheet: two mono outputs, like Plaits' OUT / AUX.
-  - **Desktop version (current board):** two Shou Han PJ-313D on the bottom side at the
-    top board edge. Tip = signal, sleeve = GND, ring left open, so a mono plug never
-    shorts the output.
-  - **Eurorack version (later):** two Thonkiconns (QingPu WQP518MA, the Plaits jack) on the
+  - They leave the sheet as sheet pins and go to the stereo jack **J6** on the root sheet.
+  - **Desktop version (current board):** one Shou Han PJ-313D on the bottom side at the
+    top board edge. Tip = L, ring = R, sleeve = GND. A mono plug hears L only; it shorts R
+    to ground behind R26 (2.2 kΩ), which does no harm.
+  - **Eurorack version (later):** two mono Thonkiconns (QingPu WQP518MA, the Plaits jack) on the
     top side, tip and switch tied as in Plaits. Its footprint, positions and fields are kept
     in `JACKS.md`.
   - Load ≥ 1 kΩ: it is a line out. Headphones work, but quietly.
@@ -184,6 +200,27 @@ Patch.
   carries one direction.
 
 Research, receiver comparison and cost: `MIDI.md`.
+
+## Clock and gates
+
+The `Gate` sub-sheet gives the brain one Eurorack **CLOCK IN** (J10) and two **GATE OUTs**
+(J11, J12) on 3.5 mm jacks used mono (tip = signal, sleeve = GND). Eurorack gates are
+0 / +5 V, high above about 3 V, and every input must survive ±12 V (Doepfer A-100).
+
+- **CLOCK IN (J10) → GPIO21:** the Mutable Instruments Marbles clock input. Tip → R34
+  100 kΩ → Q1 MMBT3904 base, R35 100 kΩ base to GND, D6 1N4148W clamps negative inputs, R36
+  10 kΩ collector pull-up to `+3V3`. Threshold ≈ 1.6 V, safe from −12 V to +12 V. The
+  circuit inverts: **jack high = `CLOCK_IN` low**, so the firmware interrupts on the falling
+  edge. Nothing plugged in reads high.
+- **GATE OUT (J11, J12) ← GPIO45 / GPIO46:** U9 / U10 SN74LV1T34 on VBUS turn the 3.3 V GPIO
+  into a 0 / +5 V gate, then R39 / R40 1 kΩ to the tip, the Mutable Grids output level.
+  The 1 kΩ and the buffer's ±20 mA clamps survive a short to GND or a patch into ±12 V.
+  R37 / R38 100 kΩ pull-downs keep the gates at 0 V while the ESP32 boots, and keep the
+  strapping pins at 0.
+- **No ±12 V needed.** The op-amp and 12 V-transistor outputs of Marbles and the Music Thing
+  Workshop Computer were left out for that reason.
+
+Research, module comparison and cost: `GATE.md`.
 
 ## Bus
 
@@ -308,6 +345,13 @@ one net per pin.
 - MMA RP-054 (TRS): https://midi.org/specification-for-use-of-trs-connectors-with-midi-devices
 - Daisy Patch Rev4 schematic: https://daisy.nyc3.cdn.digitaloceanspaces.com/products/patch/ES%5FDaisy%5FPatch%5FRev4.pdf
 - Research and cost: `MIDI.md`
+
+**Clock in / gate out (Eurorack)**
+- Doepfer A-100 technical details: https://doepfer.de/a100_man/a100t_e.htm
+- Marbles v70 schematic: https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/downloads/marbles_v70.pdf
+- Grids v02 schematic: https://pichenettes.github.io/mutable-instruments-documentation/modules/grids/downloads/grids_v02.pdf
+- SN74LV1T34 datasheet: https://www.ti.com/lit/ds/symlink/sn74lv1t34.pdf
+- Research and cost: `GATE.md`
 
 **Hirose DM3AT-SF-PEJM5 (microSD)**
 - DM3 series catalogue: https://www.hirose.com/product/en/download_file/key_name/DM3/category/Catalog/doc_file_id/49662/?file_category_id=4&item_id=195&is_series=1

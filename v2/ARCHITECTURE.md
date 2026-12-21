@@ -13,6 +13,7 @@ one I²C node. The brain schedules and buffers; it does not bit-bang peripherals
 | Connector | JST-PH 2.0 mm, 5-pin, keyed, through-hole option |
 | CV resolution | 12-bit now (`MCP4922` on bridge SPI), 16-bit later (`DAC8565`, same footprint family) |
 | MIDI | direct brain UART (3 available). I²C only with IRQ + priority if pins matter. Brain: UART1 (GPIO17/18) to 1 IN + 1 OUT on 3.5 mm TRS Type A (`brain/esp32/MIDI.md`) |
+| Brain clock / gates | direct brain GPIOs, not I²C: 1 Eurorack CLOCK IN on GPIO21 (NPN level shifter, falling-edge interrupt) + 2 GATE OUTs on GPIO45/46 (0 / +5 V buffers) on 3.5 mm jacks (`brain/esp32/GATE.md`) |
 | Logic / power | 3.3 V rail on the cable |
 | First bridge module | `track_strip` — 24 buttons + 24 LEDs behind one `PY32F003` |
 
@@ -222,6 +223,7 @@ jitter on `I2C-A`.
 | CV (parameters) | 0.11–0.27 ms | ≤1 kHz updates |
 | Gate out | 0.1–0.25 ms | bridge timer for tight gates |
 | MIDI in | 1–2 ms | direct UART |
+| Brain clock in / gate out | µs range | direct GPIO interrupt / write on the brain, no bus hop (`brain/esp32/GATE.md`) |
 | Audio-rate CV | — | generated on bridge, never over I²C |
 
 ## Brain-side rules (ESP32-S3)

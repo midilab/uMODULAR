@@ -43,7 +43,7 @@ input), so one ESP32-S3 core can run DSP: samplers, synth voices, effects.
 | IC3 LD2981ABU33, L5 ferrite from +12 V, C13 22 µF in, C22 10 µF out | **U6 LD2981ABU33TR, FB1 from VBUS (5 V), C20 22 µF in, C21 10 µF out** | Fed from USB VBUS instead of +12 V (dropout 375 mV @ 100 mA). |
 | OUTL/OUTR: R11/R12 2.2 k + C33/C35 1 nF to GND | **R25/R26 2.2 k + C18/C19 1 nF** to `AUDIO_OUT_L` / `AUDIO_OUT_R` | RC ≈ 72 kHz. |
 | TL072 inverting stage (10 k / 33 k ∥ 100 pF), 1 k to jacks | **dropped** | Needs ±12 V; it scales 2.1 Vrms up to Eurorack ±5 V. R25/R26 (2.2 k) now sit in series with the jacks where Plaits had its 1 k. |
-| Jacks J9/J10 (two mono outs, Thonkiconn) | **J6 / J7, two mono outputs**, root sheet. **Desktop version (current): Shou Han PJ-313D**, bottom side at the board edge. **Eurorack version (later):** the same Thonkiconn as Plaits, top side. | Desktop: tip = `AUDIO_OUT_L` (J6) / `AUDIO_OUT_R` (J7), sleeve = GND, ring open. Eurorack: tip + switch tied, as Plaits. See [`JACKS.md`](JACKS.md). |
+| Jacks J9/J10 (two mono outs, Thonkiconn) | **Desktop version (current): one stereo Shou Han PJ-313D, J6**, root sheet, bottom side at the board edge. **Eurorack version (later):** two mono Thonkiconns J6 / J7, as Plaits, top side. | Desktop: tip = `AUDIO_OUT_L`, ring = `AUDIO_OUT_R`, sleeve = GND. Eurorack: tip + switch tied, as Plaits. See [`JACKS.md`](JACKS.md). |
 
 The output is **2.1 Vrms (≈ ±3 V peak) ground-centred line level**. That is fine for line
 inputs, mixers and headphone amps (load ≥ 1 kΩ). For Eurorack level, re-add the TL072
@@ -64,12 +64,13 @@ Prices are qty 1, from the JLCPCB catalog snapshot of 2026-12-19.
 | 2 | C15, C16 | 2.2 µF 16 V X5R 0603 (CL10A225KO8NNNC) | C23630 | Basic | $0.008 | $0.02 |
 | 2 | C18, C19 | 1 nF 50 V X7R 0603 (CL10B102KB8NNNC) | C1588 | Basic | $0.005 | $0.01 |
 | 2 | R25, R26 | 2.2 kΩ 1 % 0603 (0603WAF2201T5E) | C4190 | Basic | $0.002 | $0.004 |
-| 2 | J6, J7 | Shou Han PJ-313D, 3.5 mm TRS jack used mono, SMD (desktop version) | C668608 | Ext | $0.10 | $0.20 |
-| | | **Parts per board** | | | | **≈ $3.04** |
+| 1 | J6 | Shou Han PJ-313D, 3.5 mm stereo TRS jack, SMD (desktop version) | C668608 | Ext | $0.10 | $0.10 |
+| | | **Parts per board** | | | | **≈ $2.94** |
 
-- **Joints:** ~65 solder joints × $0.0016 = $0.10/board.
-- **Feeders:** 3 new Extended types (PCM5100A, LD2981, PJ-313D) = **$9.21 per order**.
-- **Incremental per board, desktop version:** **5 boards ≈ $4.99, 10 ≈ $4.07, 50 ≈ $3.33**.
+- **Joints:** ~59 solder joints × $0.0016 = $0.09/board.
+- **Feeders:** 3 new Extended types (PCM5100A, LD2981, PJ-313D) = **$9.21 per order**. The
+  PJ-313D feeder is shared with the MIDI jacks J8/J9 (`MIDI.md`).
+- **Incremental per board, desktop version:** **5 boards ≈ $4.88, 10 ≈ $3.96, 50 ≈ $3.22**.
 - **Eurorack version:** drop the PJ-313D row and its feeder.
   - The SMD part is then **5 boards ≈ $4.15, 10 ≈ $3.54, 50 ≈ $3.05**.
   - Add two hand-soldered Thonkiconns: £0.76/board from Thonk (£0.58 at 100+). See
@@ -325,8 +326,10 @@ Options 2–5 stay here for later boards:
 - Eurorack-level outputs;
 - DAC-as-clock-master.
 
-Output jacks: **J6 (L) and J7 (R)**, two mono outputs.
-- **Desktop version (current):** Shou Han PJ-313D, bottom side at the board edge.
-- **Eurorack version (later):** Thonkiconn WQP518MA, the Plaits jack, top side.
+Output jacks:
+- **Desktop version (current):** one stereo Shou Han PJ-313D, J6 (tip = L, ring = R),
+  bottom side at the board edge.
+- **Eurorack version (later):** two mono Thonkiconn WQP518MA, J6 (L) / J7 (R), the Plaits
+  jack, top side.
 
 All jack research is in [`JACKS.md`](JACKS.md).

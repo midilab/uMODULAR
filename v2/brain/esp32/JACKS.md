@@ -1,8 +1,10 @@
 # Output jacks (uone brain)
 
-Everything found so far about the audio output jacks **J6 (left)** and **J7 (right)** that
+Everything found so far about the audio output jack(s) that
 carry `AUDIO_OUT_L` / `AUDIO_OUT_R` from the `Audio` sheet (PCM5100A, see `AUDIO_DAC.md`).
 The MIDI jacks J8 (IN) / J9 (OUT) are the same PJ-313D, wired TRS Type A: see `MIDI.md`.
+The Eurorack clock / gate jacks J10 (CLOCK IN), J11 / J12 (GATE OUT) are the same PJ-313D
+used mono: see `GATE.md`.
 
 - Researched: 2026-12-20 (horizontal SMD jacks) and 2026-12-21 (Thonkiconn family).
 - Prices: JLCPCB catalog snapshot of 2026-12-19 (Konnect JLCPCB database), plus the shop
@@ -13,7 +15,9 @@ The MIDI jacks J8 (IN) / J9 (OUT) are the same PJ-313D, wired TRS Type A: see `M
 uone will later be split into two versions that differ only in the output jacks.
 - **Unchanged in both:** everything before the jacks: PCM5100A, R25/R26 2.2 kΩ + C18/C19
   1 nF, nets `AUDIO_OUT_L` / `AUDIO_OUT_R`.
-- **Two mono outputs in both:** J6 = left, J7 = right, like Plaits' OUT / AUX.
+- **Desktop:** one stereo jack, J6 (tip = L, ring = R).
+- **Eurorack:** two mono jacks, J6 = left and J7 = right, like Plaits' OUT / AUX (the
+  Eurorack convention). The stereo Thonkiconn (G3) would allow one jack there too.
 
 | | **Desktop** (the current board, since 2026-12-21) | **Eurorack** (later) |
 |---|---|---|
@@ -21,21 +25,22 @@ uone will later be split into two versions that differ only in the output jacks.
 | Mounting | **Bottom** (B.Cu) at the top board edge; the plug goes in from the side | **Top** (F.Cu), barrel up through the front panel, held by the knurled nut |
 | Symbol | `Connector_Audio:AudioJack3` | `Connector_Audio:AudioJack2_SwitchT` |
 | Footprint | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` (project library) | `Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles` (KiCad stock) |
-| Wiring | T = `AUDIO_OUT_L` / `AUDIO_OUT_R`, S = GND, **R left open** (no-connect flag) | T + TN tied = `AUDIO_OUT_L` / `AUDIO_OUT_R`, S = GND, as Plaits J9/J10 |
-| Footprint origin on the board | J6 (105.5, 34.5), J7 (117.5, 34.5), rotation −90°, origin on the board outline (MIDI J9/J8 continue the row at x = 129.5 / 141.5) | J6 (174.5, 92), J7 (187, 92), rotation 0° |
+| Wiring | J6 only: T = `AUDIO_OUT_L`, R = `AUDIO_OUT_R`, S = GND | T + TN tied = `AUDIO_OUT_L` / `AUDIO_OUT_R`, S = GND, as Plaits J9/J10 |
+| Footprint origin on the board | J6 (168, 34.5), rotation −90°, origin on the board outline (on the same edge, from the USB side: J6 audio 168, J8 MIDI IN 156, J9 MIDI OUT 144, J10 CLOCK IN 132, J11 / J12 GATE OUT 120 / 108; front-silkscreen labels with triangles) | J6 (174.5, 92), J7 (187, 92), rotation 0° |
 | Fields | Value / MPN `PJ-313D`, LCSC `C668608`, Datasheet https://jlcpcb.com/partdetail/C668608 | Value `WQP518MA`, MPN `WQP-WQP518MA`, LCSC `C9900009788`, Datasheet https://www.thonk.co.uk/wp-content/uploads/2014/02/Thonkiconn_Jack_Datasheet.pdf |
 | Assembly | JLCPCB SMT, Extended part (+$3.07 feeder per order) | Hand-soldered with the panel fitted; JLCPCB only lists it as a sourced THT part |
-| Cost, 2 jacks per board | $0.20 + one $3.07 feeder per order (≈ $0.51/board at 10 boards) | £0.76 at Thonk (£0.58 at 100+); Tayda PJ-3001F alternative ≈ $0.37 |
+| Cost per board | $0.10 for one jack; the $3.07 feeder is shared with the MIDI jacks J8/J9 and the gate jacks J10–J12 | £0.76 at Thonk (£0.58 at 100+); Tayda PJ-3001F alternative ≈ $0.37 |
 
-### Desktop: why the ring is left open
+### Desktop: one stereo jack
 
-The PJ-313D is a stereo (TRS) jack used for one mono channel.
-- **Mono (TS) plug:** the plug's sleeve also touches the ring contact. With R open, nothing
-  happens. If R were tied to the tip, a mono plug would short the output to ground (behind
-  the 2.2 kΩ), and the output would go silent.
-- **Stereo (TRS) cable:** the signal goes out on the tip only, so the far end gets it on its
-  left channel. A mono TS jack behaves the same way.
-- **Placement:** the ring pads are still soldered for strength; they carry no net.
+Since 2026-12-21 (later the same day) the desktop version has **one** PJ-313D, J6, wired
+as a normal stereo line out: tip = L, ring = R, sleeve = GND. J7 was removed.
+- **Stereo (TRS) cable:** L and R reach the far end as usual.
+- **Mono (TS) plug:** the plug's sleeve also touches the ring contact, so `AUDIO_OUT_R` is
+  shorted to GND behind R26 (2.2 kΩ). The PCM5100A drives that like any load ≥ 1 kΩ, so
+  nothing is harmed; the mono plug hears the left channel only.
+- **Before this change:** two PJ-313D, one per channel, tip = signal, ring open. Undo by
+  adding J7 back on `AUDIO_OUT_R` and putting the no-connect back on J6's ring.
 
 ### Why neither version reads a detect switch
 
@@ -48,7 +53,7 @@ that onto a GPIO, so cable detection is left out.
 
 - **Level:** 2.1 Vrms (≈ ±3 V peak), ground-centred line level. Load ≥ 1 kΩ. Headphones
   work, but quietly.
-- **Series resistor:** R25/R26 (2.2 kΩ) sit in series with each jack. They also cover
+- **Series resistor:** R25/R26 (2.2 kΩ) sit in series with each channel. They also cover
   Plaits' 1 kΩ output resistors R46/R47.
 - **Versus Plaits:** about 8.6 dB lower. Plaits' TL072 stage, with a gain of
   33k / (2.2k + 10k) ≈ 2.7, is not on uone. For full Eurorack level, add a ±12 V op-amp
@@ -57,12 +62,12 @@ that onto a GPIO, so cable detection is left out.
 ### Switching a board to the Eurorack version
 
 1. **Schematic, root sheet:**
-   - replace J6/J7 with `AudioJack2_SwitchT` and the Thonkiconn footprint;
+   - replace J6 with `AudioJack2_SwitchT` and the Thonkiconn footprint, and add J7 the same way;
    - wire T and TN to the channel's net label and S to GND;
    - remove the R no-connect flag;
    - set the fields from the table.
 2. **PCB:**
-   - delete the PJ-313D J6/J7 and run Update PCB from Schematic;
+   - delete the PJ-313D J6 and run Update PCB from Schematic;
    - place the new J6/J7 on F.Cu at the positions in the table.
    - If KiCad keeps the old footprints, it is because the symbols changed identity: delete
      them first.
@@ -74,9 +79,8 @@ that onto a GPIO, so cable detection is left out.
 
 ## Research 1: horizontal SMD jacks (desktop version)
 
-> Written on 2026-12-20 for **one stereo jack** (tip = L, ring = R). Since 2026-12-21 the
-> desktop version uses **two PJ-313D, one per channel** (tip = signal, ring open, see
-> above). Part numbers F1–F7 are kept as they were.
+> Written on 2026-12-20 for **one stereo jack** (tip = L, ring = R), which is again the
+> desktop design since 2026-12-21 (J6). Part numbers F1–F7 are kept as they were.
 
 Researched 2026-12-20, same JLCPCB snapshot. The jack carries `AUDIO_OUT_L` / `AUDIO_OUT_R`:
 - **Wiring:** tip = L, ring = R, sleeve = GND.
@@ -122,7 +126,7 @@ Notes:
     $2.00 + $3.07 = **$0.51/board**;
   - F2: $12.10 + $3.07 = **$1.52/board**.
 
-**Chosen for the desktop version: F1 PJ-313D (C668608), now placed twice as J6 and J7** with the project footprint
+**Chosen for the desktop version: F1 PJ-313D (C668608), placed once as the stereo J6** with the project footprint
 `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal`:
 - Pads S / R / T match KiCad's `Connector_Audio:AudioJack3` symbol, each doubled on both
   sides of the body.
