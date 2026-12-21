@@ -178,20 +178,23 @@ One new Extended part type (SN74LV1T34) = $3.07 per order.
 
 ## Board placement
 
-- **B.Cu (bottom), like everything else on uone.**
+- **B.Cu (bottom)**, like everything on uone except the front panel (OLED window and the
+  push8 buttons, `BUTTONS.md`).
 - **Jack order on the top board edge**, from the USB side, matching the front labels:
-  USB-C J5 (x = 181), audio J6 (168), MIDI IN J8 (156), MIDI OUT J9 (144),
-  **CLOCK IN J10 (132), GATE OUT 1 J11 (120), GATE OUT 2 J12 (108)**. All at y = 34.5,
-  rotation −90°, 12 mm apart. The barrels overhang the edge 2.5 mm, as for J6.
+  USB-C J5 (x = 178.68), audio J6 (165.68), MIDI IN J8 (153.68), MIDI OUT J9 (141.68),
+  **CLOCK IN J10 (129.68), GATE OUT 1 J11 (117.68), GATE OUT 2 J12 (105.68)**. All at
+  y = 34.5, rotation −90°, 12 mm apart. (The user shifted the row by −2.32 mm in x after the
+  first placement at 181 … 108; the small parts and labels moved with it.) The barrels overhang the edge 2.5 mm, as for J6.
 - **Front labels (F.SilkS):** `CLOCK IN`, `GATE OUT 1`, `GATE OUT 2`, 1.0 mm text centred at
   y = 40.3 with a filled triangle (1.6 × 1.1 mm, y = 38.2–39.3) pointing at the jack. They sit
   between the jack's two locating-peg holes (y = 37.0 and 43.0).
 - **The small parts:** in two rows (y = 47.8 / 50.8) under their jack, clear of the OLED
   module's back-side area (y ≥ 52.5):
-  - under J10 (x = 132): R34, R35, D6 (row 1, x = 127 / 130.5 / 135), Q1 (128, 50.5),
-    R36 (132, row 2);
-  - under J11 (x = 120): R37, U9, R39 (row 1, x = 116.5 / 120 / 123.5), C25 (row 2);
-  - under J12 (x = 108): R38, U10, R40 (row 1, x = 104.5 / 108 / 111.5), C26 (row 2).
+  - under J10 (x = 129.68): R34, R35, D6 (row 1, x = 124.68 / 128.18 / 132.68), Q1
+    (125.68, 50.5), R36 (129.68, row 2);
+  - under J11 (x = 117.68): R37, U9, R39 (row 1, x = 114.18 / 117.68 / 121.18), C25 (row 2);
+  - under J12 (x = 105.68): R38, U10, R40 (row 1, x = 102.18 / 105.68 / 109.18), C26
+    (row 2).
 - No courtyard overlaps. The smallest gaps are 0.27 mm (Q1 to R34 / R35) and 0.4 mm (D6 to
   J10). Q1 clears the OLED area by 0.3 mm.
 - **Routing (not done yet):** `CLOCK_IN`, `GATE_1` and `GATE_2` run to the module U1

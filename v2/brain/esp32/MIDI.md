@@ -129,21 +129,24 @@ JLCPCB Economic PCBA: 45 joints × $0.0016 = $0.07 per board. Two new Extended p
 
 ## Board placement
 
-- **B.Cu (bottom), like everything else on uone.**
-- **J8 (IN) and J9 (OUT):** on the **top board edge**: J8 x = 156, J9 x = 144 (y = 34.5,
-  rotation −90°), 12 mm apart. Jack order from the USB side: USB-C J5 (181), audio J6 (168),
-  **MIDI IN J8 (156), MIDI OUT J9 (144)**, then the clock / gate jacks J10 / J11 / J12 at
-  x = 132 / 120 / 108 (`GATE.md`). Each jack has a front-silkscreen label with a triangle
+- **B.Cu (bottom)**, like everything on uone except the front panel (OLED window and the
+  push8 buttons, `BUTTONS.md`).
+- **J8 (IN) and J9 (OUT):** on the **top board edge**: J8 x = 153.68, J9 x = 141.68
+  (y = 34.5, rotation −90°), 12 mm apart. Jack order from the USB side: USB-C J5 (178.68),
+  audio J6 (165.68), **MIDI IN J8 (153.68), MIDI OUT J9 (141.68)**, then the clock / gate
+  jacks J10 / J11 / J12 at x = 129.68 / 117.68 / 105.68 (`GATE.md`). Each jack has a front-silkscreen label with a triangle
   pointing at it (`MIDI IN`, `MIDI OUT`). The barrels overhang the edge 2.5 mm, as for J6.
 - **The small parts:** in two rows (y = 47.8 / 50.8) under their jack, clear of the OLED
   module's back-side area:
-  - under J9 (OUT): R33, R32, R31 (row 1, x = 140.5 / 145.5 / 150.5), R30, U8, C24, R29
-    (row 2, x = 140.5 / 145 / 148.5 / 152);
-  - under J8 (IN): R27, C23 (row 1, x = 155.5 / 159), R28, D5 (row 2, x = 155.5 / 160);
+  - under J9 (OUT): R33, R32, R31 (row 1, x = 138.18 / 143.18 / 148.18), R30, U8, C24, R29
+    (row 2, x = 138.18 / 142.68 / 146.18 / 149.68);
+  - under J8 (IN): R27, C23 (row 1, x = 153.18 / 156.68), R28, D5 (row 2, x = 153.18 /
+    157.68);
   - U7 and C22 stay further left, above the microSD socket (U7 at (107, 58)).
 - **History:** the user's layout of 2026-12-21 had J8 / J9 at x = 144 / 156. They were swapped
-  the same day so the jacks follow the front-label order. Earlier placements: x = 141.5 / 129.5,
-  then 105.5 / 117.5.
+  the same day so the jacks follow the front-label order (J8 / J9 at 156 / 144). The user then
+  shifted the whole jack row, small parts and labels by −2.32 mm in x, to the positions above.
+  Earlier placements: x = 141.5 / 129.5, then 105.5 / 117.5.
 - **Eurorack version (later, see `JACKS.md`):** the mono Thonkiconn used for the audio outs
   cannot carry MIDI. MIDI needs a vertical **stereo** (TRS) jack, such as Thonk's stereo
   Thonkiconn (PJ366ST). Not researched yet.

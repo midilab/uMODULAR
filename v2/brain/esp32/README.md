@@ -3,11 +3,9 @@
 The v2 brain: the board that sits at the start of the I²C module chain. It carries the
 MCU (ESP32-S3-WROOM-1-N16R8 module, embedded on the `ESP32-S3` sub-sheet), the SD card, the two module buses, a 2.42" OLED
 front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet), MIDI IN / OUT on
-3.5 mm TRS jacks (`MIDI` sub-sheet), and a Eurorack clock input and two gate outputs
-(`Gate` sub-sheet). 100 x 100 mm.
-
-The remaining `push8.kicad_sch` sheet and the `SPI_*` labels are the v1
-track_strip bus and are **obsolete under v2** (every module is I²C now).
+3.5 mm TRS jacks (`MIDI` sub-sheet), a Eurorack clock input and two gate outputs
+(`Gate` sub-sheet), and eight front-panel buttons on a 74HC165 (`PUSH8` sub-sheet).
+100 x 100 mm.
 
 ## Files
 
@@ -18,16 +16,17 @@ track_strip bus and are **obsolete under v2** (every module is I²C now).
 | `audio.kicad_sch` | `Audio` sub-sheet (A4): PCM5100A stereo DAC with its own analog 3.3 V LDO, the DAC section of Mutable Instruments Plaits |
 | `midi.kicad_sch` | `MIDI` sub-sheet (A4): MIDI IN (H11L1 opto) and MIDI OUT (74LVC1G07 buffer) on TRS Type A jacks, CA-033 3.3 V values |
 | `gate.kicad_sch` | `Gate` sub-sheet (A4): Eurorack CLOCK IN (NPN level shifter, Mutable Marbles circuit) and two 0 / +5 V GATE OUTs (SN74LV1T34 buffer + 1 kΩ) |
-| `push8.kicad_sch` | Local copy of `lib/push8.kicad_sch` (legacy, v1 bus) |
+| `push8.kicad_sch` | `PUSH8` sub-sheet (A4): 74HC165 reading the 8 front-panel buttons (D-pad, DEC / INC, FUNCTION_1 / 2), Alps SKHMQLE010 |
 | `ESP32S3_EMBED.md` | Research and JLCPCB cost for embedding the ESP32-S3 (replaces the plug-in DevKitC-1) |
 | `AUDIO_DAC.md` | Research on I²S DACs / codecs, the chosen Plaits-derived design and its JLCPCB cost |
 | `MIDI.md` | MIDI research: UART choice, TRS Type A, receiver comparison, circuit values and JLCPCB cost |
 | `GATE.md` | Eurorack clock in / gate out research: Doepfer levels, five praised modules compared, chosen circuits, pins and JLCPCB cost |
 | `JACKS.md` | Output jack research and the two planned versions: desktop (PJ-313D, bottom, current) and Eurorack (Thonkiconn, top) |
-| `DIRECTIONAL.md` | Research on directional / joystick + encoder parts |
+| `BUTTONS.md` | Front-panel button research (Pocket Operator Alps SKHM), the push8 circuit, button map, placement and JLCPCB cost |
+| `DIRECTIONAL.md` | Research on directional / joystick + encoder parts (a later upgrade of the D-pad) |
 | `design-intake.md` | Design requirements record (rails, fab, assembly…) |
 | `components.kicad_sym` | The project's symbol library (nickname `Espressif` in `sym-lib-table`): vendored Espressif `ESP32-S3-DevKitC` symbol, CC-BY-SA 4.0 |
-| `components.pretty/` | The project's footprint library (nickname `uMODULAR` in `fp-lib-table`): `ESP32-S3-DevKitC` (Espressif, CC-BY-SA 4.0), `OLED_2.42in_SSD1309_128x64_Window_TopHeader` (used) and `OLED_2.42in_SSD1309_128x64_Window` (dual header, kept for later), `Jack_3.5mm_ShouHan_PJ-313D_Horizontal` (J6, J8–J12, drawn from the Shou Han datasheet), and copies of the `lib/uMODULAR.pretty` parts (`PY32F003_TSSOP-20`, `SW_Cherry_MX_tact_Dual`, `LED_3mm_0805_Dual`) |
+| `components.pretty/` | The project's footprint library (nickname `uMODULAR` in `fp-lib-table`): `ESP32-S3-DevKitC` (Espressif, CC-BY-SA 4.0), `OLED_2.42in_SSD1309_128x64_Window_TopHeader` (used) and `OLED_2.42in_SSD1309_128x64_Window` (dual header, kept for later), `Jack_3.5mm_ShouHan_PJ-313D_Horizontal` (J6, J8–J12, drawn from the Shou Han datasheet), `SW_Alps_SKHM_6.2x6.5mm` (SW1–SW8, from the Alps catalog drawing), and copies of the `lib/uMODULAR.pretty` parts (`PY32F003_TSSOP-20`, `SW_Cherry_MX_tact_Dual`, `LED_3mm_0805_Dual`) |
 | `sym-lib-table` / `fp-lib-table` | Project library tables, all paths `${KIPRJMOD}/…` so the folder is self-contained |
 
 The symbol library nickname is `Espressif` (file `components.kicad_sym`); the footprint library nickname is `uMODULAR` (folder `components.pretty`).
@@ -35,8 +34,9 @@ The symbol library nickname is `Espressif` (file `components.kicad_sym`); the fo
 ## Board layout
 
 - Outline 100 x 100 mm.
-- All components sit on the **back** (B.Cu) apart from the OLED footprint (J4). The front
-  is the panel face; J4's only front-side feature is its display window.
+- All components sit on the **back** (B.Cu) apart from the OLED footprint (J4) and the
+  `PUSH8` parts (SW1–SW8, U2, R5–R14, C3). The front is the panel face: the display window,
+  the D-pad left of it, and DEC / INC / FUNCTION_1 / FUNCTION_2 below (`BUTTONS.md`).
 - The OLED window is cut in the board itself (Edge.Cuts inside J4's footprint).
 
 ## Components
@@ -68,18 +68,21 @@ The symbol library nickname is `Espressif` (file `components.kicad_sym`); the fo
 | C10–C19 | Capacitors | 10 µF / 100 nF / 2.2 µF / 1 nF | 0805 / 0603 | U5 decoupling (DVDD, AVDD, CPVDD), charge pump CAPP–CAPM and VNEG 2.2 µF, LDOO 100 nF, output RC 1 nF. |
 | R25, R26 | Resistor | 2.2 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Output RC with C18/C19 (≈ 72 kHz), as in Plaits. |
 | J6 | Shou Han **PJ-313D** (C668608) | 3.5 mm stereo TRS jack, horizontal SMD, no switch | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | Desktop-version stereo line out: tip = `AUDIO_OUT_L`, ring = `AUDIO_OUT_R`, sleeve = GND. On the root sheet. **Bottom side** (B.Cu) at the top board edge: the footprint origin is the jack's front face, on the board outline; the barrel overhangs 2.5 mm. The Eurorack version uses two top-mounted mono Thonkiconns instead: see `JACKS.md`. |
-| J8, J9 | Shou Han **PJ-313D** (C668608), ×2 | 3.5 mm TRS jack, as J6 | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | **J8 = MIDI IN, J9 = MIDI OUT**, TRS Type A (tip = DIN 5, ring = DIN 4, sleeve = DIN 2). On the `MIDI` sheet. Bottom side, top board edge (J9 x = 144, J8 x = 156). See [MIDI](#midi). |
+| J8, J9 | Shou Han **PJ-313D** (C668608), ×2 | 3.5 mm TRS jack, as J6 | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | **J8 = MIDI IN, J9 = MIDI OUT**, TRS Type A (tip = DIN 5, ring = DIN 4, sleeve = DIN 2). On the `MIDI` sheet. Bottom side, top board edge (J9 x = 141.68, J8 x = 153.68). See [MIDI](#midi). |
 | U7 | onsemi **H11L1SR2M** (C20082) | Schmitt-trigger opto, 3.0–15 V, SMDIP-6 | `Package_DIP:SMDIP-6_W9.53mm` | MIDI IN receiver. R27 220 Ω in, D5 1N4148W reverse, R28 270 Ω pull-up, C22 100 nF. |
 | U8 | Nexperia **74LVC1G07GW** (C282345) | open-drain buffer, SOT-353 | `Package_TO_SOT_SMD:SOT-353_SC-70-5` | MIDI OUT driver. R29 10 kΩ pull-up on its input, C24 100 nF. |
 | R30, R31–R33 | Resistor | 10 Ω / 3 × 100 Ω, 1206 | `Resistor_SMD:R_1206_3216Metric` | MIDI OUT RC (tip) and RA = 33.3 Ω 0.75 W (ring), CA-033 3.3 V values. |
 | C23 | Capacitor | 100 nF, 0603 | `Capacitor_SMD:C_0603_1608Metric` | MIDI IN sleeve to GND (RF only; no DC path, per CA-033). |
-| J10, J11, J12 | Shou Han **PJ-313D** (C668608), ×3 | 3.5 mm jack, as J6, used mono | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | **J10 = CLOCK IN, J11 = GATE OUT 1, J12 = GATE OUT 2** (tip = signal, sleeve = GND, ring not connected). On the `Gate` sheet. Bottom side, top board edge (J12 x = 108, J11 x = 120, J10 x = 132). See [Clock and gates](#clock-and-gates). |
+| J10, J11, J12 | Shou Han **PJ-313D** (C668608), ×3 | 3.5 mm jack, as J6, used mono | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | **J10 = CLOCK IN, J11 = GATE OUT 1, J12 = GATE OUT 2** (tip = signal, sleeve = GND, ring not connected). On the `Gate` sheet. Bottom side, top board edge (J12 x = 105.68, J11 x = 117.68, J10 x = 129.68). See [Clock and gates](#clock-and-gates). |
+| SW1–SW8 | Alps **SKHMQLE010** (C139767), ×8 | 6.2 x 6.5 x 3.1 mm tact, 1.57 N, 300 000 cycles, ground terminal | `uMODULAR:SW_Alps_SKHM_6.2x6.5mm` | Front side. SW1–SW4 = UP / DOWN / RIGHT / LEFT, SW5 / SW6 = DEC / INC, SW7 / SW8 = FUNCTION_1 / 2. The Pocket Operator's SKHM family. `SH` (frame) to GND. See [Buttons](#buttons). |
+| U2 | Nexperia **74HC165D,653** (C5613) | 8-bit PISO shift register, SO-16 | `Package_SO:SOIC-16_3.9x9.9mm_P1.27mm` | Front side. On the `PUSH8` sheet: PL = `SPI_CS`, CP = `SPI_CLOCK`, Q7 → R5 2.2 kΩ → `SPI_MISO_MCU`, CE to GND, C3 100 nF. |
+| R6–R14 | Resistor | 10 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Front side. R6, R8–R14 = button pull-ups to `+3V3` (pressed = 0); R7 = pull-up on U2's chain-in DS. |
 | Q1 | **MMBT3904** (C20526) | NPN, SOT-23 | `Package_TO_SOT_SMD:SOT-23` | CLOCK IN level shifter: R34 100 kΩ in, R35 100 kΩ base to GND, D6 1N4148W clamp, R36 10 kΩ pull-up to `+3V3`. |
 | U9, U10 | TI **SN74LV1T34DCKR** (C78541) | 3.3 → 5 V single buffer, SC-70-5 | `Package_TO_SOT_SMD:SOT-353_SC-70-5` | GATE OUT drivers on VBUS. R37/R38 100 kΩ pull-downs on the inputs, R39/R40 1 kΩ to the tips, C25/C26 100 nF. |
 
-**Jack order and front labels.** Along the top edge, from the USB side: J5 USB-C (x = 181),
-J6 audio (168), J8 MIDI IN (156), J9 MIDI OUT (144), J10 CLOCK IN (132), J11 GATE OUT 1 (120),
-J12 GATE OUT 2 (108). Each has a front-silkscreen (F.SilkS) label, 1.0 mm text, with a small
+**Jack order and front labels.** Along the top edge, from the USB side: J5 USB-C (x = 178.68),
+J6 audio (165.68), J8 MIDI IN (153.68), J9 MIDI OUT (141.68), J10 CLOCK IN (129.68), J11 GATE
+OUT 1 (117.68), J12 GATE OUT 2 (105.68), 12 mm apart. Each has a front-silkscreen (F.SilkS) label, 1.0 mm text, with a small
 filled triangle above it pointing at the jack: `USB-C`, `AUDIO`, `MIDI IN`, `MIDI OUT`,
 `CLOCK IN`, `GATE OUT 1`, `GATE OUT 2`. They sit between each jack's two locating-peg holes
 (triangle y = 38.2–39.3, text centre y = 40.3).
@@ -120,10 +123,10 @@ a second `PWR_FLAG` marks U6's input (after the ferrite).
 | `I2C_B_SDA` | 12 | 8 | bulk bus, SDA |
 | `I2C_B_SCL` | 17 | 9 | bulk bus, SCL |
 | `I2C_B_IRQ` | 9 | 16 | bulk bus, shared IRQ |
-| `SPI_CS` | 4 | 4 | legacy v1 bus |
-| `SPI_CLOCK` | 5 | 5 | legacy v1 bus |
-| `SPI_MOSI` | 6 | 6 | legacy v1 bus |
-| `SPI_MISO_MCU` | 7 | 7 | legacy v1 bus |
+| `SPI_CS` | 4 | 4 | push8 latch: U2 PL (plain GPIO; low = load the buttons) |
+| `SPI_CLOCK` | 5 | 5 | push8 clock: U2 CP |
+| `SPI_MOSI` | 6 | 6 | no load yet; reserved for the led8 (74HC595) data line |
+| `SPI_MISO_MCU` | 7 | 7 | push8 data: U2 Q7 via R5 2.2 kΩ |
 | `USB_D-` / `USB_D+` | 13 / 14 | 19 / 20 | native USB (USB-Serial/JTAG) on J5 |
 | `BOOT` | 27 | 0 | SW10 to GND (download mode) |
 | `EN` | 3 | — | SW9 to GND, 10 k / 1 µF RC |
@@ -145,9 +148,9 @@ routing, not hardware. The chosen pins avoid the strapping pins (0/3/45/46),
 USB (19/20), UART0 (43/44) and the SD set. The two gate outputs use 45/46 on purpose:
 an output with a pull-down is the one safe load for a pin that must be low at reset.
 
-**Free GPIOs** after the clock and gates: 3 (the last ADC1 pin), 42, 47, 48 (clean) and
-43/44 (UART0: boot log on 43). 42 is planned for the push8 / led8 second latch and 47/48 for
-the encoder. GPIO4–7 (legacy `SPI_*`) have no load on the PCB and can be reused.
+**Free GPIOs** after the clock, gates and buttons: 3 (the last ADC1 pin), 42, 47, 48 (clean)
+and 43/44 (UART0: boot log on 43). 42 is planned for the led8 latch (`SPI_CS2`) and 47/48 for
+the encoder. GPIO4, 5 and 7 now drive push8; GPIO6 (`SPI_MOSI`) waits for the led8.
 
 ## Audio
 
@@ -221,6 +224,32 @@ The `Gate` sub-sheet gives the brain one Eurorack **CLOCK IN** (J10) and two **G
   Workshop Computer were left out for that reason.
 
 Research, module comparison and cost: `GATE.md`.
+
+## Buttons
+
+The `PUSH8` sub-sheet reads eight front-panel buttons through one **74HC165** (U2) on the
+`SPI_*` lines:
+
+| 74HC165 | Button | Switch | Front position |
+|---|---|---|---|
+| D0 | UP | SW1 | D-pad, left of the display |
+| D1 | DOWN | SW2 | D-pad |
+| D2 | RIGHT | SW3 | D-pad |
+| D3 | LEFT | SW4 | D-pad |
+| D4 | DEC | SW5 | under the D-pad |
+| D5 | INC | SW6 | under the D-pad |
+| D6 | FUNCTION_1 | SW7 | under the display, left half |
+| D7 | FUNCTION_2 | SW8 | under the display, right half |
+
+- **The buttons:** Alps SKHMQLE010, the same SKHM family as the Teenage Engineering Pocket
+  Operator, on the front side. The D-pad is centred on the display window's vertical centre;
+  FUNCTION_1 / 2 sit under the centres of the window's two halves, for on-screen labels.
+- **The signals:** 10 kΩ pull-ups, so **pressed = 0**. Latch with `SPI_CS` (GPIO4, low =
+  load), then read one byte in SPI mode 0, MSB first, ≤ 4 MHz: bit 7 = FUNCTION_2 … bit 0 = UP.
+- **Assembly:** these are the first front-side parts, so JLCPCB needs Standard (double-sided)
+  PCBA, about +$58 per order, or hand-soldering. See `BUTTONS.md`.
+
+Research, footprint, placement and cost: `BUTTONS.md`.
 
 ## Bus
 
@@ -322,7 +351,7 @@ one net per pin.
 ## Notes
 
 - GPIO35–37 are used by the N16R8's octal PSRAM and are left unconnected.
-- `SPI_MOSI` (GPIO6) has no load on this board (ERC warns it is a one-pin net); it is kept for the legacy v1 bus.
+- `SPI_MOSI` (GPIO6) has no load on this board yet (ERC warns it is a one-pin net); it is kept for the led8 (74HC595).
 - Module footprints from `lib/` are still blank.
 - The microSD is the Hirose DM3AT push-pull socket with card detect.
 ## References
@@ -345,6 +374,12 @@ one net per pin.
 - MMA RP-054 (TRS): https://midi.org/specification-for-use-of-trs-connectors-with-midi-devices
 - Daisy Patch Rev4 schematic: https://daisy.nyc3.cdn.digitaloceanspaces.com/products/patch/ES%5FDaisy%5FPatch%5FRev4.pdf
 - Research and cost: `MIDI.md`
+
+**Front-panel buttons (Alps SKHM, 74HC165)**
+- Alps SKHM catalog: https://tech.alpsalpine.com/cms.media/product_catalog_ta_02_skhm_en_fd908969f7.pdf
+- op-forums, Pocket Operator spare parts: https://op-forums.com/t/replacement-parts/3947
+- TI SN74HC165 datasheet: https://www.ti.com/lit/ds/symlink/sn74hc165.pdf
+- Research and cost: `BUTTONS.md`
 
 **Clock in / gate out (Eurorack)**
 - Doepfer A-100 technical details: https://doepfer.de/a100_man/a100t_e.htm

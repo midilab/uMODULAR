@@ -26,7 +26,7 @@ uone will later be split into two versions that differ only in the output jacks.
 | Symbol | `Connector_Audio:AudioJack3` | `Connector_Audio:AudioJack2_SwitchT` |
 | Footprint | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` (project library) | `Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles` (KiCad stock) |
 | Wiring | J6 only: T = `AUDIO_OUT_L`, R = `AUDIO_OUT_R`, S = GND | T + TN tied = `AUDIO_OUT_L` / `AUDIO_OUT_R`, S = GND, as Plaits J9/J10 |
-| Footprint origin on the board | J6 (168, 34.5), rotation −90°, origin on the board outline (on the same edge, from the USB side: J6 audio 168, J8 MIDI IN 156, J9 MIDI OUT 144, J10 CLOCK IN 132, J11 / J12 GATE OUT 120 / 108; front-silkscreen labels with triangles) | J6 (174.5, 92), J7 (187, 92), rotation 0° |
+| Footprint origin on the board | J6 (165.68, 34.5), rotation −90°, origin on the board outline (on the same edge, from the USB side: J6 audio 165.68, J8 MIDI IN 153.68, J9 MIDI OUT 141.68, J10 CLOCK IN 129.68, J11 / J12 GATE OUT 117.68 / 105.68; front-silkscreen labels with triangles) | J6 (174.5, 92), J7 (187, 92), rotation 0° |
 | Fields | Value / MPN `PJ-313D`, LCSC `C668608`, Datasheet https://jlcpcb.com/partdetail/C668608 | Value `WQP518MA`, MPN `WQP-WQP518MA`, LCSC `C9900009788`, Datasheet https://www.thonk.co.uk/wp-content/uploads/2014/02/Thonkiconn_Jack_Datasheet.pdf |
 | Assembly | JLCPCB SMT, Extended part (+$3.07 feeder per order) | Hand-soldered with the panel fitted; JLCPCB only lists it as a sourced THT part |
 | Cost per board | $0.10 for one jack; the $3.07 feeder is shared with the MIDI jacks J8/J9 and the gate jacks J10–J12 | £0.76 at Thonk (£0.58 at 100+); Tayda PJ-3001F alternative ≈ $0.37 |
