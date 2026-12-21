@@ -3385,6 +3385,228 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Audio:AudioJack2_SwitchT"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "AudioJack2_SwitchT"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "audio jack receptacle mono headphones phone TS connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Jack*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AudioJack2_SwitchT_0_1"
+				(rectangle
+					(start -2.54 0)
+					(end -3.81 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0.635 -0.635)
+						(xy 1.27 0)
+						(xy 2.54 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.778 -0.254)
+						(xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.54 3.81)
+					(end -2.54 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54)
+						(xy -0.635 2.54)
+						(xy -0.635 0)
+						(xy -1.27 -0.635)
+						(xy -1.905 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54)
+						(xy 1.778 -2.54)
+						(xy 1.778 -0.254)
+						(xy 1.524 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "AudioJack2_SwitchT_1_1"
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "T"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "TN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(no_connect
 		(at 327.66 170.18)
@@ -3796,17 +4018,24 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 180.34)
-			(xy 58.42 180.34)
-		)
-		(uuid "f3f919e4-7e31-4ebd-ab48-fdcc1498ff87")
-	)
-	(wire
-		(pts
 			(xy 55.88 177.8)
 			(xy 58.42 177.8)
 		)
 		(uuid "76f88bb2-8478-4c3c-835a-db00784ba6e6")
+	)
+	(wire
+		(pts
+			(xy 55.88 193.04)
+			(xy 58.42 193.04)
+		)
+		(uuid "f0ef3373-1618-4ce5-81b6-c890fa819539")
+	)
+	(wire
+		(pts
+			(xy 55.88 187.96)
+			(xy 58.42 187.96)
+		)
+		(uuid "6a52a7a8-5e43-482f-85c8-7d6f243a7b1c")
 	)
 	(text "External bus (global labels): SPI_CLOCK, SPI_CS, SPI_MOSI out; SPI_MISO in from the last track_strip."
 		(at 20 75 0)
@@ -4070,14 +4299,14 @@
 		(uuid "c27dc4fb-71d3-4544-8ed0-ab17abc670b2")
 	)
 	(label "AUDIO_OUT_R"
-		(at 58.42 180.34 0)
+		(at 58.42 193.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "cabdd5cb-5804-4abd-811c-77bdc246e9a7")
+		(uuid "87d0c289-9104-4b62-8146-76e82d6a4421")
 	)
 	(global_label "+3V3"
 		(shape input)
@@ -4706,6 +4935,17 @@
 		)
 		(uuid "9bb7bd33-5b1b-4e33-a45e-19152f00df96")
 	)
+	(global_label "GND"
+		(shape passive)
+		(at 58.42 187.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2fe0f3ff-4234-45f4-a687-2986c43ab693")
+	)
 	(sheet
 		(at 234.95 30.48)
 		(size 95 75)
@@ -4908,7 +5148,15 @@
 			)
 		)
 	)
-	(symbol
+	
+  (no_connect
+    (at 55.88 180.34)
+    (uuid "e2732469-94b2-482c-84b7-2e25b7bf1e3c")
+  )
+  (no_connect
+    (at 55.88 190.5)
+    (uuid "44fd6d13-b939-4596-ad58-84a43824f65a")
+  )(symbol
 		(lib_id "Connector:Micro_SD_Card_Det_Hirose_DM3AT")
 		(at 350.52 180.34 0)
 		(unit 1)
@@ -6127,21 +6375,23 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "47b746b5-5967-4537-b13d-0d1db232d96f")
+		(uuid "e7d43bea-45a7-4cc3-aaf8-86eaa4fbc830")
 		(property "Reference" "J6"
-			(at 50.8 171.45 0)
+			(at 44.45 179.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "PJ-313D"
-			(at 50.8 173.99 0)
+			(at 44.45 181.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" "uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal"
@@ -6180,6 +6430,15 @@
 			)
 		)
 	
+		(property "Channel" "OUT L (mono: tip; ring not connected)"
+			(at 50.8 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "LCSC" "C668608"
 			(at 50.8 180.34 0)
 			(hide yes)
@@ -6197,7 +6456,143 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(property "Manufacturer" "Shenzhen Shou Han"
+			(at 50.8 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		))
+	(symbol
+		(lib_id "Connector_Audio:AudioJack3")
+		(at 50.8 190.5 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "18be6a4b-1582-4817-84ba-fbbf57c04225")
+		(property "Reference" "J7"
+			(at 44.45 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "PJ-313D"
+			(at 44.45 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal"
+			(at 50.8 190.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://jlcpcb.com/partdetail/C668608"
+			(at 50.8 190.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Audio Jack, 3 Poles (Stereo / TRS)"
+			(at 50.8 190.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "Channel" "OUT R (mono: tip; ring not connected)"
+			(at 50.8 190.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C668608"
+			(at 50.8 190.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "PJ-313D"
+			(at 50.8 190.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Shenzhen Shou Han"
+			(at 50.8 190.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(sheet
+    (at 152.4 165.1)
+    (size 40.64 12.7)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0))
+    (uuid "d72de328-7833-4f08-a9e6-06d706bd68d3")
+    (property "Sheetname" "MIDI"
+      (at 152.4 164.465 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "midi.kicad_sch"
+      (at 152.4 178.435 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "uone"
+        (path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed" (page "5"))
+      )
+    )
+  )
 	(embedded_fonts no)
 	(sheet_instances
 		(path "/"

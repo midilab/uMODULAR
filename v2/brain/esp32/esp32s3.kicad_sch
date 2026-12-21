@@ -3334,14 +3334,6 @@
 		(uuid "189a9162-4195-4386-b678-1ff5c07ca017")
 	)
 	(no_connect
-		(at 265.43 127)
-		(uuid "dd1aee9e-4c97-4ff3-a094-6a539cae8b39")
-	)
-	(no_connect
-		(at 265.43 129.54)
-		(uuid "e5ac1ee6-f1b3-4538-8a85-742b1eaaa4c7")
-	)
-	(no_connect
 		(at 265.43 137.16)
 		(uuid "68e6a29e-b994-41aa-a7fb-2a68d56cf512")
 	)
@@ -3914,6 +3906,20 @@
 			(type default)
 		)
 		(uuid "a9d92afd-0402-4cd4-8ab9-0e5b3923c54c")
+	)
+	(wire
+		(pts
+			(xy 265.43 127)
+			(xy 267.97 127)
+		)
+		(uuid "cc02d35f-b919-4a14-aaf6-df491326fcc4")
+	)
+	(wire
+		(pts
+			(xy 265.43 129.54)
+			(xy 267.97 129.54)
+		)
+		(uuid "380d67b7-8b8d-405c-8b7e-25ac584c6eec")
 	)
 	(label "VBUS"
 		(at 68.58 124.46 0)
@@ -4622,6 +4628,28 @@
 			(justify left)
 		)
 		(uuid "29325a25-f53a-45e6-adf8-d415616ab768")
+	)
+	(global_label "MIDI_TX"
+		(shape output)
+		(at 267.97 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "dedea213-5de2-4dbc-9726-96bc6832c44f")
+	)
+	(global_label "MIDI_RX"
+		(shape input)
+		(at 267.97 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cc4e3753-c0d0-408b-bc37-c9e90369dc3e")
 	)
 	(hierarchical_label "SPI_MISO_MCU"
 		(shape input)

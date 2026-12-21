@@ -42,8 +42,8 @@ input), so one ESP32-S3 core can run DSP: samplers, synth voices, effects.
 | LRCK / BCK / DIN from the STM32 | **`DAC_LRCK` IO40 / `DAC_BCK` IO39 / `DAC_DIN` IO41** | Global labels from the `ESP32-S3` sheet. |
 | IC3 LD2981ABU33, L5 ferrite from +12 V, C13 22 µF in, C22 10 µF out | **U6 LD2981ABU33TR, FB1 from VBUS (5 V), C20 22 µF in, C21 10 µF out** | Fed from USB VBUS instead of +12 V (dropout 375 mV @ 100 mA). |
 | OUTL/OUTR: R11/R12 2.2 k + C33/C35 1 nF to GND | **R25/R26 2.2 k + C18/C19 1 nF** to `AUDIO_OUT_L` / `AUDIO_OUT_R` | RC ≈ 72 kHz. |
-| TL072 inverting stage (10 k / 33 k ∥ 100 pF), 1 k to jacks | **dropped** | Needs ±12 V; it scales 2.1 Vrms up to Eurorack ±5 V. |
-| Jacks J9/J10 (two mono outs) | **J6 Shou Han PJ-313D**, one 3.5 mm stereo jack on the root sheet | Tip = `AUDIO_OUT_L`, ring = `AUDIO_OUT_R`, sleeve = GND (section F). |
+| TL072 inverting stage (10 k / 33 k ∥ 100 pF), 1 k to jacks | **dropped** | Needs ±12 V; it scales 2.1 Vrms up to Eurorack ±5 V. R25/R26 (2.2 k) now sit in series with the jacks where Plaits had its 1 k. |
+| Jacks J9/J10 (two mono outs, Thonkiconn) | **J6 / J7, two mono outputs**, root sheet. **Desktop version (current): Shou Han PJ-313D**, bottom side at the board edge. **Eurorack version (later):** the same Thonkiconn as Plaits, top side. | Desktop: tip = `AUDIO_OUT_L` (J6) / `AUDIO_OUT_R` (J7), sleeve = GND, ring open. Eurorack: tip + switch tied, as Plaits. See [`JACKS.md`](JACKS.md). |
 
 The output is **2.1 Vrms (≈ ±3 V peak) ground-centred line level**. That is fine for line
 inputs, mixers and headphone amps (load ≥ 1 kΩ). For Eurorack level, re-add the TL072
@@ -64,12 +64,16 @@ Prices are qty 1, from the JLCPCB catalog snapshot of 2026-12-19.
 | 2 | C15, C16 | 2.2 µF 16 V X5R 0603 (CL10A225KO8NNNC) | C23630 | Basic | $0.008 | $0.02 |
 | 2 | C18, C19 | 1 nF 50 V X7R 0603 (CL10B102KB8NNNC) | C1588 | Basic | $0.005 | $0.01 |
 | 2 | R25, R26 | 2.2 kΩ 1 % 0603 (0603WAF2201T5E) | C4190 | Basic | $0.002 | $0.004 |
-| 1 | J6 | Shou Han PJ-313D, 3.5 mm stereo jack, SMD | C668608 | Ext | $0.10 | $0.10 |
-| | | **Parts per board** | | | | **≈ $2.94** |
+| 2 | J6, J7 | Shou Han PJ-313D, 3.5 mm TRS jack used mono, SMD (desktop version) | C668608 | Ext | $0.10 | $0.20 |
+| | | **Parts per board** | | | | **≈ $3.04** |
 
-- **Joints:** ~59 solder joints × $0.0016 = $0.09/board.
+- **Joints:** ~65 solder joints × $0.0016 = $0.10/board.
 - **Feeders:** 3 new Extended types (PCM5100A, LD2981, PJ-313D) = **$9.21 per order**.
-- **Incremental per board, with the jack:** **5 boards ≈ $4.88, 10 ≈ $3.96, 50 ≈ $3.22**.
+- **Incremental per board, desktop version:** **5 boards ≈ $4.99, 10 ≈ $4.07, 50 ≈ $3.33**.
+- **Eurorack version:** drop the PJ-313D row and its feeder.
+  - The SMD part is then **5 boards ≈ $4.15, 10 ≈ $3.54, 50 ≈ $3.05**.
+  - Add two hand-soldered Thonkiconns: £0.76/board from Thonk (£0.58 at 100+). See
+    [`JACKS.md`](JACKS.md).
 - **Stock:** PCM5100APWR 1,601; LD2981ABU33TR 555; PJ-313D 15,926.
   - Drop-in cheaper regulator: **LD2981CU33TR** (C222133, $0.50, stock 2,486). It has the
     same package and pinout and a looser output tolerance; it saves $0.36/board.
@@ -285,64 +289,12 @@ What this says:
 - CJC4344H (A10) is a CS4344-class clone: specs on paper beat the WM8731 DAC, but it is a
   clone from a small vendor; check a few boards before committing to it.
 
-## F. Output jack (3.5 mm stereo, SMD)
+## F / G. Output jacks: moved to `JACKS.md`
 
-Researched 2026-12-20, same JLCPCB snapshot. The jack carries `AUDIO_OUT_L` / `AUDIO_OUT_R`:
-- **Wiring:** tip = L, ring = R, sleeve = GND.
-- **Pole count:** a plain 3-pole **TRS** jack is all that is needed.
-- **No switch:** a detect switch cannot be read safely. The DAC output swings ±3 V around
-  ground, and a normally-closed tip switch would feed that onto a GPIO.
-- **Placement:** uone has every part on the back (B.Cu), so the jack sits on the back at a
-  board edge, mouth facing out, plug going in from the side.
-- **Headphones:** the output is line level (≥ 1 kΩ load). Headphones work, but quietly; a
-  headphone amp is out of scope.
-- **Fee:** every jack below is JLCPCB Extended (+$3.07 feeder per order).
-
-**Every datasheet below rates 5,000 insertion cycles**, the Same Sky (CUI) part and the
-generic Shou Han parts alike. What separates them is anchoring (pads and pegs), price and
-whether KiCad already has the footprint.
-
-| # | Part | LCSC | Poles / switch | Anchoring | Size (L×W×H) | Price (1) | Stock | KiCad footprint | Links |
-|---|---|---|---|---|---|---|---|---|---|
-| F1 | **Shou Han PJ-313D** | C668608 | **TRS, no switch** (A sleeve, B ring, C tip per drawing) | **6 SMD pads** (each contact soldered on both sides) + 2 Ø1.1 pegs | 14 × 8 × 5 mm | **$0.10** | 15,926 | none, build from datasheet | [JLCPCB](https://jlcpcb.com/partdetail/C668608) |
-| F2 | **Same Sky SJ-3523-SMT-TR** | C4991872 | TRS, no switch | 3 SMD pads + 2 pegs | 19 × 9 × 5 mm | $1.21 | 1,662 | `Connector_Audio:Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal` | [JLCPCB](https://jlcpcb.com/partdetail/C4991872) · [datasheet](https://www.sameskydevices.com/product/resource/sj-352x-smt.pdf) |
-| F3 | Same Sky SJ-3524-SMT-TR | C20182907 | TRS + **tip switch** (NC to tip) | 4 SMD pads + 2 pegs | 17 × 6 × 5 mm | $1.02 | 708 | `…CUI_SJ-3524-SMT_Horizontal` | [JLCPCB](https://jlcpcb.com/partdetail/C20182907) · [datasheet](https://www.sameskydevices.com/product/resource/sj-352x-smt.pdf) |
-| F4 | Shou Han PJ-327A 5JJ | C668605 | TRS + switch pair on pins 4/5 (JLCPCB says TRRS; the drawing shows sleeve/tip/ring + switch) | 5 pads + 2 pegs | 14.2 × 9 × 4.6 mm | $0.145 | 19,739 | none | [JLCPCB](https://jlcpcb.com/partdetail/C668605) |
-| F5 | Shou Han PJ-342 | C668606 | stereo with switch contacts (7 terminals in drawing) | multi-pad + 2 pegs | 14 × 6.4 × 4.5 mm | $0.174 | **77,918** | none | [JLCPCB](https://jlcpcb.com/partdetail/C668606) |
-| F6 | XKB PJ-3254A-SMT | C388631 | 4-pole, panel nut style with O-ring | — | 15.5 × 8.8 × 5.65 mm | $1.05 | 1,587 | none | [JLCPCB](https://jlcpcb.com/partdetail/C388631) |
-| F7 | Shou Han PJ-320D | C431535 | **TRRS** headset jack, 4 pads | smallest, weakest | 12.1 × 6.1 × 5 mm | $0.053 | 76,981 | `…PJ320D_Horizontal` | [JLCPCB](https://jlcpcb.com/partdetail/C431535) |
-
-Notes:
-- **F1 PJ-313D** is the cheapest jack that is also well anchored. Its datasheet layout
-  (6 × 1.5 mm-wide pads in two rows 9 mm apart overall, 2 × Ø1.4 holes 6 mm apart, 2.5 mm
-  from the mouth) is simple to draw as a footprint.
-- **F2 SJ-3523-SMT** is the brand option with a footprint already in KiCad.
-  - Same Sky's datasheet rev 1.07 (04/2025) **modified the housing**: compare the KiCad
-    footprint with the current recommended layout before ordering.
-  - Datasheet values: 1 A, −25…85 °C, insertion/withdrawal 0.3–3 kg.
-- **F3**'s tip switch is a normally-closed contact *to the tip signal*, not an isolated
-  detect switch. Tied to GND it would only short the unloaded output to ground (behind the
-  2.2 k) when no plug is in.
-- **F7** is the split-keyboard TRRS jack. A TRS plug works in it (the sleeve bridges R2 and
-  S), but it is the weakest mechanically: fine inside a box, poor for a panel jack that gets
-  cables yanked.
-- **Cost per order at 10 boards:**
-  - F1: $1.00 + $3.07 feeder = **$0.41/board**;
-  - F2: $12.10 + $3.07 = **$1.52/board**.
-
-**Chosen (2026-12-20): F1 PJ-313D (C668608), placed as J6** with the project footprint
-`uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal`:
-- Pads S / R / T match KiCad's `Connector_Audio:AudioJack3` symbol, each doubled on both
-  sides of the body.
-- 2 × Ø1.4 mm NPTH for the pegs.
-- The origin is on the body's front face, which is the PCB edge; the barrel overhangs 2.5 mm.
-- The footprint was drawn from the Shou Han approval drawing: **check a real part against
-  it before the first order.**
-
-**Recommendation was: F1 PJ-313D (C668608).** It is stereo TRS, has no switch to worry about,
-has the best anchoring of the cheap parts, has the same 5,000-cycle rating as the
-brand part, costs $0.10, and is in deep stock. Fallback with a ready-made KiCad footprint:
-F2 SJ-3523-SMT-TR.
+The jack research (F: horizontal SMD jacks, G: Plaits' Thonkiconn family) moved to
+[`JACKS.md`](JACKS.md) on 2026-12-21, together with the plan for two uone versions:
+- **Desktop** (current board): two Shou Han PJ-313D, mono, on the bottom at the board edge.
+- **Eurorack** (later): two Thonkiconn WQP518MA, on the top, through the front panel.
 
 ## Shortlist / recommendation
 
@@ -373,5 +325,8 @@ Options 2–5 stay here for later boards:
 - Eurorack-level outputs;
 - DAC-as-clock-master.
 
-Output jack: **J6 Shou Han PJ-313D**, a 3.5 mm stereo jack (see
-[section F](#f-output-jack-35-mm-stereo-smd)).
+Output jacks: **J6 (L) and J7 (R)**, two mono outputs.
+- **Desktop version (current):** Shou Han PJ-313D, bottom side at the board edge.
+- **Eurorack version (later):** Thonkiconn WQP518MA, the Plaits jack, top side.
+
+All jack research is in [`JACKS.md`](JACKS.md).

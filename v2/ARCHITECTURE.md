@@ -12,7 +12,7 @@ one I²C node. The brain schedules and buffers; it does not bit-bang peripherals
 | Module link | I²C, daisy-chained, two buses from the brain |
 | Connector | JST-PH 2.0 mm, 5-pin, keyed, through-hole option |
 | CV resolution | 12-bit now (`MCP4922` on bridge SPI), 16-bit later (`DAC8565`, same footprint family) |
-| MIDI | direct brain UART (3 available). I²C only with IRQ + priority if pins matter |
+| MIDI | direct brain UART (3 available). I²C only with IRQ + priority if pins matter. Brain: UART1 (GPIO17/18) to 1 IN + 1 OUT on 3.5 mm TRS Type A (`brain/esp32/MIDI.md`) |
 | Logic / power | 3.3 V rail on the cable |
 | First bridge module | `track_strip` — 24 buttons + 24 LEDs behind one `PY32F003` |
 

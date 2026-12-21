@@ -2,7 +2,8 @@
 
 The v2 brain: the board that sits at the start of the I²C module chain. It carries the
 MCU (ESP32-S3-WROOM-1-N16R8 module, embedded on the `ESP32-S3` sub-sheet), the SD card, the two module buses, a 2.42" OLED
-front-panel display and a stereo I²S audio DAC (`Audio` sub-sheet). 100 x 100 mm.
+front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet) and MIDI IN / OUT on
+3.5 mm TRS jacks (`MIDI` sub-sheet). 100 x 100 mm.
 
 The remaining `push8.kicad_sch` sheet and the `SPI_*` labels are the v1
 track_strip bus and are **obsolete under v2** (every module is I²C now).
@@ -14,13 +15,16 @@ track_strip bus and are **obsolete under v2** (every module is I²C now).
 | `uone.kicad_pro` / `.kicad_sch` / `.kicad_pcb` | KiCad project, root schematic (A3) and board |
 | `esp32s3.kicad_sch` | `ESP32-S3` sub-sheet (A3): WROOM-1 module, USB-C, 3V3 LDO, BOOT/RST, power and RGB LEDs |
 | `audio.kicad_sch` | `Audio` sub-sheet (A4): PCM5100A stereo DAC with its own analog 3.3 V LDO, the DAC section of Mutable Instruments Plaits |
+| `midi.kicad_sch` | `MIDI` sub-sheet (A4): MIDI IN (H11L1 opto) and MIDI OUT (74LVC1G07 buffer) on TRS Type A jacks, CA-033 3.3 V values |
 | `push8.kicad_sch` | Local copy of `lib/push8.kicad_sch` (legacy, v1 bus) |
 | `ESP32S3_EMBED.md` | Research and JLCPCB cost for embedding the ESP32-S3 (replaces the plug-in DevKitC-1) |
 | `AUDIO_DAC.md` | Research on I²S DACs / codecs, the chosen Plaits-derived design and its JLCPCB cost |
+| `MIDI.md` | MIDI research: UART choice, TRS Type A, receiver comparison, circuit values and JLCPCB cost |
+| `JACKS.md` | Output jack research and the two planned versions: desktop (PJ-313D, bottom, current) and Eurorack (Thonkiconn, top) |
 | `DIRECTIONAL.md` | Research on directional / joystick + encoder parts |
 | `design-intake.md` | Design requirements record (rails, fab, assembly…) |
 | `components.kicad_sym` | The project's symbol library (nickname `Espressif` in `sym-lib-table`): vendored Espressif `ESP32-S3-DevKitC` symbol, CC-BY-SA 4.0 |
-| `components.pretty/` | The project's footprint library (nickname `uMODULAR` in `fp-lib-table`): `ESP32-S3-DevKitC` (Espressif, CC-BY-SA 4.0), `OLED_2.42in_SSD1309_128x64_Window_TopHeader` (used) and `OLED_2.42in_SSD1309_128x64_Window` (dual header, kept for later), `Jack_3.5mm_ShouHan_PJ-313D_Horizontal` (J6, drawn from the Shou Han datasheet), and copies of the `lib/uMODULAR.pretty` parts (`PY32F003_TSSOP-20`, `SW_Cherry_MX_tact_Dual`, `LED_3mm_0805_Dual`) |
+| `components.pretty/` | The project's footprint library (nickname `uMODULAR` in `fp-lib-table`): `ESP32-S3-DevKitC` (Espressif, CC-BY-SA 4.0), `OLED_2.42in_SSD1309_128x64_Window_TopHeader` (used) and `OLED_2.42in_SSD1309_128x64_Window` (dual header, kept for later), `Jack_3.5mm_ShouHan_PJ-313D_Horizontal` (J6–J9, drawn from the Shou Han datasheet), and copies of the `lib/uMODULAR.pretty` parts (`PY32F003_TSSOP-20`, `SW_Cherry_MX_tact_Dual`, `LED_3mm_0805_Dual`) |
 | `sym-lib-table` / `fp-lib-table` | Project library tables, all paths `${KIPRJMOD}/…` so the folder is self-contained |
 
 The symbol library nickname is `Espressif` (file `components.kicad_sym`); the footprint library nickname is `uMODULAR` (folder `components.pretty`).
@@ -60,7 +64,12 @@ The symbol library nickname is `Espressif` (file `components.kicad_sym`); the fo
 | FB1 | Murata **BLM18PG121SN1D** (C14709) | 120 Ω @ 100 MHz, 0603 | `Inductor_SMD:L_0603_1608Metric` | Ferrite between VBUS and U6. |
 | C10–C19 | Capacitors | 10 µF / 100 nF / 2.2 µF / 1 nF | 0805 / 0603 | U5 decoupling (DVDD, AVDD, CPVDD), charge pump CAPP–CAPM and VNEG 2.2 µF, LDOO 100 nF, output RC 1 nF. |
 | R25, R26 | Resistor | 2.2 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Output RC with C18/C19 (≈ 72 kHz), as in Plaits. |
-| J6 | Shou Han **PJ-313D** (C668608) | 3.5 mm stereo (TRS) jack, horizontal SMD, no switch | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | Line out: tip `AUDIO_OUT_L`, ring `AUDIO_OUT_R`, sleeve GND. On the root sheet. Back side at a board edge: the footprint origin is the jack's front face (put it on the board outline); the 5 mm barrel overhangs 2.5 mm. |
+| J6, J7 | Shou Han **PJ-313D** (C668608), ×2 | 3.5 mm TRS jack, horizontal SMD, no switch, used **mono** | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | Desktop-version line outs: J6 tip = `AUDIO_OUT_L`, J7 tip = `AUDIO_OUT_R`, sleeves GND, rings open (no-connect). On the root sheet. **Bottom side** (B.Cu) at the top board edge: the footprint origin is the jack's front face, on the board outline; the barrel overhangs 2.5 mm. The Eurorack version swaps in top-mounted Thonkiconns: see `JACKS.md`. |
+| J8, J9 | Shou Han **PJ-313D** (C668608), ×2 | 3.5 mm TRS jack, as J6/J7 | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | **J8 = MIDI IN, J9 = MIDI OUT**, TRS Type A (tip = DIN 5, ring = DIN 4, sleeve = DIN 2). On the `MIDI` sheet. Bottom side, top board edge, beside J6/J7. See [MIDI](#midi). |
+| U7 | onsemi **H11L1SR2M** (C20082) | Schmitt-trigger opto, 3.0–15 V, SMDIP-6 | `Package_DIP:SMDIP-6_W9.53mm` | MIDI IN receiver. R27 220 Ω in, D5 1N4148W reverse, R28 270 Ω pull-up, C22 100 nF. |
+| U8 | Nexperia **74LVC1G07GW** (C282345) | open-drain buffer, SOT-353 | `Package_TO_SOT_SMD:SOT-353_SC-70-5` | MIDI OUT driver. R29 10 kΩ pull-up on its input, C24 100 nF. |
+| R30, R31–R33 | Resistor | 10 Ω / 3 × 100 Ω, 1206 | `Resistor_SMD:R_1206_3216Metric` | MIDI OUT RC (tip) and RA = 33.3 Ω 0.75 W (ring), CA-033 3.3 V values. |
+| C23 | Capacitor | 100 nF, 0603 | `Capacitor_SMD:C_0603_1608Metric` | MIDI IN sleeve to GND (RF only; no DC path, per CA-033). |
 
 The bus pull-ups sit **on the brain only**; modules never add their own
 (`../../ARCHITECTURE.md`).
@@ -109,6 +118,8 @@ a second `PWR_FLAG` marks U6's input (after the ferrite).
 | `DAC_BCK` | 32 | 39 | I²S bit clock to U5 (the DAC's PLL locks to it) |
 | `DAC_LRCK` | 33 | 40 | I²S word select to U5 |
 | `DAC_DIN` | 34 | 41 | I²S data to U5 |
+| `MIDI_TX` | 10 | 17 | UART1 TX (U1TXD, IO-MUX pin) to the MIDI OUT buffer U8 |
+| `MIDI_RX` | 11 | 18 | UART1 RX (U1RXD, IO-MUX pin) from the MIDI IN opto U7 |
 
 `SD_*` uses SPI2/FSPI. DET_A is tied to GND and DET_B has a 10 k pull-up, so a
 card reads low.
@@ -116,6 +127,10 @@ card reads low.
 Both I²C buses go through the GPIO matrix, so the pin choice is firmware
 routing, not hardware. The chosen pins avoid the strapping pins (0/3/45/46),
 USB (19/20), UART0 (43/44) and the SD set.
+
+**Free GPIOs** after MIDI: 3, 21, 42, 47, 48 (clean), 43/44 (UART0: boot log on 43) and
+45/46 (strapping, must be low at reset). GPIO4–7 (legacy `SPI_*`) have no load on the PCB
+and can be reused.
 
 ## Audio
 
@@ -134,17 +149,41 @@ usable on a 5 V USB-powered board:
   48 kHz / 16- or 32-bit.
 - **Outputs `AUDIO_OUT_L` / `AUDIO_OUT_R`:** 2.1 Vrms (≈ ±3 V peak) ground-centred line level
   after a 2.2 kΩ / 1 nF RC.
-  - They leave the sheet as sheet pins and go to **J6**, a 3.5 mm stereo jack on the root
-    sheet (tip = L, ring = R, sleeve = GND).
+  - They leave the sheet as sheet pins and go to **J6 (L)** and **J7 (R)** on the root
+    sheet: two mono outputs, like Plaits' OUT / AUX.
+  - **Desktop version (current board):** two Shou Han PJ-313D on the bottom side at the
+    top board edge. Tip = signal, sleeve = GND, ring left open, so a mono plug never
+    shorts the output.
+  - **Eurorack version (later):** two Thonkiconns (QingPu WQP518MA, the Plaits jack) on the
+    top side, tip and switch tied as in Plaits. Its footprint, positions and fields are kept
+    in `JACKS.md`.
   - Load ≥ 1 kΩ: it is a line out. Headphones work, but quietly.
-  - J6 has no switch contacts: a normally-closed tip switch would put the ±3 V signal on a
-    GPIO, so cable detection is left out.
-- **Left out on purpose:**
-  - Plaits' TL072 inverting stage (needs ±12 V and makes 10 Vpp Eurorack level);
-  - its two mono jacks (replaced by the one stereo jack J6).
+  - No cable detection: a switch contact would put the ±3 V signal on a GPIO.
+- **Left out on purpose:** Plaits' TL072 inverting stage. It needs ±12 V and makes
+  Eurorack level. Its 1 kΩ output resistor is covered by R25/R26 (2.2 kΩ).
 
 For Eurorack level, add a ±12 V op-amp stage later. Research, alternatives and cost are in
 `AUDIO_DAC.md`.
+
+## MIDI
+
+The `MIDI` sub-sheet gives the brain one MIDI IN (J8) and one MIDI OUT (J9) on 3.5 mm TRS,
+**Type A** (MMA RP-054), the Eurorack / small-desktop format. Values follow the MIDI 1.0
+Electrical Specification Update **CA-033** for 3.3 V senders, as in the Electro-Smith Daisy
+Patch.
+
+- **UART1** at 31 250 baud, 8-N-1: `MIDI_TX` = GPIO17, `MIDI_RX` = GPIO18. No other UART is
+  needed on uone (flashing is native USB), so UART0 and UART2 stay free.
+- **OUT (J9):** GPIO17 → U8 74LVC1G07 (open drain) → R30 10 Ω → tip; `+3V3` → R31∥R32∥R33
+  (33.3 Ω) → ring; sleeve GND.
+- **IN (J8):** ring → R27 220 Ω → H11L1 LED → tip, D5 reverse; H11L1 output with R28 270 Ω
+  to `+3V3` → GPIO18. The sleeve reaches GND only through C23 100 nF (no ground loop).
+- **Cables:** TRS-TRS (stereo) between Eurorack modules; a 3.5 mm TRS-to-DIN **Type A**
+  adapter to a regular synth. A mono TS cable does not carry MIDI.
+- **Why two jacks, not one:** a MIDI link is a current loop on tip + ring, so one TRS jack
+  carries one direction.
+
+Research, receiver comparison and cost: `MIDI.md`.
 
 ## Bus
 
@@ -263,6 +302,12 @@ one net per pin.
 - Plaits hardware files (Eagle, BOM): https://github.com/pichenettes/eurorack/tree/master/plaits/hardware_design
 - Mutable Instruments documentation: https://pichenettes.github.io/mutable-instruments-documentation/modules/plaits/
 - Research and cost: `AUDIO_DAC.md`
+
+**MIDI (TRS Type A)**
+- MIDI 1.0 Electrical Specification Update (CA-033): https://midi.org/wp-content/uploads/wpforo/default_attachments/1709416667-ca33-MIDI-10-Electrical-Specification-Update.pdf
+- MMA RP-054 (TRS): https://midi.org/specification-for-use-of-trs-connectors-with-midi-devices
+- Daisy Patch Rev4 schematic: https://daisy.nyc3.cdn.digitaloceanspaces.com/products/patch/ES%5FDaisy%5FPatch%5FRev4.pdf
+- Research and cost: `MIDI.md`
 
 **Hirose DM3AT-SF-PEJM5 (microSD)**
 - DM3 series catalogue: https://www.hirose.com/product/en/download_file/key_name/DM3/category/Catalog/doc_file_id/49662/?file_category_id=4&item_id=195&is_series=1

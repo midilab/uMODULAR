@@ -62,7 +62,8 @@ State: decided — Source: architecture
 | Block | Baseline (document, revision, figure) | Departure | Reason and evidence |
 |---|---|---|---|
 | MCU + USB + power | Espressif ESP32-S3-DevKitC-1 v1.1 schematic (SCH_ESP32-S3-DevKitC-1_V1.1_20220413) | No CP2102N / UART USB port / auto-program transistors; single USB-C on native USB; AMS1117-3.3 instead of SGM2212-3.3; WS2812B-2020 instead of SK68XX-MINI; USBLC6-2SC6 instead of discrete LESD5D5 | User choice; native USB-Serial/JTAG flashes and resets; Basic/available JLCPCB parts (ESP32S3_EMBED.md) |
-| Audio DAC | Mutable Instruments Plaits v50 schematic (plaits_v50.pdf), p.4 "DAC and outputs" (IC5 PCM5100A) and p.5 (IC3 LD2981) | TL072 inverting output stage omitted; jacks J9/J10 (two mono) replaced by one stereo TRS jack J6 (Shou Han PJ-313D, root sheet); analog LDO fed from VBUS (5 V) instead of +12 V; digital DVDD on the board's AMS1117 +3V3 | User asked for "only the dac usable part"; no ±12 V on uone; output destination not decided (AUDIO_DAC.md) |
+| Audio DAC | Mutable Instruments Plaits v50 schematic (plaits_v50.pdf), p.4 "DAC and outputs" (IC5 PCM5100A) and p.5 (IC3 LD2981) | TL072 inverting output stage (and its 1 k series R, covered by R25/R26 2.2 k) omitted; jacks J9/J10 kept as two mono outputs J6 (L) / J7 (R). Desktop version (current): Shou Han PJ-313D TRS jacks, bottom side at the board edge, tip = signal, ring open. Eurorack version (later): the Plaits Thonkiconns, top side, tip + switch tied (JACKS.md); analog LDO fed from VBUS (5 V) instead of +12 V; digital DVDD on the board's AMS1117 +3V3 | User asked for "only the dac usable part"; no ±12 V on uone; output destination not decided (AUDIO_DAC.md) |
+| MIDI IN / OUT | MIDI 1.0 Electrical Specification Update CA-033 (2014), 3.3 V sender and receiver figures; Electro-Smith Daisy Patch Rev4 schematic (MIDI section) | DIN-5 replaced by 3.5 mm TRS Type A (MMA RP-054) jacks J8 (IN) / J9 (OUT), PJ-313D like J6/J7; RA 33 Ω 0.5 W built from 3 × 100 Ω 1206 in parallel (33.3 Ω, 0.75 W); receiver H11L1 (PC900V not stocked at JLCPCB); Daisy's direct UART drive replaced by a 74LVC1G07 open-drain buffer (CA-033's assumed driver) with a 10 kΩ input pull-up; Daisy's Type B jumper pads omitted | User asked for Eurorack-style TRS MIDI with 3.3 V logic, 1 IN + 1 OUT beside the audio jacks; Basic parts for RA; see MIDI.md |
 
 ## calculations
 | Ref | Quantity | Formula | Inputs and sources | Result | Chosen value | Margin |
@@ -72,6 +73,9 @@ State: decided — Source: architecture
 | Power LED | R | (3.3 − 2.0) / 1.3 mA | KT-0603R Vf ~2.0 V | 1 kΩ | 1 kΩ | ~1.3 mA |
 | DAC output RC | f−3dB | 1 / (2π·R·C) | Plaits R11/C33 2.2 kΩ, 1 nF | ≈ 72 kHz | 2.2 kΩ / 1 nF | above audio band |
 | U6 headroom | Vin − Vout | 5 − 3.3 | LD2981 dropout 375 mV @ 100 mA (JLCPCB/LCSC data) | 1.7 V | — | ample |
+| R31–R33 (MIDI OUT RA) | Short-circuit dissipation | P = V² / R | Ring shorted to GND (any mono plug); 3.3 V, 33.3 Ω; CA-033 | 99 mA, 0.33 W | 3 × 100 Ω 1206 (0.25 W each) | 0.11 W each, 2.3× |
+| R27 / U7 (MIDI IN) | Loop current | I = (Vs − Vf − Vol) / (RA + 220 Ω + RC) | H11L1 LED Vf ≈ 1.2 V; CA-033 3.3 V sender (33 + 10 Ω) and classic 5 V sender (220 + 220 Ω) | 7.6 mA (3.3 V sender), 5.5 mA (5 V sender) | 220 Ω, as CA-033 | H11L1 IF(on) ≤ 1.6 mA: > 3× |
+| R28 (MIDI IN) | Output pull-up | I = 3.3 V / R | Daisy Patch Rev4 (270 Ω); H11L1 open-collector output | 12 mA when low | 270 Ω | H11L1 IO 50 mA max |
 
 ## electrical checks
 | Block | Check | Inputs and sources | Result |
@@ -81,12 +85,20 @@ State: decided — Source: architecture
 | ESP32-S3 sheet | Unconnected pins / orphans | validate_component_connections, find_orphan_items | none |
 | Audio sheet | Unconnected pins / orphans / overlaps, 2026-12-20 | validate_component_connections, find_orphan_items, check_schematic_overlaps | none |
 | Whole project | ERC (kicad-cli 10.0.9), 2026-12-20, after J6 | uone.kicad_sch + sub-sheets | 0 errors, 1 warning SPI_MOSI (accepted) |
+| Root sheet | J6/J7 Thonkiconn swap, 2026-12-21: orphans / unconnected pins / overlaps, then ERC | find_orphan_items, validate_component_connections, check_schematic_overlaps, kicad-cli 10.0.9 | none / none / none; ERC 0 errors, 1 warning SPI_MOSI (accepted) |
+| PCB | Update from schematic, 2026-12-21 | live KiCad IPC | old J6 (PJ-313D) removed; J6/J7 added on F.Cu at (174.5, 92) / (187, 92); pads S = GND, T + TN = AUDIO_OUT_L / AUDIO_OUT_R |
+| Root sheet | Back to the desktop jacks, 2026-12-21: J6/J7 = PJ-313D (AudioJack3), R pins no-connect; orphans / unconnected pins / overlaps, then ERC | same tools | none / none / none; ERC 0 errors, 1 warning SPI_MOSI (accepted) |
+| PCB | Update from schematic, 2026-12-21 | live KiCad IPC | Thonkiconn J6/J7 removed; PJ-313D J6/J7 on B.Cu, origins (192.94, 89.5) / (192.94, 101.5), rotation 180°; pads S = GND, T = AUDIO_OUT_L / AUDIO_OUT_R, R unconnected; S pads 1.8 mm and T pads 8.5 mm in from the edge |
+| MIDI sheet | New `MIDI` sub-sheet, 2026-12-21: orphans / unconnected pins / overlaps; ESP32-S3 sheet orphans; ERC on the root | find_orphan_items, validate_component_connections, check_schematic_overlaps, run_erc | none / none / none; none; ERC 0 errors, 1 warning SPI_MOSI (accepted) |
+| MIDI sheet | Net check, 2026-12-21 | get_net_components, get_component_nets | `MIDI_TX` = U1 pad 10 (GPIO17), R29, U8 pin 2; `MIDI_RX` = U1 pad 11 (GPIO18), R28, U7 pin 4; J8 ring → R27 → U7 pin 1, J8 tip → U7 pin 2; J8 sleeve → C23 only; J9 tip → R30 → U8 pin 4, J9 ring → R31–R33 → `+3V3`, J9 sleeve GND |
+| PCB | Update from schematic + placement, 2026-12-21 | live KiCad IPC, check_clearance (courtyard) | 15 MIDI footprints added, all on B.Cu; J9 / J8 at (129.5, 34.5) / (141.5, 34.5), rotation −90°, next to J6/J7; no courtyard overlaps, smallest gap 0.42 mm (J9–R32); parts clear of the OLED module's back-side area (y ≥ 52.5) by 0.55 mm |
 
 ## sheet plans
 | Sheet | Page size | Block | Members | Nets in | Nets out | Power | Flow position |
 |---|---|---|---|---|---|---|---|
 | esp32s3.kicad_sch | A3 | MCU | WROOM-1, USB-C, USBLC6-2SC6, AMS1117, buttons, LEDs, passives | — | SD_*, SPI_MISO_MCU, VBUS (hier.); I2C_*, SPI_CS/CLOCK/MOSI, DAC_BCK/LRCK/DIN (global) | +3V3, GND (global) | USB → LDO → module left-to-right |
 | audio.kicad_sch | A4 | Audio DAC | PCM5100A, LD2981, FB1, 12 caps, 2 R | VBUS (hier.); DAC_BCK/LRCK/DIN (global) | AUDIO_OUT_L/R (hier.) | +3V3, GND (global); +3V3_A (local) | VBUS → LDO top-left; DAC centre; RC → outputs right |
+| midi.kicad_sch | A4 | MIDI IN / OUT | J8, J9 (PJ-313D), H11L1, 74LVC1G07, 1N4148W, 7 R, 3 C | MIDI_TX (global) | MIDI_RX (global) | +3V3, GND (global) | IN top: jack → R → opto → MIDI_RX right; OUT bottom: MIDI_TX left → buffer → R → jack right |
 
 ## board decisions
 
