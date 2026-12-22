@@ -17576,7 +17576,7 @@
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "02021939-3e44-41e5-9f2e-0ddab02476c3")
-		(at 109.35 122)
+		(at 113.35 122)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C9"
@@ -18221,7 +18221,7 @@
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "B.Cu")
 		(uuid "11a2c21a-a8e2-4400-8ff0-1608211da063")
-		(at 120.5 114.75 180)
+		(at 124.5 114.75 180)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C6"
@@ -18413,7 +18413,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "12c94cd8-ce30-4d32-943b-2b899d0667b6")
-		(at 146.17 109.5)
+		(at 150.17 109.5)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R20"
@@ -19105,7 +19105,7 @@
 	(footprint "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
 		(layer "B.Cu")
 		(uuid "186d2e51-7a22-473b-8f14-67f3d29cd837")
-		(at 120.5 109.3 -90)
+		(at 124.5 109.3 -90)
 		(descr "module CMS SOT223 4 pins")
 		(tags "CMS SOT")
 		(property "Reference" "U3"
@@ -20625,7 +20625,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "2aa1dd57-c2c5-4c95-b7ab-a1264e3de079")
-		(at 146.17 107.95)
+		(at 150.17 107.95)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R19"
@@ -21489,7 +21489,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "370cb86f-4a13-42cc-8893-eeaaeb0de625")
-		(at 126.9 106.4)
+		(at 130.9 106.4)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R15"
@@ -23341,7 +23341,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "50a42218-6c65-4923-84ca-9160ba5fe6c1")
-		(at 99.4 92 90)
+		(at 99 94 90)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R24"
@@ -23815,7 +23815,7 @@
 	(footprint "Connector_JST:JST_PH_S5B-PH-SM4-TB_1x05-1MP_P2.00mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "53fbba89-6242-4042-9450-2b30d02e6d87")
-		(at 136.35 106.85 180)
+		(at 140.35 106.85 180)
 		(descr "JST PH series connector, S5B-PH-SM4-TB (http://www.jst-mfg.com/product/pdf/eng/ePH.pdf)")
 		(tags "connector JST PH horizontal")
 		(property "Reference" "J2"
@@ -24333,7 +24333,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "5b57424e-1428-4795-bdea-77518c4ff086")
-		(at 126.9 109.5)
+		(at 130.9 109.5)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R17"
@@ -25696,7 +25696,7 @@
 	(footprint "Package_TO_SOT_SMD:SOT-23-6"
 		(layer "B.Cu")
 		(uuid "6546ad59-eb43-4e07-8f59-3f5b44d3da08")
-		(at 126.5 103.7 180)
+		(at 130.5 103.7 180)
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "D1"
@@ -26208,7 +26208,7 @@
 	(footprint "Fuse:Fuse_1812_4532Metric"
 		(layer "B.Cu")
 		(uuid "65ee3591-2698-4357-8436-f28fca9b0695")
-		(at 120.7 117.95)
+		(at 124.7 117.95)
 		(descr "Fuse SMD 1812 (4532 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://www.nikhef.nl/pub/departments/mt/projects/detectorR_D/dtddice/ERJ2G.pdf)")
 		(tags "fuse")
 		(property "Reference" "F1"
@@ -27583,7 +27583,7 @@
 	(footprint "RF_Module:ESP32-S3-WROOM-1"
 		(layer "B.Cu")
 		(uuid "74140101-9882-4a9e-9b1f-fc94bf2e8efe")
-		(at 99.64 110.6 -90)
+		(at 103.64 110.6 -90)
 		(descr "2.4 GHz Wi-Fi and Bluetooth module  https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf")
 		(tags "2.4 GHz Wi-Fi and Bluetooth module")
 		(property "Reference" "U1"
@@ -28537,7 +28537,7 @@
 			)
 			(polygon
 				(pts
-					(xy 92.89 86.6) (xy 92.89 134.6) (xy 71.89 134.6) (xy 71.89 86.6)
+					(xy 96.89 86.6) (xy 96.89 134.6) (xy 75.89 134.6) (xy 75.89 86.6)
 				)
 			)
 		)
@@ -28557,7 +28557,7 @@
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "B.Cu")
 		(uuid "77db4a95-cd29-42dc-b36e-d5ce7fa574d5")
-		(at 122 103.7 180)
+		(at 126 103.7 180)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C5"
@@ -29036,7 +29036,7 @@
 	(footprint "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm"
 		(layer "B.Cu")
 		(uuid "78065079-b97c-469e-91a7-c1df7a147561")
-		(at 106.4 122.8 90)
+		(at 110.4 122.8 90)
 		(descr "2.0mm x 2.0mm Addressable RGB LED NeoPixel Nano, 12 mA, https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf")
 		(tags "LED RGB NeoPixel Nano PLCC-4 2020")
 		(property "Reference" "D4"
@@ -30755,13 +30755,13 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "8e391ec8-7de3-47a4-abd0-6ec1da976661")
-		(at 97.75 92 90)
+		(at 99 90 90)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D3"
 			(at 0 1.43 -90)
 			(layer "B.SilkS")
-			(uuid "6dd03e84-ce0b-4719-9251-8e266a12e922")
+			(uuid "9f57d383-faab-4952-a202-fb3f2a6918be")
 			(effects
 				(font
 					(size 1 1)
@@ -30773,7 +30773,7 @@
 		(property "Value" "RED"
 			(at 0 -1.43 -90)
 			(layer "B.Fab")
-			(uuid "280b625e-c12c-4400-a798-4c990924ccb4")
+			(uuid "86f54d93-c02e-411f-b1c7-817f7d719d2a")
 			(effects
 				(font
 					(size 1 1)
@@ -30786,7 +30786,7 @@
 			(at 0 0 -90)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "7e09f40f-2cd8-428b-a6c3-f0799587e556")
+			(uuid "8ef8fbf7-dd7b-48a3-ac49-3eca043d252d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30798,7 +30798,7 @@
 			(at 0 0 -90)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "6b7ef683-7110-478d-b1cc-2fdb2c698fce")
+			(uuid "305254d8-5160-4f63-b301-96110f7d8790")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31012,7 +31012,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "909e9638-87ea-42fa-975f-6d21fdbfac48")
-		(at 102.3 98.3 180)
+		(at 106.3 98.3 180)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R23"
@@ -31396,7 +31396,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "9c9cef56-1b15-4301-9b42-057a2d170b14")
-		(at 146.17 106.4)
+		(at 150.17 106.4)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R18"
@@ -31560,7 +31560,7 @@
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "B.Cu")
 		(uuid "9e4069a9-f2a3-4139-b6e4-38846064fa9d")
-		(at 98.75 98.05)
+		(at 102.75 98.05)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C7"
@@ -31752,7 +31752,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "9eeb8e81-96c7-4ed8-b1fb-3c85ceabfe40")
-		(at 126.9 107.95)
+		(at 130.9 107.95)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R16"
@@ -34544,7 +34544,7 @@
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "d025f58d-7c6a-4230-8a03-d53a949e0a80")
-		(at 98.55 99.9)
+		(at 102.55 99.9)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C8"
@@ -35692,7 +35692,7 @@
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "B.Cu")
 		(uuid "e845cb34-6ed0-46af-8cd5-751e6e1ae563")
-		(at 102.3 99.9)
+		(at 106.3 99.9)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C4"
@@ -37102,7 +37102,7 @@
 	(footprint "Package_TO_SOT_SMD:SOT-23-6"
 		(layer "B.Cu")
 		(uuid "f14ab5c6-e70f-4227-a840-b9d8c3aef0ab")
-		(at 146.17 103.7 180)
+		(at 150.17 103.7 180)
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "D2"
@@ -37758,7 +37758,7 @@
 	(footprint "Connector_JST:JST_PH_S5B-PH-SM4-TB_1x05-1MP_P2.00mm_Horizontal"
 		(layer "B.Cu")
 		(uuid "fca1997c-9453-45a1-a9af-03ae0b060d48")
-		(at 156 106.85 180)
+		(at 160 106.85 180)
 		(descr "JST PH series connector, S5B-PH-SM4-TB (http://www.jst-mfg.com/product/pdf/eng/ePH.pdf)")
 		(tags "connector JST PH horizontal")
 		(property "Reference" "J3"

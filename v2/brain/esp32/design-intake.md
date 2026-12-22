@@ -55,6 +55,9 @@ State: given — Source: existing board; case rule from the user, 2026-12-21
   It stays; the right rail has no bottom lip there, and KO1 has a gap.
 - Rails hold the board 8 mm above the desk (user, 2026-12-22: as slim as is safe, now that J2 / J3
   are side-entry). Tallest back part 5.5 mm: do not place anything taller there.
+- U1 moved 4 mm inwards to x = 103.64 (user, 2026-12-22) so that both rails can be 7 mm wide: the antenna
+  overhangs 2.05 mm (was 6.05), about 4 mm of it is over the board. Known departure from Espressif's
+  "antenna outside the base board"; copper keep-out under it from U1's footprint.
 - J5 (USB-C) moved to y = 37.9 (user, 2026-12-22): its mouth was 0.72 mm inside the board
   edge, now 0.25 mm outside.
 
@@ -146,6 +149,7 @@ State: decided — Source: architecture
 | Case rails | Model rebuilt with the step rows and the new PUSH8 layout, 2026-12-22 | `case/build_rails.py` | All 152 footprints in the scene, none missing a 3D model; no part touches a rail; same closest parts (J4 1.31 mm, J1 1.54 mm, U1 1.90 mm); rail STLs unchanged |
 | Jack LEDs | New `led8.kicad_sch` (U17, RN15, RN16, C33, D31–D36) at the end of the LED chain, 2026-12-22: ERC, orphans, overlaps, Update PCB, placement, DRC | run_erc, find_orphan_items, check_schematic_overlaps, update_pcb_from_schematic (live IPC), run_drc (saved board) | ERC 0 errors, 2 warnings, both the free chain end `LED_CHAIN_3` (accepted); 10 footprints added on F.Cu, no existing part changed; 4 new J4 front-courtyard overlaps (16 in all; the module is on the back), 12 U1 drill sizes as before; no clearance errors |
 | PCB | PUSH8 group (U2, RN13, RN14, C3, R5, R7) and jack-LED group (U17, RN15, RN16, C33) swapped (user request, routing), 2026-12-22 | set_component_placements (live IPC), run_drc (saved board) | PUSH8 now between INC and FUNCTION_1, jack LEDs between FUNCTION_1 and FUNCTION_2; nets unchanged; still 16 J4 courtyard overlaps and 12 U1 drill sizes, no other errors |
+| PCB / case rails | U1 moved 4 mm by the user; C4, C7–C9, R23, D4, U3, C5, C6, F1, D1, D2, R15–R20, J2, J3 moved +4 mm in x to follow it; both rails 7 mm, 2026-12-22 | set_component_placements (live IPC), run_drc (live sync), `case/build_rails.py` | No clearance errors; 14 courtyard overlaps: 13 J4 as before, 1 new KO1 ↔ U1 (U1's courtyard includes its antenna clear area; no body conflict); 12 U1 drill sizes as before; no part touches a rail, U1 0.95 mm |
 
 ## sheet plans
 | Sheet | Page size | Block | Members | Nets in | Nets out | Power | Flow position |

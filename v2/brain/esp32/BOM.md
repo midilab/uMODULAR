@@ -1,0 +1,184 @@
+# BOM and cost: uone
+
+What one uone board costs, with the PCB and JLCPCB assembly (PCBA). Calculated 2026-12-22 from
+the current schematic and board. All prices in USD.
+
+| Per board | 5 boards | 10 boards | 50 boards |
+|---|---|---|---|
+| **Both sides assembled by JLCPCB** | **$49.70** | **$31.92** | **$18.24** |
+| With the display (~$15) | ~$65 | ~$47 | ~$33 |
+| Back assembled, front hand-soldered | ~$28 | ~$21 | ~$15 |
+| With the display (~$15) | ~$43 | ~$36 | ~$30 |
+
+Not included: shipping, taxes, the printed case and the other items under
+[What could change these numbers](#what-could-change-these-numbers).
+
+## Parts
+
+160 parts of 42 types, plus the display. "Each" is the price at 5 boards; the three totals are per board,
+at the price break for that many boards. Stock is from 2026-12-19.
+
+| # | Part | MPN | LCSC | Library | Refs | Qty | Each | ×5 | ×10 | ×50 | Stock |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | ESP32-S3 module, 16 MB flash, 8 MB PSRAM | ESP32-S3-WROOM-1-N16R8 | [C2913202](https://jlcpcb.com/partdetail/C2913202) | Extended | U1 | 1 | 5.420 | 5.420 | 4.756 | 4.236 | 21,565 |
+| 2 | Alps front button | SKHMQLE010 | [C139767](https://jlcpcb.com/partdetail/C139767) | Extended | SW1–SW8, SW11–SW26 | 24 | 0.080 | 1.920 | 1.920 | 1.920 | 3,771 |
+| 3 | Audio DAC | PCM5100APWR | [C131154](https://jlcpcb.com/partdetail/C131154) | Extended | U5 | 1 | 1.801 | 1.801 | 1.532 | 1.363 | 1,601 |
+| 4 | microSD socket ¹ | DM3AT-SF-PEJM5 | [C114218](https://jlcpcb.com/partdetail/C114218) | Extended | J1 | 1 | 1.382 | 1.382 | 1.158 | 1.036 | 1,748 |
+| 5 | 3.3 V audio regulator | LD2981ABU33TR | [C221514](https://jlcpcb.com/partdetail/C221514) | Extended | U6 | 1 | 0.861 | 0.861 | 0.685 | 0.598 | 555 |
+| 6 | I²C bus connector, side entry | S5B-PH-SM4-TB(LF)(SN) | [C265104](https://jlcpcb.com/partdetail/C265104) | Extended | J2, J3 | 2 | 0.340 | 0.680 | 0.680 | 0.552 | 4,563 |
+| 7 | 3.5 mm TRS jack | PJ-313D | [C668608](https://jlcpcb.com/partdetail/C668608) | Extended | J6, J8–J12 | 6 | 0.101 | 0.606 | 0.486 | 0.426 | 15,926 |
+| 8 | MIDI IN optocoupler | H11L1SR2M | [C20082](https://jlcpcb.com/partdetail/C20082) | Extended | U7 | 1 | 0.549 | 0.549 | 0.430 | 0.379 | 18,448 |
+| 9 | Bus ESD protection ¹ | USBLC6-4SC6 | [C111212](https://jlcpcb.com/partdetail/C111212) | Extended | D1, D2 | 2 | 0.230 | 0.460 | 0.460 | 0.362 | 19,600 |
+| 10 | 74HC165 button shift register | 74HC165D,653 | [C5613](https://jlcpcb.com/partdetail/C5613) | Preferred | U2, U11, U13 | 3 | 0.096 | 0.288 | 0.288 | 0.198 | 202,954 |
+| 11 | 74HC595 LED shift register | 74HC595D,118 | [C5947](https://jlcpcb.com/partdetail/C5947) | Basic | U12, U14, U17 | 3 | 0.095 | 0.285 | 0.285 | 0.195 | 262,189 |
+| 12 | Gate out buffer | SN74LV1T34DCKR | [C78541](https://jlcpcb.com/partdetail/C78541) | Extended | U9, U10 | 2 | 0.127 | 0.254 | 0.254 | 0.228 | 14,328 |
+| 13 | 3.3 V regulator, 1 A | AMS1117-3.3 | [C6186](https://jlcpcb.com/partdetail/C6186) | Basic | U3 | 1 | 0.200 | 0.200 | 0.200 | 0.155 | 705,553 |
+| 14 | USB-C connector | TYPE-C-31-M-12 | [C165948](https://jlcpcb.com/partdetail/C165948) | Extended | J5 | 1 | 0.186 | 0.186 | 0.186 | 0.147 | 239,744 |
+| 15 | Red LED 0603 | KT-0603R | [C2286](https://jlcpcb.com/partdetail/C2286) | Basic | D3, D7–D22, D31–D36 | 23 | 0.008 | 0.184 | 0.184 | 0.184 | 9,524,226 |
+| 16 | 10 µF 0805 | CL21A106KAYNNNE | [C15850](https://jlcpcb.com/partdetail/C15850) | Basic | C5, C7, C10, C14, C21 | 5 | 0.022 | 0.110 | 0.110 | 0.085 | 6,830,280 |
+| 17 | 22 µF 0805 | CL21A226MAQNNNE | [C45783](https://jlcpcb.com/partdetail/C45783) | Basic | C6, C20 | 2 | 0.050 | 0.100 | 0.100 | 0.100 | 4,325,510 |
+| 18 | RGB status LED | WS2812B-2020-V6 | [C52917434](https://jlcpcb.com/partdetail/C52917434) | Extended | D4 | 1 | 0.091 | 0.091 | 0.091 | 0.073 | 931,372 |
+| 19 | MIDI OUT buffer | 74LVC1G07GW,125 | [C282345](https://jlcpcb.com/partdetail/C282345) | Extended | U8 | 1 | 0.085 | 0.085 | 0.085 | 0.066 | 12,212 |
+| 20 | 100 nF 0603 ¹ | CC0603KRX7R9BB104 | [C14663](https://jlcpcb.com/partdetail/C14663) | Basic | C1, C3, C8, C9, C11–C13, C17, C22–C30, C33 | 18 | 0.004 | 0.072 | 0.072 | 0.072 | 29,536,619 |
+| 21 | Polyfuse 1812, 1.1 A hold ¹ | SMD1812B110TF/33 | [C269134](https://jlcpcb.com/partdetail/C269134) | Extended | F1 | 1 | 0.059 | 0.059 | 0.059 | 0.059 | 374,172 |
+| 22 | 4 × 1 kΩ array | 4D03WGJ0102T5E | [C20197](https://jlcpcb.com/partdetail/C20197) | Basic | RN3, RN4, RN7, RN8, RN15, RN16 | 6 | 0.009 | 0.054 | 0.054 | 0.054 | 424,462 |
+| 23 | USB ESD protection | USBLC6-2SC6 | [C2827654](https://jlcpcb.com/partdetail/C2827654) | Extended | U4 | 1 | 0.045 | 0.045 | 0.045 | 0.045 | 224,519 |
+| 24 | 4 × 10 kΩ array | 4D03WGJ0103T5E | [C29718](https://jlcpcb.com/partdetail/C29718) | Basic | RN1, RN2, RN5, RN6, RN13, RN14 | 6 | 0.007 | 0.042 | 0.042 | 0.042 | 1,280,735 |
+| 25 | RST / BOOT button | TS-1187A-B-A-B | [C318884](https://jlcpcb.com/partdetail/C318884) | Basic | SW9, SW10 | 2 | 0.020 | 0.040 | 0.040 | 0.040 | 680,327 |
+| 26 | 1N4148W diode | 1N4148W | [C81598](https://jlcpcb.com/partdetail/C81598) | Basic | D5, D6 | 2 | 0.012 | 0.024 | 0.024 | 0.024 | 2,980,335 |
+| 27 | 10 kΩ 0603 ¹ | 0603WAF1002T5E | [C25804](https://jlcpcb.com/partdetail/C25804) | Basic | R1–R4, R7, R23, R29, R36, R41, R42, R44 | 11 | 0.002 | 0.022 | 0.022 | 0.022 | 47,734,291 |
+| 28 | 4.7 µF 0805 ¹ | CL21A475KAQNNNE | [C1779](https://jlcpcb.com/partdetail/C1779) | Basic | C2 | 1 | 0.019 | 0.019 | 0.019 | 0.019 | 1,581,971 |
+| 29 | 1.2 kΩ 0603 ¹ | 0603WAF1201T5E | [C22765](https://jlcpcb.com/partdetail/C22765) | Basic | R15–R20 | 6 | 0.003 | 0.018 | 0.018 | 0.018 | 1,490,340 |
+| 30 | 2.2 µF 0603 | CL10A225KO8NNNC | [C23630](https://jlcpcb.com/partdetail/C23630) | Basic | C15, C16 | 2 | 0.008 | 0.016 | 0.016 | 0.016 | 2,605,637 |
+| 31 | Ferrite 120 Ω 0603 | BLM18PG121SN1D | [C14709](https://jlcpcb.com/partdetail/C14709) | Basic | FB1 | 1 | 0.015 | 0.015 | 0.015 | 0.015 | 3,177,708 |
+| 32 | 100 Ω 1206 | 1206W4F1000T5E | [C17901](https://jlcpcb.com/partdetail/C17901) | Basic | R31–R33 | 3 | 0.005 | 0.015 | 0.015 | 0.015 | 1,409,112 |
+| 33 | 1 nF 0603 | CL10B102KB8NNNC | [C1588](https://jlcpcb.com/partdetail/C1588) | Basic | C18, C19 | 2 | 0.005 | 0.010 | 0.010 | 0.010 | 5,163,265 |
+| 34 | NPN transistor | MMBT3904 | [C20526](https://jlcpcb.com/partdetail/C20526) | Basic | Q1 | 1 | 0.010 | 0.010 | 0.010 | 0.010 | 3,363,724 |
+| 35 | 1 µF 0603 | CL10A105KB8NNNC | [C15849](https://jlcpcb.com/partdetail/C15849) | Basic | C4 | 1 | 0.009 | 0.009 | 0.009 | 0.009 | 12,865,592 |
+| 36 | 100 kΩ 0603 | 0603WAF1003T5E | [C25803](https://jlcpcb.com/partdetail/C25803) | Basic | R34, R35, R37, R38 | 4 | 0.002 | 0.008 | 0.008 | 0.008 | 17,660,182 |
+| 37 | 2.2 kΩ 0603 | 0603WAF2201T5E | [C4190](https://jlcpcb.com/partdetail/C4190) | Basic | R5, R25, R26 | 3 | 0.002 | 0.006 | 0.006 | 0.006 | 5,115,615 |
+| 38 | 1 kΩ 0603 | 0603WAF1001T5E | [C21190](https://jlcpcb.com/partdetail/C21190) | Basic | R24, R39, R40 | 3 | 0.002 | 0.006 | 0.006 | 0.006 | 31,145,941 |
+| 39 | 10 Ω 1206 | 1206W4F100JT5E | [C17903](https://jlcpcb.com/partdetail/C17903) | Basic | R30 | 1 | 0.005 | 0.005 | 0.005 | 0.005 | 1,258,355 |
+| 40 | 5.1 kΩ 0603 | 0603WAF5101T5E | [C23186](https://jlcpcb.com/partdetail/C23186) | Basic | R21, R22 | 2 | 0.002 | 0.004 | 0.004 | 0.004 | 13,040,669 |
+| 41 | 220 Ω 0603 | 0603WAF2200T5E | [C22962](https://jlcpcb.com/partdetail/C22962) | Basic | R27 | 1 | 0.002 | 0.002 | 0.002 | 0.002 | 2,867,556 |
+| 42 | 270 Ω 0603 | 0603WAF2700T5E | [C22966](https://jlcpcb.com/partdetail/C22966) | Basic | R28 | 1 | 0.002 | 0.002 | 0.002 | 0.002 | 587,530 |
+| | **Parts total per board** | | | | | **160** | | **15.96** | **14.39** | **12.81** | |
+| 43 | 2.42" OLED, SSD1309, 128 × 64, I²C, 4-pin | generic module | – | – | J4 | 1 | ~15 | ~15 | ~15 | ~15 | – |
+
+- KO1 (case-rail keep-out) is only a drawing; there is nothing to buy.
+- **Library:** Basic and Preferred parts have no feeder fee on Economic PCBA. 15 of the 42 types are
+  Extended. Standard PCBA charges a feeder fee for every type.
+
+### ¹ Parts without a part number in the schematic
+
+These refs have no LCSC number yet. The parts below were picked only to price them; **confirm
+them before ordering**, then add the numbers to the schematic.
+
+| Refs | Priced with | Notes |
+|---|---|---|
+| C1 | C14663, 100 nF 50 V X7R | Same part as the other 100 nF |
+| C2 | C1779, 4.7 µF 25 V X5R | Basic |
+| R1–R4 | C25804, 10 kΩ 1 % | Same part as the other 10 kΩ |
+| R15–R20 | C22765, 1.2 kΩ 1 % | Basic |
+| D1, D2 | C111212, ST USBLC6-4SC6, $0.230 | Original ST. Cheaper copies: TECH PUBLIC C5197386, $0.048 |
+| F1 | C269134, Brightking SMD1812B110TF/33, $0.059 | 1.1 A hold, 1.95 A trip, 33 V, 2 mm high. Alternative: TECHFUSE mSMD110-33V, C70119, $0.068 |
+| J1 | C114218, Hirose DM3AT-SF-PEJM5, $1.382 | The same MPN with suffix (21), C49260564, is $0.884: check what the suffix means first |
+
+## PCB
+
+2 layers, FR-4, 1.6 mm, 100 × 100 mm.
+
+| Boards | Order | Per board | Source |
+|---|---|---|---|
+| 5 | $4.00 | $0.80 | Comparison site |
+| 10 | $5.00 | $0.50 | Comparison site |
+| 50 | ~$48 | ~$0.96 | Estimated between its prices for 30 ($32.80) and 100 ($85.40) boards |
+
+- JLCPCB advertises $2 for five boards; per a third-party report it now applies only to orders from its desktop app.
+- **Keep the board at 100 × 100 mm or less:** 101 mm is listed at about $9.
+- **0.2 mm vias under U1 can be made:** JLCPCB lists 0.15 mm as its smallest hole on 2 layers.
+  KiCad's 0.3 mm rule still flags them in DRC. Check the quote for an extra charge.
+
+## Assembly
+
+704 solder joints per board: 378 on the front, 326 on the back (the display header is not counted).
+Economic PCBA does one side only, so assembling both sides needs Standard PCBA.
+
+### Option A: Standard PCBA, both sides
+
+| Fee per order | 5 or 10 boards | 50 boards |
+|---|---|---|
+| Setup, double-sided | $51.12 | $51.12 |
+| Stencils, double-sided | $16.42 | $16.42 |
+| Feeder loading, 42 part types × $1.53 | $64.26 | $64.26 |
+| Fixtures (2 up to 29 boards, 3 up to 99) | $16.42 | $24.63 |
+| Stencil storage | $4.93 | $4.93 |
+| Fixture storage | $4.93 | $4.93 |
+| Packing | $0.50 | $0.50 |
+| Parts placement check | $0.45 | $0.45 |
+| **Total per order** | **$159.03** | **$167.24** |
+
+| Per board | 5 boards | 10 boards | 50 boards |
+|---|---|---|---|
+| Parts | $15.96 | $14.39 | $12.81 |
+| PCB | $0.80 | $0.50 | $0.96 |
+| Soldering, 704 joints × $0.0016 | $1.13 | $1.13 | $1.13 |
+| Share of the fees | $31.81 | $15.90 | $3.34 |
+| **Total per board** | **$49.70** | **$31.92** | **$18.24** |
+| **Total order** | **$248** | **$319** | **$912** |
+
+### Option B: Economic PCBA on the back, front soldered by hand
+
+| Fee per order | |
+|---|---|
+| Setup | $8.18 |
+| Stencil | $1.53 |
+| Feeder loading, 14 Extended types × $3.07 | $42.98 |
+| **Total per order** | **$52.69** |
+
+| Per board | 5 boards | 10 boards | 50 boards |
+|---|---|---|---|
+| Parts, front ones included | $15.96 | $14.39 | $12.81 |
+| PCB | $0.80 | $0.50 | $0.96 |
+| Soldering the back, 326 joints × $0.0016 | $0.52 | $0.52 | $0.52 |
+| Share of the fees | $10.54 | $5.27 | $1.05 |
+| **Total per board** | **$27.82** | **$20.68** | **$15.34** |
+
+- You solder 378 joints per board: the buttons, LEDs, shift registers and arrays.
+- The front parts are a separate order, with their own shipping.
+- Not checked: whether every back part is accepted for Economic PCBA.
+
+## Display
+
+Bought separately and soldered by hand (4 pins). Prices seen 2026-12-22: $12.79 (Walmart
+marketplace, 4-pin I²C) and $15.65 (eBay, I²C / SPI). ~$15 is used here. Check the size and pin order
+against `README.md` before buying.
+
+## Where the money goes
+
+- **At 5 boards, the assembly fees are 64 %** of the cost; at 50 boards they are 18 %. Ordering 10
+  boards instead of 5 costs only about $71 more in total.
+- **Largest parts at 5 boards:** the ESP32 module ($5.42), the 24 Alps buttons ($1.92), the audio DAC ($1.80)
+  and the microSD socket ($1.38): 66 % of the parts cost.
+- **Fewer part types** save $1.53 each per order on Standard PCBA.
+
+## What could change these numbers
+
+- **Shipping, import duty and taxes** are not included.
+- **X-ray check:** JLCPCB requires it for packages with hidden joints. The ESP32 module has a pad
+  underneath, so it may apply: $1.64 per piece up to 10, $0.82 from 11 to 50.
+- **Spare parts:** JLCPCB may add a few extra small parts for machine losses.
+- **Fees that may not apply:** stencil storage, fixture storage and the placement check
+  are counted here as listed on the fee page. Without them an order is $10.31 cheaper.
+- **Lowest stock:** LD2981ABU33TR (555), PCM5100APWR (1,601), DM3AT-SF-PEJM5 (1,748),
+  SKHMQLE010 (3,771, 24 per board).
+- **Assembly estimates in `BUTTONS.md`** are lower, because they leave out the fixture and storage fees.
+- The JLCPCB quote page gives the final price once the board is routed.
+
+## Sources
+
+- Part prices and stock: JLCPCB catalog copy of 2026-12-19 (Konnect parts database)
+- Assembly fees (page dated 2026-10-22): https://jlcpcb.com/help/article/pcb-assembly-price
+- PCB capabilities, hole sizes: https://jlcpcb.com/capabilities/pcb-capabilities
+- PCB prices, comparison site: https://pcbtools.eu/pcb-price-comparison
+- Display: https://www.walmart.com/ip/6118914408 and https://www.ebay.com/itm/335543250746
