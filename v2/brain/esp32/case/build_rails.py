@@ -39,7 +39,7 @@ CHAMFER = 0.5       # 45 deg lead-in at the slot mouth
 H_UNDER = 8.0       # desk to board underside: tallest back part 5.5 (side-entry JST) + 2.5 air
 LIP_BOT = 2.0       # bottom lip thickness (fits the 2.85 mm gap under the uone OLED)
 LIP_TOP = 2.0       # top lip thickness above the slot (also over the uone openings)
-W_LEFT = 4.0        # left rail outside the board edge (antenna 2.05 + 0.95 air + 1.0 wall)
+W_LEFT = 4.0        # left rail outside the board edge (3.0 antenna pocket + 1.0 wall)
 W_RIGHT = W_LEFT    # same size as the left rail (user choice; nothing sticks out there)
 FLOOR = 1.2         # least material left under the SD opening
 STOP = 1.5          # end stops: close the slot past the board's front and back edges
@@ -61,7 +61,7 @@ RIBS_UONE_RIGHT = [(-48, -40), (-30, -22), (36, 44)]
 # uone openings (y ranges in Blender coords; z relative to the board underside). The rails
 # stay solid everywhere else.
 ANT_Y = (-37.0, -15.0)      # ESP32 module y -35.1..-17.1: closed pocket, 2 mm side space
-ANT_DEPTH = 3.0             # pocket depth from the board edge (antenna sticks out 2.05)
+ANT_DEPTH = 3.0             # pocket depth from the board edge (the antenna ends 0.3 inside it: 3.3 air)
 ANT_DOWN = 5.0              # pocket floor below the board (module is 3.2 mm high)
 SD_Y = (-2.5, 14.5)         # microSD socket y -1.0..12.9: opening through the wall
 SD_DOWN = 6.0               # opening floor below the board (finger room under the card)

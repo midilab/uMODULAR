@@ -62,7 +62,7 @@ grips 3 mm of the edge, and the extra 1 mm is margin.
 | `H_UNDER` | 8 mm | Desk to board underside. The tallest back parts are the side-entry bus connectors J2 / J3 (5.5 mm), which leaves about 2.5 mm of air for board flex, solder and part tolerances. The jack axis is about 2.5 mm below the board, so **plug bodies up to Ø 11 mm** clear the desk. (12 mm at first, then 16 mm for the vertical connectors; slimmed 2026-12-22 at the user's request) |
 | `LIP_BOT` | 2.0 mm | Bottom lip under the board; it fits the 2.85 mm gap under the uone OLED module (see below) |
 | `LIP_TOP` | 2.0 mm | Top lip, and the cover over the uone openings |
-| `W_LEFT` | 4.0 mm | Left rail outside the board edge: 2.05 mm antenna + 0.95 mm air + 1.0 mm wall. (8.5 mm until U1 moved 4 mm inwards, 2026-12-22) |
+| `W_LEFT` | 4.0 mm | Left rail outside the board edge: 3 mm antenna pocket + 1 mm wall. (8.5 mm while the antenna stuck out 6 mm; U1 moved inwards 2026-12-22) |
 | `W_RIGHT` | = `W_LEFT` | Right rail outside the board edge, the same size as the left one (user, 2026-12-22). Nothing sticks out there |
 | `FLOOR` | 1.2 mm | Material kept under the SD opening |
 | `STOP` | 1.5 mm | Closes the slot at **both ends**, front and back, so the board can't slide out and both rails line up |
@@ -79,7 +79,7 @@ uone has three parts at its side edges (positions from the live board, 2026-12-2
 
 | Part | Where | What the rail does |
 |---|---|---|
-| U1 ESP32-S3-WROOM-1 (back) | The module overhangs the left edge by **2.05 mm** (moved 4 mm inwards by the user, 2026-12-22): the 6 mm antenna is about 4 mm over the board; y 101.6–119.6 | `uone_rail_left` has a **closed pocket**, open only towards the board: 22 mm long, 3 mm deep, about 1 mm of air past the antenna and 2 mm at its sides. The antenna is covered outside (1 mm wall), above and below |
+| U1 ESP32-S3-WROOM-1 (back) | The module ends **0.3 mm inside** the left edge (moved inwards by the user, 2026-12-22), so the whole 6 mm antenna is over the board, with no copper under it; y 101.6–119.6 | `uone_rail_left` has a **closed pocket**, open only towards the board: 22 mm long, 3 mm deep, 3.3 mm of air past the antenna and 2 mm at its sides. The antenna is covered outside (1 mm wall), above and below |
 | J1 microSD (back) | The socket is 1.1 mm from the left edge; the card sticks out 3.7 mm; y 71.6–85.5 | **Opening through the left wall** only at the card: 17 × 8 mm inside, flared towards the outside for a finger, with a 1.2 mm floor. The card end sits 0.3 mm inside the outer face |
 | J4 OLED module (back, under the window) | The module PCB ends **1.94 mm** from the right edge, inside the 4 mm strip. **Accepted uone exception** (user, 2026-12-22): KO1 has a gap here | `uone_rail_right` has no **bottom lip** along the module (50 mm); the wall behind stays solid. The board is held by the lip before and after it |
 
@@ -92,7 +92,7 @@ sides. The left front strip is full. Place nothing else in the gaps.
 
 | Rail | Parts touching it | Closest parts |
 |---|---|---|
-| `uone_rail_left` | none | U1 0.95 mm (antenna end), D3 1.41 mm, J1 socket 1.54 mm, inserted microSD card 2.54 mm |
+| `uone_rail_left` | none | J1 socket 1.54 mm, U1 1.86 mm, inserted microSD card 2.54 mm |
 | `uone_rail_right` | none | J4 OLED module 1.31 mm, U6 1.69 mm, FB1 1.94 mm, C20 1.99 mm |
 
 - The board itself touches the rails only at the slot floor and the crush ribs, as planned.
@@ -103,10 +103,13 @@ sides. The left front strip is full. Place nothing else in the gaps.
 **Fitting (every board):** push each rail onto its edge **from the side**. The slot is closed
 at the front and back, so the board can't slide in lengthwise.
 
-**RF:** the antenna is fully covered by the rail (user choice, 2026-12-22), with about 1 mm
-of air and a 1 mm wall. Plain PLA or PETG passes 2.4 GHz, but Espressif advises 15 mm of clearance
-in a housing and the whole antenna outside the board. Here about 4 mm of it is over the board (no copper
-under it, but the FR-4 detunes it a little). Expect some loss of range: test Wi-Fi and BLE with the board in its rails.
+**RF:** the antenna is over the board and fully covered by the rail (user choice, 2026-12-22), with 3.3 mm
+of air and a 1 mm wall in front of it. In Espressif's placement test (ESP-WROOM-02, option 4: board edge, no
+copper below) the transmit power was about the same as with the antenna outside the board (+0.5 dB on
+average), but the signal quality (EVM) was about 6 dB worse, which costs top speed first. That is
+enough for updates, settings and wireless MIDI. Plain PLA or PETG passes 2.4 GHz, but Espressif advises 15 mm
+of clearance in a housing: test Wi-Fi and BLE with the board in its rails. Keep the area under the antenna
+free of copper (`README.md`, routing notes).
 **Do not use carbon-filled, metal-filled or conductive filament** for this rail.
 
 ## Printing

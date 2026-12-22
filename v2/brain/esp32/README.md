@@ -125,17 +125,30 @@ them. The other parts sit with their own circuit:
 | Group | Where (x, y in mm) | Why |
 |---|---|---|
 | U4, R21, R22 | right behind J5 (178.7, 45) | ESD clamp and CC resistors at the USB connector |
-| U3, C5, C6, F1 | between U1 and J2 (124.5, 103–120) | Short `+3V3` to the module and to the bus fuse; far from the audio |
+| U3, C5, C6, F1 | between U1 and J2 (126.9, 103–120) | Short `+3V3` to the module and to the bus fuse; far from the audio |
 | C8, C7, C4, R23 | above U1's pins 2 / 3 | Module decoupling and the EN delay |
-| D3, R24, SW9 (RST), SW10 (BOOT) | in a row above U1, y = 92 | Close to the module; RST on the EN pin's side, BOOT on the GPIO0 pin's side |
-| D4, C9 | below U1's pin 31 (110.4, 122.8) | 3 mm from the `RGB_DIN` pin |
+| D3, R24, SW9 (RST), SW10 (BOOT) | above U1, y = 88–96 | Close to the module; RST on the EN pin's side, BOOT on the GPIO0 pin's side |
+| D4, C9 | below U1's pin 31 (112.8, 122.8) | 3 mm from the `RGB_DIN` pin |
 | C1, C2, R1–R4 | beside J1's contacts | Card supply and pull-ups |
 | D1, R15–R17 / D2, R18–R20 | left of J2 / between J2 and J3 | ESD and pull-ups next to the bus pins, out of the cables' way |
 | R25, R26, C18, C19 | under J6 | The audio output filter ends the long trace at the jack |
 | U5, U6, FB1 and their capacitors | lower right corner (170–189, 107–128) | At least 65 mm from the Wi-Fi antenna and from the USB connector |
 
-**Keep x = 132–168, y = 112–134.5 free on the back:** the J2 / J3 cables leave there. No
+**Keep x = 134–170, y = 112–134.5 free on the back:** the J2 / J3 cables leave there. No
 part is in it.
+
+> **⚠ Before routing: keep the ESP32 antenna area empty.** No tracks, vias, copper pour or parts, on
+> **either face**, from the left board edge to **x = 99.25**, between **y = 86.6 and 134.5**.
+>
+> - U1's antenna sits over the board there. Copper under it costs far more Wi-Fi / Bluetooth range than
+>   the board material does.
+> - U1's footprint has a rule area that blocks it, so DRC reports violations and the GND pour stays out.
+>   Don't delete it, and don't route around U1 on that side. If U1 moves, the area moves with it.
+> - The area is also labelled on the board, on the `User.Comments` layer (not printed).
+> - Just outside it, use solid GND with plenty of stitching vias.
+> - Source: placement option 4 in Espressif's
+>   [module placement guide](https://www.espressif.com/sites/default/files/documentation/esp-wroom-02_pcb_design_and_module_placement_guide_0.pdf)
+>   (measured on an ESP-WROOM-02).
 
 **Routing notes:**
 
@@ -149,9 +162,7 @@ part is in it.
 - **USB D+ / D−:** as a pair, U4 → U1 pins 13 / 14.
 - **2 layers (final, user, 2026-12-22):** GND pour on both faces, stitched with vias. Keep the front
   copper behind U5 (x = 173.5–178.5, between SW17 and SW18) as solid GND, with no tracks through it.
-- **SD card:** J1 → U1's right side through the free lane x = 117–121.
-- **Under the antenna:** no copper, vias or tracks on either face at x < 96.9, y = 86.6–134.5. U1's
-  footprint carries that keep-out, so the GND pour stays out by itself; don't delete it.
+- **SD card:** J1 → U1's right side through the free lane x = 119.5–123.
 - **GND:** one net, not split into analog and digital. Put copper and vias around
   U3's tab for heat.
 
