@@ -34,7 +34,9 @@ State: given — Source: user (JLCPCB)
 - Capability source and retrieval date: https://jlcpcb.com/help/article/pcb-assembly-price, 2026-12-19
 
 ## stackup
-State: decided — Source: existing board file (2 copper layers)
+State: decided — Source: existing board file (2 copper layers); confirmed by the user, 2026-12-22
+- Departure: the RF module would call for 4 layers. Mitigation: certified module with its antenna
+  off the board, GND pour on both faces with stitching vias, audio placed away from USB and Wi-Fi.
 - 2-layer FR-4, 1.6 mm (JLCPCB default)
 - Copper weight: 1 oz outer
 - Ground: B.Cu ground pour; no copper under the module antenna (both layers)
@@ -51,7 +53,8 @@ State: given — Source: existing board; case rule from the user, 2026-12-21
   closed pocket for the ESP32-S3 module + antenna (U1); the KO1 back strip has gaps there.
 - uone exception (user, 2026-12-22): J4's OLED module reaches 1.94 mm from the right edge.
   It stays; the right rail has no bottom lip there, and KO1 has a gap.
-- Rails hold the board 16 mm above the desk (user, 2026-12-22), for the J2 / J3 cables.
+- Rails hold the board 8 mm above the desk (user, 2026-12-22: as slim as is safe, now that J2 / J3
+  are side-entry). Tallest back part 5.5 mm: do not place anything taller there.
 - J5 (USB-C) moved to y = 37.9 (user, 2026-12-22): its mouth was 0.72 mm inside the board
   edge, now 0.25 mm outside.
 
@@ -158,5 +161,19 @@ State: decided — Source: architecture
 ## board decisions
 
 ## placement checkpoint
+State: awaiting the user's acceptance. Placement pass of 2026-12-22 (user request).
+- **Held by the user:** J1–J3, J5, J6, J8–J12, U1, the front SW and D LEDs.
+  Also left in place: J4 (display), KO1, and the front shift registers with their arrays.
+- **Moved:** 70 back-side parts, by circuit (table in `README.md`). On the front, C27–C30 and
+  R44 were only turned 180°, so the signal pad or `+3V3` pad faces the chip.
+- **Second pass, same day:** the user moved SW9, SW10, D3 and R24 above U1. Then SW9 / SW10 swapped
+  (RST left, BOOT right, as U1's pins), D3 / R24 moved to their left to free the SD lane, D4 / C9
+  moved under U1's pin 31. The cable lane is now empty. DRC: same 28 errors.
+- **Checks (first pass):** live KiCad IPC; 75 parts changed, no other; nets and sides unchanged. DRC: same
+  28 errors as before (16 J4 front courtyard, 12 U1 0.2 mm drills), no new ones. No part in
+  the rail strips. More silkscreen warnings, from reference texts in the tighter groups.
+- **Estimated signal length** (without GND and `+3V3`): 4880 → 4280 mm.
+- **Trade-off:** U5 is not at J6. The gap under the jacks is 6.25 mm high and the chip needs
+  7 mm; the only spot big enough is behind the USB connector.
 
 ## layout physics

@@ -36,10 +36,12 @@ RIB_H = 0.55        # crush rib height below the slot ceiling -> 1.45 mm free ga
 RIB_W = 1.2         # crush rib base width
 RIB_RAMP = 2.0      # rib lead-in ramp at both ends
 CHAMFER = 0.5       # 45 deg lead-in at the slot mouth
-H_UNDER = 16.0      # desk to board underside (OLED module, JST plugs + cable bend)
+H_UNDER = 8.0       # desk to board underside: tallest back part 5.5 (side-entry JST) + 2.5 air
 LIP_BOT = 2.0       # bottom lip thickness (fits the 2.85 mm gap under the uone OLED)
-LIP_TOP = 3.0       # top lip thickness above the slot (also over the uone openings)
-W_OUT = 10.0        # rail body outside the board edge (antenna 6.05 + 2 air + 2 wall)
+LIP_TOP = 2.0       # top lip thickness above the slot (also over the uone openings)
+W_LEFT = 8.5        # left rail outside the board edge (antenna 6.05 + 0.95 air + 1.5 wall)
+W_RIGHT = 4.0       # right rail outside the board edge (nothing sticks out there)
+FLOOR = 1.2         # least material left under the SD opening
 STOP = 1.5          # end stops: close the slot past the board's front and back edges
 END_GAP = 0.25      # play between the board and each end stop (board outline +-0.2 mm)
 
@@ -59,7 +61,7 @@ RIBS_UONE_RIGHT = [(-48, -40), (-30, -22), (36, 44)]
 # uone openings (y ranges in Blender coords; z relative to the board underside). The rails
 # stay solid everywhere else.
 ANT_Y = (-37.0, -15.0)      # ESP32 module y -35.1..-17.1: closed pocket, 2 mm side space
-ANT_DEPTH = 8.0             # pocket depth from the board edge (antenna sticks out 6.05)
+ANT_DEPTH = 7.0             # pocket depth from the board edge (antenna sticks out 6.05)
 ANT_DOWN = 5.0              # pocket floor below the board (module is 3.2 mm high)
 SD_Y = (-2.5, 14.5)         # microSD socket y -1.0..12.9: opening through the wall
 SD_DOWN = 6.0               # opening floor below the board (finger room under the card)
@@ -97,15 +99,15 @@ def funnel(name, xa, ya, za, xb, yb, zb, coll):
 
 def cuts_uone_left(coll):
     xi = -(E - ENGAGE) + 0.5                 # past the lip tip, towards the board
-    xf, xo = -(E + SD_FLARE_X), -(E + W_OUT)
+    xf, xo = -(E + SD_FLARE_X), -(E + W_LEFT)
     z0, z1 = Z_SLOT0 - SD_DOWN, Z_SLOT1
-    k = (W_OUT - SD_FLARE_X + 0.5) / (W_OUT - SD_FLARE_X)     # run 0.5 mm past the face
+    k = (W_LEFT - SD_FLARE_X + 0.5) / (W_LEFT - SD_FLARE_X)     # run 0.5 mm past the face
     g = SD_FLARE * k
     return [
         box("antenna", -(E + ANT_DEPTH), xi, *ANT_Y, Z_SLOT0 - ANT_DOWN, Z_SLOT1, coll),
         box("sd", xf, xi, *SD_Y, z0, z1, coll),
         funnel("sd_flare", xf + 0.01, SD_Y, (z0, z1),
-               xo - 0.5, (SD_Y[0] - g, SD_Y[1] + g), (z0 - g, z1), coll),
+               xo - 0.5, (SD_Y[0] - g, SD_Y[1] + g), (max(z0 - g, FLOOR), z1), coll),
     ]
 
 
@@ -161,7 +163,7 @@ def boolean(target, tool, op):
 def profile(side):
     """C-shaped rail section in XZ for side -1 (left) or +1 (right)."""
     s = side
-    xo, xe, xl = s * (E + W_OUT), s * E, s * (E - ENGAGE)   # outer face, board edge, lip tip
+    xo, xe, xl = s * (E + (W_LEFT if s < 0 else W_RIGHT)), s * E, s * (E - ENGAGE)   # outer face, board edge, lip tip
     c = CHAMFER
     pts = [(xo, 0), (xe, 0), (xe, Z_SLOT0 - LIP_BOT), (xl, Z_SLOT0 - LIP_BOT),
            (xl, Z_SLOT0 - c), (xl + s * c, Z_SLOT0), (xe, Z_SLOT0), (xe, Z_SLOT1),

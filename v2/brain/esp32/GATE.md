@@ -188,15 +188,12 @@ One new Extended part type (SN74LV1T34) = $3.07 per order.
 - **Front labels (F.SilkS):** `CLOCK IN`, `GATE OUT 1`, `GATE OUT 2`, 1.0 mm text centred at
   y = 40.3 with a filled triangle (1.6 × 1.1 mm, y = 38.2–39.3) pointing at the jack. They sit
   between the jack's two locating-peg holes (y = 37.0 and 43.0).
-- **The small parts:** in two rows (y = 47.8 / 50.8) under their jack, clear of the OLED
+- **The small parts** (placement pass of 2026-12-22), under their jack, clear of the OLED
   module's back-side area (y ≥ 52.5):
-  - under J10 (x = 129.68): R34, R35, D6 (row 1, x = 124.68 / 128.18 / 132.68), Q1
-    (125.68, 50.5), R36 (129.68, row 2);
-  - under J11 (x = 117.68): R37, U9, R39 (row 1, x = 114.18 / 117.68 / 121.18), C25 (row 2);
-  - under J12 (x = 105.68): R38, U10, R40 (row 1, x = 102.18 / 105.68 / 109.18), C26
-    (row 2).
-- No courtyard overlaps. The smallest gaps are 0.27 mm (Q1 to R34 / R35) and 0.4 mm (D6 to
-  J10). Q1 clears the OLED area by 0.3 mm.
+  - under J10: R34 → D6 → R35 around the base of Q1 (125.7, 50.6), R36 at its collector;
+  - under J11: R37 → U9 → R39 in signal order, C25 at U9's supply pin;
+  - under J12: R38 → U10 → R40 in signal order, C26 at U10's supply pin.
+- No courtyard overlaps.
 - **Routing (not done yet):** `CLOCK_IN`, `GATE_1` and `GATE_2` run to the module U1
   (pads 23 / 26 / 16); `VBUS` comes from the USB-C J5.
 - **Eurorack version (later, see `JACKS.md`):** three mono Thonkiconns (PJ398SM), the

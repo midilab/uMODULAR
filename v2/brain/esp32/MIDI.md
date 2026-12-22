@@ -136,13 +136,13 @@ JLCPCB Economic PCBA: 45 joints × $0.0016 = $0.07 per board. Two new Extended p
   audio J6 (165.68), **MIDI IN J8 (153.68), MIDI OUT J9 (141.68)**, then the clock / gate
   jacks J10 / J11 / J12 at x = 129.68 / 117.68 / 105.68 (`GATE.md`). Each jack has a front-silkscreen label with a triangle
   pointing at it (`MIDI IN`, `MIDI OUT`). The barrels overhang the edge 2.5 mm, as for J6.
-- **The small parts:** in two rows (y = 47.8 / 50.8) under their jack, clear of the OLED
+- **The small parts** (placement pass of 2026-12-22), under their jack, clear of the OLED
   module's back-side area:
-  - under J9 (OUT): R33, R32, R31 (row 1, x = 138.18 / 143.18 / 148.18), R30, U8, C24, R29
-    (row 2, x = 138.18 / 142.68 / 146.18 / 149.68);
-  - under J8 (IN): R27, C23 (row 1, x = 153.18 / 156.68), R28, D5 (row 2, x = 153.18 /
-    157.68);
-  - U7 and C22 stay further left, above the microSD socket (U7 at (107, 58)).
+  - under J9 (OUT): U8 (136.95, 48) with C24 below it and R29 on its input side, then R30 and
+    the three parallel R33 / R32 / R31 upright, jack side up;
+  - under J8 (IN): R27 and D5; C23 sits beside J8's sleeve pad, between J8 and J6;
+  - U7 at (114, 57.2), as close to J8 as the OLED module allows, LED side towards the jack,
+    with C22 and R28 on its output side.
 - **History:** the user's layout of 2026-12-21 had J8 / J9 at x = 144 / 156. They were swapped
   the same day so the jacks follow the front-label order (J8 / J9 at 156 / 144). The user then
   shifted the whole jack row, small parts and labels by −2.32 mm in x, to the positions above.

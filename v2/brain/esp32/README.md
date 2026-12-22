@@ -116,6 +116,42 @@ filled triangle above it pointing at the jack: `USB-C`, `AUDIO`, `MIDI IN`, `MID
 The bus pull-ups sit **on the brain only**; modules never add their own
 (`../../ARCHITECTURE.md`).
 
+### Back-side placement (2026-12-22)
+
+Connectors, the front buttons and LEDs, the module U1 and the display stay where the user put
+them. The other parts sit with their own circuit:
+
+| Group | Where (x, y in mm) | Why |
+|---|---|---|
+| U4, R21, R22 | right behind J5 (178.7, 45) | ESD clamp and CC resistors at the USB connector |
+| U3, C5, C6, F1 | between U1 and J2 (120.5, 104–120) | Short `+3V3` to the module and to the bus fuse; far from the audio |
+| C8, C7, C4, R23 | above U1's pins 2 / 3 | Module decoupling and the EN delay |
+| D3, R24, SW9 (RST), SW10 (BOOT) | in a row above U1, y = 92 | Close to the module; RST on the EN pin's side, BOOT on the GPIO0 pin's side |
+| D4, C9 | below U1's pin 31 (106.4, 122.8) | 3 mm from the `RGB_DIN` pin |
+| C1, C2, R1–R4 | beside J1's contacts | Card supply and pull-ups |
+| D1, R15–R17 / D2, R18–R20 | left of J2 / between J2 and J3 | ESD and pull-ups next to the bus pins, out of the cables' way |
+| R25, R26, C18, C19 | under J6 | The audio output filter ends the long trace at the jack |
+| U5, U6, FB1 and their capacitors | lower right corner (170–189, 107–128) | At least 65 mm from the Wi-Fi antenna and from the USB connector |
+
+**Keep x = 128–164, y = 112–134.5 free on the back:** the J2 / J3 cables leave there. No
+part is in it.
+
+**Routing notes:**
+
+- **Audio out:** U5 pins 6 / 7 go up, then through the free strip x = 181–185 above y = 111, under the
+  display to R25 / R26. Keep both traces together with GND beside them, and cross the USB pair only once,
+  at a right angle.
+- **`VBUS` for the audio regulator:** its own branch from J5 down the right side to FB1.
+- **I²S (BCK, LRCK, DIN):** along the bottom edge from U1 to U5's lower pins, away from the
+  audio outputs.
+- **Keep away from the audio outputs:** the SPI clock and `LED_OE` (PWM dimming).
+- **USB D+ / D−:** as a pair, U4 → U1 pins 13 / 14.
+- **2 layers (final, user, 2026-12-22):** GND pour on both faces, stitched with vias. Keep the front
+  copper behind U5 (x = 173.5–178.5, between SW17 and SW18) as solid GND, with no tracks through it.
+- **SD card:** J1 → U1's right side through the free lane x = 114–120.
+- **GND:** one net, not split into analog and digital. Put copper and vias around
+  U3's tab for heat.
+
 ## Power
 
 Everything runs from **3.3 V**. USB-C `VBUS` (J5) feeds the on-board **AMS1117-3.3** (U3),
