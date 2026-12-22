@@ -54,12 +54,17 @@ save("SW_Alps_SKHM_6.2x6.5mm", (body, METAL), (cyl(0, 0, 1.5, 2.6, 3.1), BLACK))
 # XKB TS-1187A: 5.1 x 5.1 x 1.5
 save("SW_Push_1P1T_XKB_TS-1187A", (box(-2.55, 2.55, -2.55, 2.55, 0, 1.2), METAL), (cyl(0, 0, 1, 1.2, 1.5), BLACK))
 
-# JST B5B-PH-SM4-TB: shrouded header, 6 mm high
-pins = box(-4.25, -3.75, 2.25, 2.75, 1, 5.2)
-for i in range(1, 5):
-    pins = pins.union(box(-4.25 + 2 * i, -3.75 + 2 * i, 2.25, 2.75, 1, 5.2))
-save("JST_PH_B5B-PH-SM4-TB_1x05-1MP_P2.00mm_Vertical",
-     (box(-6.98, 6.97, -0.75, 4.25, 0, 6).cut(box(-6.2, 6.2, 0, 3.5, 1.5, 7)), CREAM), (pins, METAL))
+# JST S5B-PH-SM4-TB: side entry, 13.9 x 7.6 x 5.5, mouth at -Y, leads at +Y
+shell = (box(-6.95, 6.95, -4.4, 1.6, 0, 5.5)
+         .union(box(-6.95, -6.15, 1.5, 3.2, 0, 5.5)).union(box(6.15, 6.95, 1.5, 3.2, 0, 5.5))
+         .cut(box(-6.1, 6.1, -5, 0.6, 0.6, 4.9)))
+pins = None
+for i in range(5):
+    x = -4 + 2 * i
+    pin = box(x - 0.25, x + 0.25, -3.6, 2.2, 2.5, 3.0).union(box(x - 0.25, x + 0.25, 1.7, 2.2, 0, 3.0)) \
+        .union(box(x - 0.25, x + 0.25, 1.7, 4.2, 0, 0.5))
+    pins = pin if pins is None else pins.union(pin)
+save("JST_PH_S5B-PH-SM4-TB_1x05-1MP_P2.00mm_Horizontal", (shell, CREAM), (pins, METAL))
 
 # HRO TYPE-C-31-M-12: shell 8.94 x 3.26 x 7.3, mouth at -Y
 save("USB_C_Receptacle_HRO_TYPE-C-31-M-12",

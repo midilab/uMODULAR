@@ -59,7 +59,7 @@ grips 3 mm of the edge, and the extra 1 mm is margin.
 | `SLOT_GAP` | 2.0 mm | 1.6 mm board + 0.4 mm, as Bivar; fits a 1.76 mm board |
 | `RIB_H` / `RIB_W` | 0.55 / 1.2 mm | Triangular ribs under the top lip leave 1.45 mm: 0.15 mm squeeze on a 1.6 mm board, 0.31 mm on 1.76 mm; ramped 2 mm at both ends and 45° on the sides, so the board can be pushed in from the side |
 | `CHAMFER` | 0.5 mm | 45° lead-in at the slot mouth |
-| `H_UNDER` | 16 mm | Desk to board underside (12 mm at first; raised 2026-12-22 for the I²C cables: a plugged JST-PH is 8 mm high, which leaves 8 mm for the wires to bend). Other tall back-side parts: the uone OLED module stack (2.85 mm frame + module PCB + its own parts), the ESP32 module 3.1 mm, the PJ-313D jacks 5 mm. The jack axis sits about 2.5 mm below the board, so plug bodies up to Ø 27 mm clear the desk |
+| `H_UNDER` | 16 mm | Desk to board underside (12 mm at first; raised 2026-12-22 for the I²C cables: the vertical JST-PH used then is 8.6 mm high with a plug. Since the change to side-entry connectors, 5.5 mm high, the cables have about 10 mm). Other tall back-side parts: the uone OLED module stack (2.85 mm frame + module PCB + its own parts), the ESP32 module 3.1 mm, the PJ-313D jacks 5 mm. The jack axis sits about 2.5 mm below the board, so plug bodies up to Ø 27 mm clear the desk |
 | `LIP_BOT` | 2.0 mm | Bottom lip under the board; it fits the 2.85 mm gap under the uone OLED module (see below) |
 | `LIP_TOP` | 3.0 mm | Top lip, and the cover over the uone openings |
 | `W_OUT` | 10.0 mm | Rail body outside the board edge: 6.05 mm antenna + 2 mm air + 2 mm wall |
@@ -93,8 +93,8 @@ sides. The left front strip is full. Place nothing else in the gaps.
 | `uone_rail_right` | none | J4 OLED module 1.31 mm |
 
 - The board itself touches the rails only at the slot floor and the crush ribs, as planned.
-- Lowest parts above the desk: J2 / J3 9.9 mm (about 8 mm with a cable plugged in: JST gives
-  8 mm mounted height), OLED header pins about 10.5 mm (assumed length), jacks 10.9 mm.
+- Lowest parts above the desk: J2 / J3 about 10.4 mm (side entry, 5.5 mm high with or
+  without a cable; calculated, the case model is not rebuilt with them yet), OLED header pins about 10.5 mm (assumed length), jacks 10.9 mm.
 - Mesh check: all four rails are closed meshes with 0 non-manifold edges.
 
 **Fitting (every board):** push each rail onto its edge **from the side**. The slot is closed

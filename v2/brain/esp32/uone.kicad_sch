@@ -4350,6 +4350,20 @@
 		)
 		(uuid "afbc2436-937b-48a4-af9d-d31b8c4ff7f6")
 	)
+	(wire
+		(pts
+			(xy 254 153.67)
+			(xy 248.92 153.67)
+		)
+		(uuid "c5527573-245c-4365-b966-5cc002b214e4")
+	)
+	(wire
+		(pts
+			(xy 254 156.21)
+			(xy 248.92 156.21)
+		)
+		(uuid "df233e36-dec5-4387-a2e1-205da7b312c8")
+	)
 	(text "External bus (global labels): SPI_CLOCK, SPI_CS, SPI_MOSI out; SPI_MISO in from the last track_strip."
 		(at 20 75 0)
 		(effects
@@ -4700,6 +4714,26 @@
 			(justify right bottom)
 		)
 		(uuid "ab18a3b0-2d79-4a09-a6d5-233d59bf82c6")
+	)
+	(label "LED_CHAIN_2"
+		(at 248.92 153.67 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "063854a3-ec48-4570-bb73-9744d8bcf805")
+	)
+	(label "LED_CHAIN_3"
+		(at 248.92 156.21 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6f9b66b8-2623-4f73-a765-2c1dc52098ed")
 	)
 	(global_label "+3V3"
 		(shape input)
@@ -5783,6 +5817,60 @@
 			)
 		)
 	)
+	(sheet
+		(at 254 151.13)
+		(size 50.8 12.7)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "a68a9f56-2c77-44ce-8b4c-a4525e623d75")
+		(property "Sheetname" "LED8_JACKS"
+			(at 254 150.495 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "led8.kicad_sch"
+			(at 254 164.465 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "LED_CHAIN_IN" input
+			(at 254 153.67 180)
+			(uuid "456b868a-3d17-46bb-9000-a1524474fd07")
+		)
+		(pin "LED_CHAIN_OUT" output
+			(at 254 156.21 180)
+			(uuid "1d97ae03-1416-45ea-a760-517309d4be97")
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(page "9")
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Connector:Micro_SD_Card_Det_Hirose_DM3AT")
 		(at 350.52 180.34 0)
@@ -6293,7 +6381,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B5B-PH-SM4-TB_1x05-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_S5B-PH-SM4-TB_1x05-1MP_P2.00mm_Horizontal"
 			(at 30.48 218.44 0)
 			(hide yes)
 			(effects
@@ -6312,6 +6400,33 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 30.48 218.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C265104"
+			(at 30.48 218.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "S5B-PH-SM4-TB(LF)(SN)"
+			(at 30.48 218.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
 			(at 30.48 218.44 0)
 			(hide yes)
 			(effects
@@ -6353,7 +6468,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_PH_B5B-PH-SM4-TB_1x05-1MP_P2.00mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_S5B-PH-SM4-TB_1x05-1MP_P2.00mm_Horizontal"
 			(at 30.48 250.19 0)
 			(hide yes)
 			(effects
@@ -6372,6 +6487,33 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 30.48 250.19 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C265104"
+			(at 30.48 250.19 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "S5B-PH-SM4-TB(LF)(SN)"
+			(at 30.48 250.19 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
 			(at 30.48 250.19 0)
 			(hide yes)
 			(effects

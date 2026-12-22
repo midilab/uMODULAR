@@ -5,8 +5,8 @@ MCU (ESP32-S3-WROOM-1-N16R8 module, embedded on the `ESP32-S3` sub-sheet), the S
 front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet), MIDI IN / OUT on
 3.5 mm TRS jacks (`MIDI` sub-sheet), a Eurorack clock input and two gate outputs
 (`Gate` sub-sheet), eight front-panel buttons on a 74HC165 (`PUSH8` sub-sheet), and two
-rows of 8 buttons + 8 LEDs for steps, tracks and mutes (`PUSHLED8_ROW1`, `_ROW2`).
-100 x 100 mm.
+rows of 8 buttons + 8 LEDs for steps, tracks and mutes (`PUSHLED8_ROW1`, `_ROW2`), and an LED for each 3.5 mm jack
+(`LED8_JACKS`). 100 x 100 mm.
 
 ## Files
 
@@ -19,6 +19,7 @@ rows of 8 buttons + 8 LEDs for steps, tracks and mutes (`PUSHLED8_ROW1`, `_ROW2`
 | `gate.kicad_sch` | `Gate` sub-sheet (A4): Eurorack CLOCK IN (NPN level shifter, Mutable Marbles circuit) and two 0 / +5 V GATE OUTs (SN74LV1T34 buffer + 1 kΩ) |
 | `push8.kicad_sch` | `PUSH8` sub-sheet (A4): 74HC165 reading the 8 front-panel buttons (D-pad, DEC / INC, FUNCTION_1 / 2), Alps SKHMQLE010 |
 | `pushled8.kicad_sch` | One row of 8 buttons + 8 LEDs (A4), used twice: `PUSHLED8_ROW1`, `_ROW2` |
+| `led8.kicad_sch` | `LED8_JACKS` sub-sheet (A4): 74HC595 at the end of the LED chain, six jack LEDs, two spare outputs |
 | `ESP32S3_EMBED.md` | Research and JLCPCB cost for embedding the ESP32-S3 (replaces the plug-in DevKitC-1) |
 | `AUDIO_DAC.md` | Research on I²S DACs / codecs, the chosen Plaits-derived design and its JLCPCB cost |
 | `MIDI.md` | MIDI research: UART choice, TRS Type A, receiver comparison, circuit values and JLCPCB cost |
@@ -64,8 +65,8 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 | D4 | **WS2812B-2020** (C52917434) | addressable RGB, 3.3–5.3 V | `LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm` | Status LED on GPIO38 (`RGB_DIN`), powered from `+3V3`, C9 100 nF. |
 | C7, C8 | Capacitor | 10 µF 0805, 100 nF 0603 | | Module `3V3` decoupling. |
 | J1 | Hirose **DM3AT-SF-PEJM5** | microSD, push-pull, card detect | `Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5` | SPI mode on SPI2/FSPI. |
-| J2 | JST **B5B-PH-SM4-TB** | 5-pin, 2.0 mm, vertical, SMD | `Connector_JST:JST_PH_B5B-PH-SM4-TB_1x05-1MP_P2.00mm_Vertical` | I²C-A bus (strict: MIDI, CV/gate). |
-| J3 | JST **B5B-PH-SM4-TB** | 5-pin, 2.0 mm, vertical, SMD | same as J2 | I²C-B bus (bulk: pots, LEDs, display). |
+| J2 | JST **S5B-PH-SM4-TB** (LCSC C265104) | 5-pin, 2.0 mm, side entry, SMD | `Connector_JST:JST_PH_S5B-PH-SM4-TB_1x05-1MP_P2.00mm_Horizontal` | I²C-A bus (strict: MIDI, CV/gate). |
+| J3 | JST **S5B-PH-SM4-TB** (LCSC C265104) | 5-pin, 2.0 mm, side entry, SMD | same as J2 | I²C-B bus (bulk: pots, LEDs, display). |
 | J4 | 2.42" 128x64 **SSD1309 OLED**, I²C (generic 2.42OLED-IIC, dual header; top row used) | 3.3 V, 52 mA max | `uMODULAR:OLED_2.42in_SSD1309_128x64_Window_TopHeader` | See [OLED display](#oled-module-details-j4). |
 | D1, D2 | ST **USBLC6-4SC6** | 4-line ESD array | `Package_TO_SOT_SMD:SOT-23-6` | One per bus connector, on SDA, SCL and IRQ; rail pin on `+3V3_BUS`. |
 | F1 | Polyfuse (PTC) | 1 A hold | `Fuse:Fuse_1812_4532Metric` | Between `+3V3` and the cable rail `+3V3_BUS`. Part number not chosen yet. |
@@ -94,12 +95,14 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 | R5 | Resistor | 2.2 kΩ, 0603 | same | Front side. In series with U2's Q7, on the button data line. |
 | SW11–SW26 | Alps **SKHMQLE010** (C139767), ×16 | as SW1–SW8 | `uMODULAR:SW_Alps_SKHM_6.2x6.5mm` | Front side. Step buttons: row 1 = SW11–SW18, row 2 = SW19–SW26. See `STEPS.md`. |
 | D7–D22 | **KT-0603R** red LED (C2286), ×16 | 0603, ≈ 1.4 mA | `LED_SMD:LED_0603_1608Metric` | Front side. Step LEDs, one under each step button. |
+| D31–D36 | **KT-0603R** red LED (C2286), ×6 | as D7–D22 | same | Front side. Jack LEDs, one under each 3.5 mm jack's label. See `STEPS.md`. |
 | U11, U13 | Nexperia **74HC165D,653** (C5613) | as U2 | `Package_SO:SOIC-16_3.9x9.9mm_P1.27mm` | Front side. Step buttons, rows 1 and 2, chained into U2. |
 | U12, U14 | Nexperia **74HC595D,118** (C5947) | 8-bit SIPO shift register, SO-16 | same | Front side. Step LEDs, rows 1 and 2. |
+| U17 | Nexperia **74HC595D,118** (C5947) | as U12 | same | Front side, between FUNCTION_1 and FUNCTION_2. Jack LEDs, last in the LED chain. QG / QH spare. |
 | RN1, RN2, RN5, RN6 | UNI-ROYAL **4D03WGJ0103T5E** (C29718) | 4 × 10 kΩ array | `Resistor_SMD:R_Array_Convex_4x0603` | Front side. Step button pull-ups. |
-| RN3, RN4, RN7, RN8 | 4 × 1 kΩ array (C20197) | 1 kΩ | same | Front side. Step LED resistors. |
+| RN3, RN4, RN7, RN8, RN15, RN16 | 4 × 1 kΩ array (C20197) | 1 kΩ | same | Front side. Step LED resistors; RN15 / RN16 for the jack LEDs. |
 | R41, R42, R44 | Resistor | 10 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Front side. Pull-ups on the two button-chain inputs and on `LED_OE`. |
-| C27–C30 | Capacitor | 100 nF, 0603 | `Capacitor_SMD:C_0603_1608Metric` | Front side. One per step shift register. |
+| C27–C30, C33 | Capacitor | 100 nF, 0603 | `Capacitor_SMD:C_0603_1608Metric` | Front side. One per step shift register; C33 for U17. |
 | Q1 | **MMBT3904** (C20526) | NPN, SOT-23 | `Package_TO_SOT_SMD:SOT-23` | CLOCK IN level shifter: R34 100 kΩ in, R35 100 kΩ base to GND, D6 1N4148W clamp, R36 10 kΩ pull-up to `+3V3`. |
 | U9, U10 | TI **SN74LV1T34DCKR** (C78541) | 3.3 → 5 V single buffer, SC-70-5 | `Package_TO_SOT_SMD:SOT-353_SC-70-5` | GATE OUT drivers on VBUS. R37/R38 100 kΩ pull-downs on the inputs, R39/R40 1 kΩ to the tips, C25/C26 100 nF. |
 
@@ -150,7 +153,7 @@ a second `PWR_FLAG` marks U6's input (after the ferrite).
 | `SPI_CLOCK` | 5 | 5 | clock of all the button and LED shift registers |
 | `SPI_MOSI` | 6 | 6 | LED data: U12 (row 1), then U14 (row 2) |
 | `SPI_MISO_MCU` | 7 | 7 | button data: U2 Q7 via R5 2.2 kΩ (step rows chained behind U2) |
-| `SPI_CS2` | 35 | 42 | LED latch: RCLK of U12, U14 |
+| `SPI_CS2` | 35 | 42 | LED latch: RCLK of U12, U14, U17 |
 | `LED_OE` | 36 | 44 | LED enable, active low; PWM dims all step LEDs. R44 10 k pull-up keeps them dark at boot |
 | `USB_D-` / `USB_D+` | 13 / 14 | 19 / 20 | native USB (USB-Serial/JTAG) on J5 |
 | `BOOT` | 27 | 0 | SW10 to GND (download mode) |
@@ -278,8 +281,8 @@ Research, footprint, placement and cost: `BUTTONS.md`.
 ### Step rows
 
 Two rows of 8 buttons with a red LED under each (SW11–SW26, D7–D22). The buttons chain
-into U2, so one 3-byte SPI transfer reads all 24 buttons and sends the 16 LEDs. PWM on
-`LED_OE` sets the brightness. LED choice, byte order and cost: `STEPS.md`.
+into U2, so one 3-byte SPI transfer reads all 24 buttons and sends the 16 step LEDs and six jack LEDs. PWM on
+`LED_OE` sets the brightness of all of them. LED choice, byte order and cost: `STEPS.md`.
 
 ## Bus
 
@@ -295,6 +298,11 @@ of the chain, so it needs one connector each:
 | 5 | SCL |
 
 Same pin order on every module (`../../ARCHITECTURE.md`).
+
+Both lie flat on the back of the board and open towards the **front edge** (the OLED module
+blocks the other side). They take the same `PHR-5` plug as the vertical B5B-PH-SM4-TB used
+before 2026-12-22, and stand 5.5 mm off the board instead of 8.6 mm with a cable plugged in.
+Keep tall parts out of the first few mm in front of them, where the plug sticks out.
 
 Front end per connector:
 
@@ -381,7 +389,7 @@ one net per pin.
 ## Notes
 
 - GPIO35–37 are used by the N16R8's octal PSRAM and are left unconnected.
-- `LED_CHAIN_2` is the free end of the step LED chain (ERC warns it is a one-pin net); it is kept for one more row.
+- `LED_CHAIN_3` is the free end of the LED chain (ERC gives two one-pin warnings for it, on the root and on `LED8_JACKS`); it is kept for more LEDs.
 - Module footprints from `lib/` are still blank.
 - The microSD is the Hirose DM3AT push-pull socket with card detect.
 ## References
@@ -422,7 +430,7 @@ one net per pin.
 - DM3 series catalogue: https://www.hirose.com/product/en/download_file/key_name/DM3/category/Catalog/doc_file_id/49662/?file_category_id=4&item_id=195&is_series=1
 - DM3AT-SF-PEJM5 drawing: https://www.hirose.com/product/en/download_file/key_name/DM3AT-SF-PEJM5/category/Drawing%20(2D)/doc_file_id/44099/?file_category_id=6&item_id=06090031000&is_series=
 
-**JST PH (B5B-PH-SM4-TB)**
+**JST PH (S5B-PH-SM4-TB, plug PHR-5)**
 - Series datasheet: http://www.jst-mfg.com/product/pdf/eng/ePH.pdf
 
 **ST USBLC6-4SC6**

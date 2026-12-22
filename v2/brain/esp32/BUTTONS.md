@@ -177,19 +177,20 @@ the panel face, and the switch stems are pressed directly, as on a PO.
 | SW6 | INC | (116.69, 95.0) | 90° |
 | SW7 | FUNCTION_1 | (141.625, 95.0) | 90° |
 | SW8 | FUNCTION_2 | (170.375, 95.0) | 90° |
-| U2 | 74HC165 | (156.0, 95.0) | 90° |
-| RN13 | Pull-ups D0–D3 | (149.0, 96.8) | 0° |
-| RN14 | Pull-ups D4–D7 | (163.0, 96.8) | 0° |
-| C3 | U2 decoupling | (149.0, 94.1) | 0° |
-| R7 | DS pull-up | (163.0, 94.1) | 0° |
-| R5 | Q7 series | (163.0, 92.5) | 0° |
+| U2 | 74HC165 | (129.16, 95.0) | 90° |
+| RN13 | Pull-ups D0–D3 | (122.16, 96.8) | 0° |
+| RN14 | Pull-ups D4–D7 | (136.16, 96.8) | 0° |
+| C3 | U2 decoupling | (122.16, 94.1) | 0° |
+| R7 | DS pull-up | (136.16, 94.1) | 0° |
+| R5 | Q7 series | (136.16, 92.5) | 0° |
 
 - **D-pad:** centred on y = 74.35, the window's vertical centre. The pitch is 8 mm, a 1 mm
   courtyard gap between neighbours.
 - **DEC / INC** sit under the D-pad, centred on it. **FUNCTION_1 / FUNCTION_2** sit under the
   window, so on-screen labels can sit right above them. All four share one row, y = 95.0: the
   pads start 1.95 mm below the window edge (y = 89.05).
-- **74HC165 group:** centred between FUNCTION_1 and FUNCTION_2, in the same arrangement as the
+- **74HC165 group:** centred between INC and FUNCTION_1 (swapped with the jack-LED group
+  on 2026-12-22 to ease routing), in the same arrangement as the
   step-row chips (`STEPS.md`): an array on each side of the chip, C3 at the VCC end, R7 and R5
   at the DS / Q7 end.
 
