@@ -24,8 +24,8 @@ front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet), MIDI IN / OUT 
 | `JACKS.md` | Output jack research and the two planned versions: desktop (PJ-313D, bottom, current) and Eurorack (Thonkiconn, top) |
 | `BUTTONS.md` | Front-panel button research (Pocket Operator Alps SKHM), the push8 circuit, button map, placement and JLCPCB cost |
 | `DIRECTIONAL.md` | Research on directional / joystick + encoder parts (a later upgrade of the D-pad) |
-| `CASE.md` | Desktop case research and design: 3D-printed side rails, the 4 mm left / right keep-out rule for every v2 board, uone's SD / antenna windows, printing |
-| `case/` | Blender files for the case: `build_rails.py` (parametric build), `uone_board.py` (loads the current uone board and checks the fit), `uone_case.blend`, STLs `uone_rail_left` / `rail_right` / `rail_left`, preview renders |
+| `CASE.md` | Desktop case research and design: 3D-printed side rails, the 4 mm left / right keep-out rule for every v2 board, uone's SD opening, antenna pocket and OLED relief, printing |
+| `case/` | Blender files for the case: `build_rails.py` (parametric build), `uone_board.py` (loads the current uone board and checks the fit), `uone_case.blend`, STLs `uone_rail_left` / `uone_rail_right` (uone) and `rail_left` / `rail_right` (generic), preview renders |
 | `design-intake.md` | Design requirements record (rails, fab, assembly…) |
 | `components.kicad_sym` | The project's symbol library (nicknames `Espressif` and `uMODULAR` in `sym-lib-table`, same file): vendored Espressif `ESP32-S3-DevKitC` symbol (CC-BY-SA 4.0) and `CaseRail_KeepOut` (KO1, the case-rail keep-out marker) |
 | `components.3dshapes/` | 3D models (STEP) for the parts KiCad's library has none for: OLED module, PJ-313D, SKHM, TS-1187A, JST PH SMD, USB-C, 1812 polyfuse, WS2812B-2020. Simple shapes for fit checks and renders, made by `make_models.py` (the command is in the file). If you run *Update Footprints from Library* with 3D models on J2, J3, J5, F1, D4, SW9 or SW10, KiCad puts its own missing path back |
@@ -45,7 +45,7 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
   left and right 4 mm free of parts on both faces. KO1 (`CaseRail_KeepOut_4mm_100x100_uone`,
   at the board centre) marks the strips with courtyards, so DRC flags any part in them. On
   uone the left back strip has gaps for the microSD (J1) and the ESP32 antenna (U1), where
-  the left rail has windows.
+  the left rail has an SD opening and an antenna pocket, and the right strips have one for the OLED module (J4).
 
 ## Components
 

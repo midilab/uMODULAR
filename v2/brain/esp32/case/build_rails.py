@@ -1,14 +1,14 @@
 """uMODULAR v2 case rails: parametric build for Blender (5.x).
 
 Two side rails hold a 100 x 100 mm board by its left and right edges, so the board
-floats above the desk. The board slides into a slot in each rail like a cartridge
-(or the rail is pushed onto the edge from the side), and crush ribs hold it.
+floats above the desk. Each rail is pushed onto the board edge from the side; the slot is
+closed at the front and back, and crush ribs hold the board.
 The uone board in the scene is read from ../uone.kicad_pcb on every build
 (uone_board.py, needs kicad-cli). See ../CASE.md for the research and the numbers.
 
 Run headless (writes the .blend, the STLs and preview PNGs next to this file):
     blender -b --factory-startup --python build_rails.py
-Add "-- --no-render" to skip the preview renders (a few seconds instead of minutes).
+Add "-- --no-render" to skip the preview renders, or "-- --views left_rail,rails" to pick some.
 or paste/run it in Blender's Text Editor, or through the Blender MCP.
 
 Units: 1 Blender unit = 1 mm. Axes: X across the board (left -> right as seen from
@@ -36,26 +36,36 @@ RIB_H = 0.55        # crush rib height below the slot ceiling -> 1.45 mm free ga
 RIB_W = 1.2         # crush rib base width
 RIB_RAMP = 2.0      # rib lead-in ramp at both ends
 CHAMFER = 0.5       # 45 deg lead-in at the slot mouth
-H_UNDER = 12.0      # desk to board underside (back parts, plugs, OLED module)
+H_UNDER = 16.0      # desk to board underside (OLED module, JST plugs + cable bend)
 LIP_BOT = 2.0       # bottom lip thickness (fits the 2.85 mm gap under the uone OLED)
-LIP_TOP = 3.0       # top lip thickness above the slot (also the bridge over windows)
-W_OUT = 8.0         # rail body outside the board edge
-STOP = 1.5          # back end stop (closes the slot behind the board's back edge)
+LIP_TOP = 3.0       # top lip thickness above the slot (also over the uone openings)
+W_OUT = 10.0        # rail body outside the board edge (antenna 6.05 + 2 air + 2 wall)
+STOP = 1.5          # end stops: close the slot past the board's front and back edges
+END_GAP = 0.25      # play between the board and each end stop (board outline +-0.2 mm)
 
 E = PCB_W / 2.0                       # board edge at x = +-E
 Z_SLOT0 = H_UNDER                     # slot floor = board underside (board rests on it)
 Z_SLOT1 = H_UNDER + SLOT_GAP          # slot ceiling
 Z_TOP = Z_SLOT1 + LIP_TOP             # rail top
-Y0, Y1 = -E, E + STOP                 # rail runs from the front edge to past the back edge
+Y1 = E + END_GAP + STOP               # rail runs past the board at both ends
+Y0 = -Y1
 
 # Ribs: (y_start, y_end) along the rail.
 RIBS_GENERIC = [(-44, -36), (-24, -16), (-4, 4), (16, 24), (36, 44)]
-# uone left rail: ribs only where the rail is solid (between the windows).
-RIBS_UONE_LEFT = [(-50 + 1, -40 - 1), (-12 + 1, -4 - 1), (19, 27), (37, 45)]
+# uone: ribs only where the bottom lip is there to carry the board.
+RIBS_UONE_LEFT = [(-49, -40), (-13, -5), (19, 27), (37, 45)]
+RIBS_UONE_RIGHT = [(-48, -40), (-30, -22), (36, 44)]
 
-# uone left rail windows (y ranges, Blender coords): from the KiCad keep-out
-# footprint gaps. microSD J1: KiCad local y -16..4; ESP32 U1 + antenna: 12..40.
-UONE_WINDOWS = [(-4.0, 16.0), (-40.0, -12.0)]
+# uone openings (y ranges in Blender coords; z relative to the board underside). The rails
+# stay solid everywhere else.
+ANT_Y = (-37.0, -15.0)      # ESP32 module y -35.1..-17.1: closed pocket, 2 mm side space
+ANT_DEPTH = 8.0             # pocket depth from the board edge (antenna sticks out 6.05)
+ANT_DOWN = 5.0              # pocket floor below the board (module is 3.2 mm high)
+SD_Y = (-2.5, 14.5)         # microSD socket y -1.0..12.9: opening through the wall
+SD_DOWN = 6.0               # opening floor below the board (finger room under the card)
+SD_FLARE = 4.0              # how much wider the opening gets at the outer face
+SD_FLARE_X = 3.0            # the flare starts this far outside the board edge
+OLED_Y = (-17.5, 32.5)      # OLED module y -16.5..31.5: bottom lip relieved
 
 
 # ---- mesh helpers ----------------------------------------------------------
@@ -73,6 +83,34 @@ def box(name, x0, x1, y0, y1, z0, z1, coll):
          (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
     f = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
     return mesh_obj(name, v, f, coll)
+
+
+def funnel(name, xa, ya, za, xb, yb, zb, coll):
+    """Box whose cross-section changes from (ya, za) at xa to (yb, zb) at xb."""
+    v = [(x, y, z) for x, ys, zs in ((xa, ya, za), (xb, yb, zb))
+         for y, z in ((ys[0], zs[0]), (ys[1], zs[0]), (ys[1], zs[1]), (ys[0], zs[1]))]
+    f = [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
+    ob = mesh_obj(name, v, f, coll)
+    fix_normals(ob)
+    return ob
+
+
+def cuts_uone_left(coll):
+    xi = -(E - ENGAGE) + 0.5                 # past the lip tip, towards the board
+    xf, xo = -(E + SD_FLARE_X), -(E + W_OUT)
+    z0, z1 = Z_SLOT0 - SD_DOWN, Z_SLOT1
+    k = (W_OUT - SD_FLARE_X + 0.5) / (W_OUT - SD_FLARE_X)     # run 0.5 mm past the face
+    g = SD_FLARE * k
+    return [
+        box("antenna", -(E + ANT_DEPTH), xi, *ANT_Y, Z_SLOT0 - ANT_DOWN, Z_SLOT1, coll),
+        box("sd", xf, xi, *SD_Y, z0, z1, coll),
+        funnel("sd_flare", xf + 0.01, SD_Y, (z0, z1),
+               xo - 0.5, (SD_Y[0] - g, SD_Y[1] + g), (z0 - g, z1), coll),
+    ]
+
+
+def cuts_uone_right(coll):
+    return [box("oled", E - ENGAGE - 0.5, E, *OLED_Y, Z_SLOT0 - LIP_BOT - 0.5, Z_SLOT0 + 0.5, coll)]
 
 
 def prism_xz(name, pts, y0, y1, coll):
@@ -131,18 +169,17 @@ def profile(side):
     return pts if s < 0 else pts[::-1]
 
 
-def build_rail(name, side, ribs, windows, coll):
+def build_rail(name, side, ribs, cuts, coll):
     ob = prism_xz(name, profile(side), Y0, Y1, coll)
     xe, xl = side * E, side * (E - ENGAGE)
     lo, hi = sorted((xe, xl))
-    # back end stop: fill the slot behind the board's back edge
-    boolean(ob, box("stop", lo, hi, E, Y1, Z_SLOT0 - 0.01, Z_SLOT1 + 0.01, coll), "UNION")
+    # end stops: close the slot at the front and at the back
+    for y0, y1 in ((Y0, -E - END_GAP), (E + END_GAP, Y1)):
+        boolean(ob, box("stop", lo, hi, y0, y1, Z_SLOT0 - 0.01, Z_SLOT1 + 0.01, coll), "UNION")
     for i, (a, b) in enumerate(ribs):
         boolean(ob, rib(f"rib{i}", side * (E - ENGAGE / 2), a, b, coll), "UNION")
-    xo = side * (E + W_OUT)
-    wlo, whi = sorted((xo + side * 0.5, xl - side * 0.5))   # through the whole rail
-    for i, (a, b) in enumerate(windows):
-        boolean(ob, box(f"win{i}", wlo, whi, a, b, -0.5, Z_SLOT1, coll), "DIFFERENCE")
+    for c in cuts:
+        boolean(ob, c, "DIFFERENCE")
     return ob
 
 
@@ -187,16 +224,18 @@ def main():
     m_rail = material("rail PLA", (0.95, 0.45, 0.10, 1))
 
     rails = [
-        build_rail("uone_rail_left", -1, RIBS_UONE_LEFT, UONE_WINDOWS, print_c),
-        build_rail("rail_right", +1, RIBS_GENERIC, [], print_c),
+        build_rail("uone_rail_left", -1, RIBS_UONE_LEFT, cuts_uone_left(print_c), print_c),
+        build_rail("uone_rail_right", +1, RIBS_UONE_RIGHT, cuts_uone_right(print_c), print_c),
         build_rail("rail_left", -1, RIBS_GENERIC, [], print_c),
+        build_rail("rail_right", +1, RIBS_GENERIC, [], print_c),
     ]
     for r in rails:
         r.data.materials.clear()         # booleans leave an empty slot behind
         r.data.materials.append(m_rail)
         r.color = m_rail.diffuse_color
-    rails[2].hide_set(True)          # generic left: other v2 boards
-    rails[2].hide_render = True
+    for r in rails[2:]:              # generic pair, for the other v2 boards
+        r.hide_set(True)
+        r.hide_render = True
 
     # the current uone board, straight from the KiCad file
     uone_board.load(os.path.join(OUT_DIR, "..", "uone.kicad_pcb"), H_UNDER, ref_c)
@@ -268,14 +307,36 @@ def main():
         sc.render.filepath = os.path.join(OUT_DIR, fname)
         bpy.ops.render.render(write_still=True)
 
-    if bpy.app.background and "--no-render" not in sys.argv:
-        shot("preview_three_quarter.png", (-150, -190, 140), lens=52)
-        shot("preview_front.png", (0, -420, 40), lens=105)
-        shot("preview_left_rail.png", (-150, -60, 40), target=(-52, -12, 10), lens=50)
-        shot("preview_back_jacks.png", (90, 210, 60), target=(0, 20, 8), lens=48)
+    def shot_rails():                # the two uone rails alone, seen from the board side
+        ref_c.hide_render = True
+        left, right = rails[0], rails[1]
+        left.location.x, right.location.x = 25, 0
+        right.hide_render = True
+        shot("preview_left_rail_inside.png", (110, -70, 75), target=(-28, 0, 10), lens=42)
+        right.hide_render, left.hide_render = False, True
+        shot("preview_right_rail_inside.png", (-60, -70, 75), target=(53, 0, 10), lens=42)
+        left.hide_render = False
+        left.location.x = 0
+        ref_c.hide_render = False
+
+    views = {
+        "three_quarter": lambda: shot("preview_three_quarter.png", (-150, -190, 140), lens=52),
+        "front": lambda: shot("preview_front.png", (0, -420, 42), lens=105),
+        "left_rail": lambda: shot("preview_left_rail.png", (-190, -50, 60), target=(-55, -2, 10), lens=50),
+        "back_jacks": lambda: shot("preview_back_jacks.png", (90, 210, 60), target=(0, 20, 8), lens=48),
+        "rails": shot_rails,
+    }
+
+    def underside():
         desk.hide_render = True
-        shot("preview_underside.png", (-60, -110, -190), target=(0, 0, 8), lens=48)
+        shot("preview_underside.png", (-60, -110, -190), target=(0, 0, 8), lens=42)
         desk.hide_render = False
+    views["underside"] = underside
+    # "--views a,b" renders only those; "--no-render" none
+    pick = sys.argv[sys.argv.index("--views") + 1].split(",") if "--views" in sys.argv else list(views)
+    if bpy.app.background and "--no-render" not in sys.argv:
+        for v in pick:
+            views[v]()
 
     if bpy.app.background:
         bpy.context.preferences.filepaths.save_version = 0   # no .blend1 backups

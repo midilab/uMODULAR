@@ -2,7 +2,7 @@
   (version 20240108)
   (generator "konnect")
   (layer "F.Cu")
-  (descr "uMODULAR v2 case rail keep-out marker for uone, no pads. Place at the centre of the 100 x 100 mm board. As CaseRail_KeepOut_4mm_100x100, but the back strip on the left has two gaps where the left rail has windows: microSD (local y -16..4) and ESP32-S3 module + antenna (local y 12..40).")
+  (descr "uMODULAR v2 case rail keep-out marker for uone, no pads. Place at the centre of the 100 x 100 mm board. The 3D-printed rails grip 3 mm of the left and right edges; keep 4 mm free of parts on both faces. Courtyard gaps: left back at the microSD (J1) and the ESP32 module (U1), where the left rail has windows; right, both faces, y -32.5..17.5 at the OLED module (J4), an accepted exception: the 2 mm bottom lip fits under the module with 0.85 mm to spare. Place nothing else in the gaps.")
   (tags "uMODULAR uone case rail keepout mechanical")
   (attr exclude_from_pos_files exclude_from_bom)
   (fp_rect
@@ -14,10 +14,21 @@
     )
     (fill no)
     (layer "F.CrtYd")
-    (uuid "fc355ea3-5890-4e3d-9b19-3ced0809ec4b")
+    (uuid "ce52c70c-9808-4118-9d6f-8f855d68ec39")
   )
   (fp_rect
     (start 46 -50)
+    (end 50 -32.5)
+    (stroke
+      (width 0.05)
+      (type solid)
+    )
+    (fill no)
+    (layer "F.CrtYd")
+    (uuid "e479b804-52b3-4537-888e-fb574b1ae974")
+  )
+  (fp_rect
+    (start 46 17.5)
     (end 50 50)
     (stroke
       (width 0.05)
@@ -25,7 +36,7 @@
     )
     (fill no)
     (layer "F.CrtYd")
-    (uuid "cc4639b3-7c1a-483e-a77e-bec405efd0d2")
+    (uuid "ff3f382d-3841-4b6b-9977-6492b6a19394")
   )
   (fp_rect
     (start -50 -50)
@@ -36,7 +47,7 @@
     )
     (fill no)
     (layer "B.CrtYd")
-    (uuid "42865dc2-1681-4b65-9472-78f62e55ee88")
+    (uuid "f231d8a9-5fbc-48bf-aac4-5949e1e94708")
   )
   (fp_rect
     (start -50 4)
@@ -47,7 +58,7 @@
     )
     (fill no)
     (layer "B.CrtYd")
-    (uuid "23553ae2-36f5-426f-920b-c61ece097ab2")
+    (uuid "8250dab2-c76a-4786-8c87-5adb649bfda4")
   )
   (fp_rect
     (start -50 40)
@@ -58,10 +69,21 @@
     )
     (fill no)
     (layer "B.CrtYd")
-    (uuid "8b8321cf-f25d-49fa-b592-185ffea72ede")
+    (uuid "fd4d6344-a98b-4cf0-8045-c03609725fce")
   )
   (fp_rect
     (start 46 -50)
+    (end 50 -32.5)
+    (stroke
+      (width 0.05)
+      (type solid)
+    )
+    (fill no)
+    (layer "B.CrtYd")
+    (uuid "de764576-8e7e-401c-88f5-9e67bb918c18")
+  )
+  (fp_rect
+    (start 46 17.5)
     (end 50 50)
     (stroke
       (width 0.05)
@@ -69,7 +91,7 @@
     )
     (fill no)
     (layer "B.CrtYd")
-    (uuid "4a2c4cad-c74f-4a6e-9c7a-9b331d56e1d8")
+    (uuid "2721fc21-a58e-48de-aba9-b665a49c1e30")
   )
   (fp_rect
     (start -50 -50)
@@ -576,5 +598,36 @@
     )
     (layer "B.Fab")
     (uuid "d0934149-97e4-4f2c-9d1b-d880af20fd13")
+  )
+  (fp_rect
+    (start 46 -32.5)
+    (end 50 17.5)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (fill no)
+    (layer "B.Fab")
+    (uuid "b127972b-fc17-4f86-9d7c-68b8f509a4a4")
+  )
+  (fp_line
+    (start 46 -32.5)
+    (end 50 17.5)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (layer "B.Fab")
+    (uuid "0f4d5aa3-fe02-4c02-abf4-6977478248c0")
+  )
+  (fp_line
+    (start 50 -32.5)
+    (end 46 17.5)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (layer "B.Fab")
+    (uuid "23a6444e-63bf-498d-8fd8-625dae8decc1")
   )
 )

@@ -1675,7 +1675,7 @@
 		(layer "F.Cu")
 		(uuid "65bf2947-2024-48b5-a768-dc907b2cddee")
 		(at 142.94272 84.49632)
-		(descr "uMODULAR v2 case rail keep-out marker for uone, no pads. Place at the centre of the 100 x 100 mm board. As CaseRail_KeepOut_4mm_100x100, but the back strip on the left has two gaps where the left rail has windows: microSD (local y -16..4) and ESP32-S3 module + antenna (local y 12..40).")
+		(descr "uMODULAR v2 case rail keep-out marker for uone, no pads. Place at the centre of the 100 x 100 mm board. The 3D-printed rails grip 3 mm of the left and right edges; keep 4 mm free of parts on both faces. Courtyard gaps: left back at the microSD (J1) and the ESP32 module (U1), where the left rail has windows; right, both faces, y -32.5..17.5 at the OLED module (J4), an accepted exception: the 2 mm bottom lip fits under the module with 0.85 mm to spare. Place nothing else in the gaps.")
 		(tags "uMODULAR uone case rail keepout mechanical")
 		(property "Reference" "KO1"
 			(at 0 -1 0)
@@ -1732,7 +1732,7 @@
 			(end -46 -16)
 			(stroke
 				(width 0.05)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "B.CrtYd")
@@ -1743,7 +1743,7 @@
 			(end -46 12)
 			(stroke
 				(width 0.05)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "B.CrtYd")
@@ -1754,7 +1754,7 @@
 			(end -46 50)
 			(stroke
 				(width 0.05)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "B.CrtYd")
@@ -1762,21 +1762,32 @@
 		)
 		(fp_rect
 			(start 46 -50)
-			(end 50 50)
+			(end 50 -32.5)
 			(stroke
 				(width 0.05)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "B.CrtYd")
-			(uuid "9f5232de-7e00-4a57-9a46-c376e5642ac6")
+			(uuid "7f8dab98-b70d-4d93-85ea-22588c959572")
+		)
+		(fp_rect
+			(start 46 17.5)
+			(end 50 50)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "95cfba27-a269-4415-a763-2d5fbfa7d080")
 		)
 		(fp_rect
 			(start -50 -50)
 			(end -46 50)
 			(stroke
 				(width 0.05)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
@@ -1784,21 +1795,32 @@
 		)
 		(fp_rect
 			(start 46 -50)
-			(end 50 50)
+			(end 50 -32.5)
 			(stroke
 				(width 0.05)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "a83694ad-f526-4399-97df-d3c27d90c0e6")
+			(uuid "e1d0cf82-90a1-470e-913e-cb00ef02a0ab")
+		)
+		(fp_rect
+			(start 46 17.5)
+			(end 50 50)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "19c4ee39-f354-4172-bf7f-eeb0051ec012")
 		)
 		(fp_line
 			(start -50 -46)
 			(end -46 -50)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "fd277377-e7b4-47ed-9b49-3edb01e7abe1")
@@ -1808,7 +1830,7 @@
 			(end -46 -40)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "90a663ff-cb4f-40d7-8bb8-0e04a49d2bb1")
@@ -1818,7 +1840,7 @@
 			(end -46 -30)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "e5647989-34c2-4380-98dc-f6af4706a61b")
@@ -1828,7 +1850,7 @@
 			(end -46 -20)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "eda56153-8d5a-4dca-a5b4-e3e35ef7c094")
@@ -1838,7 +1860,7 @@
 			(end -46 4)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "c0c6fd31-6853-4898-b300-03b39e50444b")
@@ -1848,7 +1870,7 @@
 			(end -46 4)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "8d4f6509-a8c8-4168-8109-4d852865a1c3")
@@ -1858,7 +1880,7 @@
 			(end -46 40)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "4fecc3ad-395b-471e-84e6-b589f56f8aa5")
@@ -1868,7 +1890,7 @@
 			(end -46 40)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "0c3c2063-827a-4cc5-a44c-b7099ae0fd1b")
@@ -1878,7 +1900,7 @@
 			(end -46 45)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "1fd4fbbd-39c8-45b8-96b8-7764036c9886")
@@ -1888,7 +1910,7 @@
 			(end -50 4)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "34fa44d3-13c0-4ac5-af12-e2972f28e615")
@@ -1898,7 +1920,7 @@
 			(end -50 40)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "7ecc9cbc-124d-4214-899f-faf51d409aad")
@@ -1908,7 +1930,7 @@
 			(end 50 -50)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "c7c70e27-1137-4f6f-8569-c5b6d697923e")
@@ -1918,17 +1940,27 @@
 			(end 50 -40)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "ed675592-f760-48d1-8bb3-e01b2e27e6a3")
+		)
+		(fp_line
+			(start 46 -32.5)
+			(end 50 17.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "aeee83e7-35fa-49c3-a16b-c54769435683")
 		)
 		(fp_line
 			(start 46 -26)
 			(end 50 -30)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "dc372cee-dfc8-45b2-8368-d6b68752c098")
@@ -1938,7 +1970,7 @@
 			(end 50 -20)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "a537e426-863d-433c-846f-e00a7e092749")
@@ -1948,7 +1980,7 @@
 			(end 50 -10)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "b95de431-9e89-4e9d-bf33-be7354a968a3")
@@ -1958,7 +1990,7 @@
 			(end 50 0)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "caa7d2ce-8340-449e-bee4-ba03a3734f72")
@@ -1968,7 +2000,7 @@
 			(end 50 10)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "d41a3b42-1d00-43de-b9c1-39bdee0c9a36")
@@ -1978,7 +2010,7 @@
 			(end 50 20)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "c7ca5586-9aa7-4c40-b068-3f93ef83a0fe")
@@ -1988,7 +2020,7 @@
 			(end 50 30)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "9dd42697-5ffa-4e85-b1b7-f2a264fd02c3")
@@ -1998,7 +2030,7 @@
 			(end 50 40)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "1b9f6154-7c3f-434a-948d-ac28aa34569a")
@@ -2008,17 +2040,27 @@
 			(end 47 50)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "B.Fab")
 			(uuid "303a9279-675c-4ae0-a425-e50bca5a6d65")
+		)
+		(fp_line
+			(start 50 -32.5)
+			(end 46 17.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "3a2e515c-c56d-4fc9-a606-63fb6519c4cd")
 		)
 		(fp_rect
 			(start -50 -50)
 			(end -46 -16)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "B.Fab")
@@ -2029,7 +2071,7 @@
 			(end -46 12)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "B.Fab")
@@ -2040,7 +2082,7 @@
 			(end -46 50)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "B.Fab")
@@ -2051,18 +2093,29 @@
 			(end 50 50)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "B.Fab")
 			(uuid "f4722bab-213c-4d26-a7ca-4e15602fd9bb")
+		)
+		(fp_rect
+			(start 46 -32.5)
+			(end 50 17.5)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "5daab1a3-991c-4435-8c29-fda3cf9c0e1f")
 		)
 		(fp_line
 			(start -50 -46)
 			(end -46 -50)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "da8f7ccf-57aa-4d2a-ba2a-ddadd23ead97")
@@ -2072,7 +2125,7 @@
 			(end -46 -40)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "d9c98ea6-6a5d-4258-b522-be2bb799c30c")
@@ -2082,7 +2135,7 @@
 			(end -46 -30)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "6fb87325-54ec-4a7d-9326-8e13314287c2")
@@ -2092,7 +2145,7 @@
 			(end -46 -20)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "cc457e0a-1378-43d6-9c4f-fed26c2cb118")
@@ -2102,7 +2155,7 @@
 			(end -46 -10)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "6a4e1f34-b610-43c5-b691-6e09e850ce93")
@@ -2112,7 +2165,7 @@
 			(end -46 0)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "60f945e5-96f8-42e6-8bba-b3553e92df8a")
@@ -2122,7 +2175,7 @@
 			(end -46 10)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "790186be-f685-432c-b523-1a93d636101d")
@@ -2132,7 +2185,7 @@
 			(end -46 20)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "e2b6e56c-ef39-432e-a863-e0fea79f91c8")
@@ -2142,7 +2195,7 @@
 			(end -46 30)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "7312785d-98a1-4b0d-8d95-be6949926eb0")
@@ -2152,7 +2205,7 @@
 			(end -46 40)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "468df3cf-5a65-426c-9050-61cad393ba3e")
@@ -2162,7 +2215,7 @@
 			(end -47 50)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "92fd7643-2a76-460e-b2a1-1528c8f04ad8")
@@ -2172,7 +2225,7 @@
 			(end 50 -50)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "9079df11-98bd-42da-b128-6f27a03d7c3b")
@@ -2182,7 +2235,7 @@
 			(end 50 -40)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "7ad7df44-b57f-4f30-be15-543f570e9955")
@@ -2192,7 +2245,7 @@
 			(end 50 -30)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "1d7ed9f6-603f-4cc3-84d0-bd5af51b4156")
@@ -2202,7 +2255,7 @@
 			(end 50 -20)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "b381b2be-7202-4010-bc72-649c7f4f9f16")
@@ -2212,7 +2265,7 @@
 			(end 50 -10)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "c081a889-f300-4545-8c87-82c1f25f1810")
@@ -2222,7 +2275,7 @@
 			(end 50 0)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "dca1ed46-f7f5-4843-b0f1-adc012c60a70")
@@ -2232,7 +2285,7 @@
 			(end 50 10)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "9f2e5277-8c34-40ca-937b-74163cf47226")
@@ -2242,7 +2295,7 @@
 			(end 50 20)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "c230e47d-852b-4f4d-905b-cc01b12961a8")
@@ -2252,7 +2305,7 @@
 			(end 50 30)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "a73e9fe3-d4fe-4720-97a1-b1f3d7fc8c5d")
@@ -2262,7 +2315,7 @@
 			(end 50 40)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "c0d7190c-0e71-41a9-85f8-113a12e51fc1")
@@ -2272,7 +2325,7 @@
 			(end 47 50)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(layer "F.Fab")
 			(uuid "7af4a1e8-4a02-4900-b785-419e56dd9769")
@@ -2282,7 +2335,7 @@
 			(end -46 50)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
@@ -2293,7 +2346,7 @@
 			(end 50 50)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
@@ -9171,7 +9224,7 @@
 	(footprint "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
 		(layer "B.Cu")
 		(uuid "407ee017-4217-48f0-8090-7e7c92839b92")
-		(at 178.68 38.87)
+		(at 178.68 37.9)
 		(descr "USB Type-C receptacle for USB 2.0 and PD, http://www.krhro.com/uploads/soft/180320/1-1P320120243.pdf")
 		(tags "usb usb-c 2.0 pd")
 		(property "Reference" "J5"

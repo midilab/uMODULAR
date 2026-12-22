@@ -3,9 +3,9 @@
 Researched and designed 2026-12-21. Every v2 board is **100 × 100 mm with no screws or
 holes**. The first case is two 3D-printed side rails:
 - the **left** rail grips the board's left edge, and the **right** rail grips its right edge;
-- each rail has a slot the board edge slides into, like a cartridge, and crush ribs hold it
-  by pressure;
-- on a desk, the board floats between the two rails, 12 mm above the table.
+- each rail has a slot, closed at both ends, that is pushed onto the board edge from the side;
+  crush ribs hold it by pressure;
+- on a desk, the board floats between the two rails, 16 mm above the table.
 
 The model is parametric: `case/build_rails.py` (Blender) builds the rails and writes the
 `.blend`, the STLs and the previews.
@@ -40,7 +40,7 @@ grips 3 mm of the edge, and the extra 1 mm is margin.
 | AISLER community, "Tolerance management between PCB and 3D printing" | The PCB is the reference; "a PCB should never be a press fit in a printed housing"; FDM rounds internal corners; Z is the least accurate axis; add lead-ins; plastics creep and expand more than FR-4 | Clearance slot + small local ribs, not a tight slot; lead-in chamfer; slot gap printed in XY |
 | AON3D, "Engineering Fits" | Clearance fit: 1–2 × extrusion width; for press fits use a clearance fit with **0.2 mm crush ribs**; repeated insertion wears the ribs | Ribs give the grip; reprint with taller ribs when they wear |
 | Hackaday / Dan Royer, crush ribs | Ribs deform locally, so the fit works on different printers | Same |
-| Espressif ESP32-S3 Hardware Design Guidelines | Put the PCB antenna outside the base board; in the housing, keep "a clearance of at least 15 mm … in all directions"; test throughput and range | The uone left rail opens a window around the module |
+| Espressif ESP32-S3 Hardware Design Guidelines | Put the PCB antenna outside the base board; in the housing, keep "a clearance of at least 15 mm … in all directions"; test throughput and range | The uone left rail keeps 2 mm of air around the module (see RF below) |
 
 **Chosen:** 3.0 mm engagement and a 4.0 mm keep-out.
 - 3 mm is more than the 2.5 mm Eurocard border: a printed lip is less precise than a
@@ -57,17 +57,18 @@ grips 3 mm of the edge, and the extra 1 mm is margin.
 | `ENGAGE` | 3.0 mm | Board edge inside the rail; the lip tip sits 3 mm in from the edge |
 | `KEEPOUT` | 4.0 mm | ENGAGE + 1 mm; matches the KiCad footprint |
 | `SLOT_GAP` | 2.0 mm | 1.6 mm board + 0.4 mm, as Bivar; fits a 1.76 mm board |
-| `RIB_H` / `RIB_W` | 0.55 / 1.2 mm | Triangular ribs under the top lip leave 1.45 mm: 0.15 mm squeeze on a 1.6 mm board, 0.31 mm on 1.76 mm; ramped 2 mm at both ends and 45° on the sides, so the board can slide in or be pushed in from the side |
+| `RIB_H` / `RIB_W` | 0.55 / 1.2 mm | Triangular ribs under the top lip leave 1.45 mm: 0.15 mm squeeze on a 1.6 mm board, 0.31 mm on 1.76 mm; ramped 2 mm at both ends and 45° on the sides, so the board can be pushed in from the side |
 | `CHAMFER` | 0.5 mm | 45° lead-in at the slot mouth |
-| `H_UNDER` | 12 mm | Desk to board underside. The tallest back-side parts: the uone OLED module stack (2.85 mm frame + module PCB + its own parts), the ESP32 module 3.1 mm, the PJ-313D jacks 5 mm. The jack axis sits about 2.5 mm below the board, so plug bodies up to Ø 19 mm clear the desk |
+| `H_UNDER` | 16 mm | Desk to board underside (12 mm at first; raised 2026-12-22 for the I²C cables: a plugged JST-PH is 8 mm high, which leaves 8 mm for the wires to bend). Other tall back-side parts: the uone OLED module stack (2.85 mm frame + module PCB + its own parts), the ESP32 module 3.1 mm, the PJ-313D jacks 5 mm. The jack axis sits about 2.5 mm below the board, so plug bodies up to Ø 27 mm clear the desk |
 | `LIP_BOT` | 2.0 mm | Bottom lip under the board; it fits the 2.85 mm gap under the uone OLED module (see below) |
-| `LIP_TOP` | 3.0 mm | Top lip, and the bridge over the uone windows |
-| `W_OUT` | 8.0 mm | Rail body outside the board edge |
-| `STOP` | 1.5 mm | Closes the slot behind the back edge (jack side). Both rails stop the board on the same line, which lines them up |
+| `LIP_TOP` | 3.0 mm | Top lip, and the cover over the uone openings |
+| `W_OUT` | 10.0 mm | Rail body outside the board edge: 6.05 mm antenna + 2 mm air + 2 mm wall |
+| `STOP` | 1.5 mm | Closes the slot at **both ends**, front and back, so the board can't slide out and both rails line up |
+| `END_GAP` | 0.25 mm | Play between the board and each end stop, for the board outline tolerance |
 
 The section is a C: the body sits outside the board, and two lips reach 3 mm onto the
 board. Below the bottom lip the rail stops at the board edge, so parts next to the strip
-only need to clear the 2 mm lip, not a full-height wall. Each rail is 11 × 17 × 101.5 mm.
+only need to clear the 2 mm lip, not a full-height wall. Each rail is 13 × 21 × 103.5 mm.
 
 ## uone specifics
 
@@ -75,41 +76,41 @@ uone has three parts at its side edges (positions from the live board, 2026-12-2
 
 | Part | Where | What the rail does |
 |---|---|---|
-| U1 ESP32-S3-WROOM-1 (back) | The module overhangs the left edge by **6.05 mm** (antenna outside the board, as Espressif recommends); y 101.6–119.6 | `uone_rail_left` has an **antenna window**: board y 96.5–124.5, cut through the rail from the desk up to the slot ceiling. The antenna sits inside the rail's footprint (its tip is 1.95 mm from the outer face) and is open below and to the side; only the 3 mm bridge passes 2 mm above it |
-| J1 microSD (back) | The socket is 1.1 mm from the left edge; the card sticks out 3.7 mm; y 71.6–85.5 | **SD window**: board y 68.5–88.5, same cut; a finger reaches the push-push card from the side |
-| J4 OLED module (back, under the window) | The module PCB ends **1.94 mm** from the right edge, under the board, behind its 2.85 mm frame | Kept as is: the right rail's 2 mm bottom lip slides into the 2.85 mm gap between this board and the module PCB, with **0.85 mm** to spare. **DRC flags it** (KO1 ↔ J4, front and back courtyards): decide in the layout |
+| U1 ESP32-S3-WROOM-1 (back) | The module overhangs the left edge by **6.05 mm** (antenna outside the board, as Espressif recommends); y 101.6–119.6 | `uone_rail_left` has a **closed pocket**, open only towards the board: 22 mm long, 8 mm deep, about 2 mm of air around the module. The antenna is covered outside (2 mm wall), above and below |
+| J1 microSD (back) | The socket is 1.1 mm from the left edge; the card sticks out 3.7 mm; y 71.6–85.5 | **Opening through the left wall** only at the card: 17 × 8 mm inside, flared to 25 × 12 mm outside for a finger. The card end sits 6.3 mm inside the outer face |
+| J4 OLED module (back, under the window) | The module PCB ends **1.94 mm** from the right edge, inside the 4 mm strip. **Accepted uone exception** (user, 2026-12-22): KO1 has a gap here | `uone_rail_right` has no **bottom lip** along the module (50 mm); the wall behind stays solid. The board is held by the lip before and after it |
 
 The uone footprint `uMODULAR:CaseRail_KeepOut_4mm_100x100_uone` (KO1) leaves two gaps in
-the left **back** strip at the windows (local y −16…4 and 12…40). The left front strip and
-the right strips are full.
+the left **back** strip at the rail openings (local y −16…4 and 12…40). The right strips have a gap at
+the OLED module on both faces (local y −32.5…17.5): J4's courtyard covers the module on both
+sides. The left front strip is full. Place nothing else in the gaps.
 
 **Fit check** (2026-12-22, all 107 footprints of the current board; runs on every build):
 
 | Rail | Parts touching it | Closest parts |
 |---|---|---|
-| `uone_rail_left` | none | J1 socket and U1 2.09 mm, inserted microSD card 2.70 mm |
-| `rail_right` | none | J4 OLED module 0.85 mm |
+| `uone_rail_left` | none | J1 socket 1.54 mm, U1 1.90 mm, inserted microSD card 2.54 mm |
+| `uone_rail_right` | none | J4 OLED module 1.31 mm |
 
 - The board itself touches the rails only at the slot floor and the crush ribs, as planned.
-- Lowest parts above the desk: J2 / J3 5.9 mm (about 4 mm with a cable plugged in: JST gives
-  8 mm mounted height), OLED header pins about 6.5 mm (assumed length), jacks 6.9 mm.
-- Mesh check: all three rails are closed meshes with 0 non-manifold edges.
+- Lowest parts above the desk: J2 / J3 9.9 mm (about 8 mm with a cable plugged in: JST gives
+  8 mm mounted height), OLED header pins about 10.5 mm (assumed length), jacks 10.9 mm.
+- Mesh check: all four rails are closed meshes with 0 non-manifold edges.
 
-**Fitting uone:** push the left rail onto the left edge **from the side**, with the stop
-against the back edge. Slide or push the right rail on the same way. The antenna and the
-SD card stick out past the edge, so the left rail can't slide on from the front.
-For the other v2 boards, either rail can be slid on from the front.
+**Fitting (every board):** push each rail onto its edge **from the side**. The slot is closed
+at the front and back, so the board can't slide in lengthwise.
 
-**RF:** the window leaves the antenna open, but plastic still sits within 15 mm (the bridge
-above it, the rail posts beside it). Check Wi-Fi and BLE range with the board in its rails,
-as Espressif asks for any housing.
+**RF:** the antenna is fully covered by the rail (user choice, 2026-12-22), with 2 mm of air
+and a 2 mm wall. Plain PLA or PETG passes 2.4 GHz, but Espressif advises 15 mm of clearance
+in a housing, so expect some loss of range: test Wi-Fi and BLE with the board in its rails.
+**Do not use carbon-filled, metal-filled or conductive filament** for this rail.
 
 ## Printing
 
-- **Orientation:** the STLs are exported lying on the rail's outer face (11 mm tall).
+- **Orientation:** the STLs are exported lying on the rail's outer face (13 mm tall).
   - The slot opens upwards, so its 2.0 mm gap and the ribs are printed in XY, the accurate
     plane.
-  - The windows become vertical through-cuts.
+  - The antenna pocket opens upwards, and the SD opening narrows gently as it goes up.
   - No supports needed.
 - **Material:** PETG is preferred: its ribs give way without cracking. PLA works.
 - **Settings:** 0.4 mm nozzle, 0.2 mm layers, at least 3 walls, 20–30 % infill.
@@ -125,11 +126,12 @@ as Espressif asks for any housing.
 |---|---|
 | `build_rails.py` | The parametric build; all sizes at the top |
 | `uone_board.py` | Loads the current board with all its 3D models from `../uone.kicad_pcb` (read only, through `kicad-cli`), adds an inserted microSD card and runs the fit check |
-| `uone_case.blend` | Scene: the three rails (collection `print`), the complete uone board, one object per part (`uone board (not printed)`), desk, camera and lights (`preview`) |
-| `uone_rail_left.stl` | uone left rail with the SD and antenna windows (print orientation) |
-| `rail_right.stl` | Right rail, generic (uone and every other v2 board) |
+| `uone_case.blend` | Scene: the four rails (collection `print`), the complete uone board, one object per part (`uone board (not printed)`), desk, camera and lights (`preview`) |
+| `uone_rail_left.stl` | uone left rail: antenna pocket and SD opening |
+| `uone_rail_right.stl` | uone right rail: bottom lip relieved at the OLED |
+| `rail_right.stl` | Right rail, generic (other v2 boards; hidden in the scene) |
 | `rail_left.stl` | Left rail, generic (other v2 boards; hidden in the scene) |
-| `preview_*.png` | Renders: three-quarter, front, back with the jacks, underside, left rail |
+| `preview_*.png` | Renders: three-quarter, front, back with the jacks, underside, left rail, and both uone rails from the inside |
 
 Rebuild after changing a parameter **or moving parts on the board** (save it in KiCad first;
 a separate Blender process, it doesn't touch an open
@@ -146,23 +148,16 @@ Run inside an open Blender (Text Editor or the Blender MCP), the script builds a
 
 ## Open items
 
-- **J4 in the right strip:** move the OLED ≥ 2.1 mm left (J4 x ≤ 153.9) to meet the
-  rule, or keep it as a uone exception, relying on the 0.85 mm under-lip clearance. Moving
-  it also moves the window, and with it SW3 and the D-pad.
+- **`REF**` texts:** SW1–SW8 (front) and J6, J8–J12 (back) each carry a stray `REF**` on the
+  silkscreen, left by the placement tool. Delete them in KiCad before ordering boards.
 - **KO1 Reference text:** KiCad gave the placed footprint a visible `KO1` on F.SilkS at
   the board centre. Today it falls inside the OLED window cut, so it would not print. Hide
   it in KO1's properties.
 - **KO1 "Exclude from BOM":** the footprint is excluded, but the symbol is not, so DRC
   shows one schematic-parity warning. Tick *Exclude from bill of materials* on the KO1
   symbol (and on `CaseRail_KeepOut` in the library).
-- **I²C cables:** J2 / J3 (vertical JST-PH) with a plug leave 4 mm to the desk for the wires
-  to bend. Tight: raise `H_UNDER` to about 16 mm, or use the side-entry PH version.
-- **USB-C (J5) sits too far in:** its mouth is 0.72 mm inside the board edge (footprint
-  outline y 35.22, edge 34.50). A plug's overmould is taller than the socket, so it can hit
-  the board edge before it is fully in. Move J5 at least 0.72 mm towards the edge.
 - **Drawn parts:** heights of F1 (part not chosen), the OLED header pins and the small
-  buttons SW9 / SW10 are approximate. Measure the real OLED module before printing: the
-  0.85 mm depends on its 2.85 mm frame.
+  buttons SW9 / SW10 are approximate. Measure the real OLED module before printing.
 - **Blender MCP:** it could not connect on 2026-12-21. The add-on on disk is older than the
   server (expected protocol 23). The files were built with the same script in headless
   Blender 5.3.1. To use it live: run `uvx mcp-for-blender install-addon`, then in Blender

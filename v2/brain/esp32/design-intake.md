@@ -45,10 +45,13 @@ State: given — Source: existing board; case rule from the user, 2026-12-21
   gripping the left and right edges (`CASE.md`, `case/`). Rail engagement 3 mm; **4 mm part
   keep-out on the left and right edges, both faces** (Eurocard card-guide border 2.5 mm,
   Verotec KM6; + FDM margin). Marked by KO1 `CaseRail_KeepOut_4mm_100x100_uone`.
-- uone exception (user, 2026-12-21): the left rail has windows for the microSD (J1) and the
-  ESP32-S3 module + antenna (U1); the KO1 back strip has gaps there.
-- Open: J4's OLED module reaches 1.94 mm from the right edge (inside the strip). The
-  right rail's 2 mm bottom lip clears it by 0.85 mm, but DRC flags KO1 ↔ J4: user decision.
+- uone exception (user, 2026-12-21): the left rail has an opening for the microSD (J1) and a
+  closed pocket for the ESP32-S3 module + antenna (U1); the KO1 back strip has gaps there.
+- uone exception (user, 2026-12-22): J4's OLED module reaches 1.94 mm from the right edge.
+  It stays; the right rail has no bottom lip there, and KO1 has a gap.
+- Rails hold the board 16 mm above the desk (user, 2026-12-22), for the J2 / J3 cables.
+- J5 (USB-C) moved to y = 37.9 (user, 2026-12-22): its mouth was 0.72 mm inside the board
+  edge, now 0.25 mm outside.
 
 ## environment
 State: hypothesis — confirm with user
@@ -129,7 +132,7 @@ State: decided — Source: architecture
 | PUSH8 sheet | Net check, 2026-12-21 | kicad-cli netlist export | `BTN_UP` = SW1-1, R8, U2-11; `BTN_DOWN` = SW2-1, R9, U2-12; `BTN_RIGHT` = SW3-1, R10, U2-13; `BTN_LEFT` = SW4-1, R11, U2-14; `BTN_DEC` = SW5-1, R12, U2-3; `BTN_INC` = SW6-1, R13, U2-4; `BTN_FUNCTION_1` = SW7-1, R14, U2-5; `BTN_FUNCTION_2` = SW8-1, R6, U2-6; SW1–8 pins 2 and SH, U2-8, U2-15, C3-1 on GND; pull-ups, R7, U2-16, C3-2 on `+3V3`; `SPI_CS` = U1-4 / U2-1; `SPI_CLOCK` = U1-5 / U2-2; Q7 → R5 → `SPI_MISO_MCU` = U1-7; DS = R7 (`SPI_MISO`) |
 | PCB | Update from schematic + placement, 2026-12-21 | live KiCad IPC, get_component_pads, run_drc (saved board) | 20 footprints added, all on F.Cu: D-pad SW1–SW4 around (107.5, 74.35), pitch 8 mm; SW5 / SW6 (103.5 / 111.5, 95); SW7 / SW8 (136.435 / 165.185, 95); U2 (124.5, 109) r180 with R / C columns at x = 118.6 / 130.4. DRC: 3 new errors `courtyards_overlap` J4 ↔ SW3 / SW7 / SW8 (J4's front courtyard covers the whole module; shrinking it awaits user approval), new silk warnings (0603 reference texts in the U2 cluster; one "REF**" text per switch from Konnect's legacy `fp_text`). No clearance or electrical errors from push8 |
 | Root sheet / PCB | Case-rail keep-out KO1, 2026-12-21: symbol `uMODULAR:CaseRail_KeepOut` placed on the root sheet, Update PCB (only KO1 added), KO1 centred at (142.94272, 84.49632), DRC with live sync | update_pcb_from_schematic, set_component_placements, run_drc | KO1 ↔ J4 courtyard overlaps (2: front and back), the expected OLED conflict; no overlap with U1 or J1 (gaps); 1 new parity warning, KO1 "Exclude from BOM" differs between footprint and symbol. No other new items |
-| Case rails | Fit check against the full current board, 2026-12-22 | `case/build_rails.py` + `case/uone_board.py` (kicad-cli 10.0.9 GLB, Blender 5.3.1 BVH) | No part touches a rail; closest: J4 OLED module 0.85 mm (right), J1 / U1 2.09 mm (left); J2 / J3 6.0 mm above the desk; J5 mouth 0.72 mm inside the board edge (open) |
+| Case rails | Fit check against the full current board, 2026-12-22 | `case/build_rails.py` + `case/uone_board.py` (kicad-cli 10.0.9 GLB, Blender 5.3.1 BVH) | No part touches a rail; closest: J4 OLED module 1.31 mm (right), J1 1.54 / U1 1.90 mm (left); J2 / J3 9.9 mm above the desk with 16 mm rails |
 
 ## sheet plans
 | Sheet | Page size | Block | Members | Nets in | Nets out | Power | Flow position |
