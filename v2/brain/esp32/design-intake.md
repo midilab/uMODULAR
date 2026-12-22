@@ -169,6 +169,9 @@ State: awaiting the user's acceptance. Placement pass of 2026-12-22 (user reques
 - **Second pass, same day:** the user moved SW9, SW10, D3 and R24 above U1. Then SW9 / SW10 swapped
   (RST left, BOOT right, as U1's pins), D3 / R24 moved to their left to free the SD lane, D4 / C9
   moved under U1's pin 31. The cable lane is now empty. DRC: same 28 errors.
+- **Third pass, same day (user request):** step rows moved up (y = 108.2 / 121.4) and their shift
+  registers to the bottom edge (y = 130.5), for 3.2 mm of label space above every button. 51 front
+  parts moved, nets unchanged. DRC: 25 errors (13 J4 front courtyard, 12 U1 drills), none new.
 - **Checks (first pass):** live KiCad IPC; 75 parts changed, no other; nets and sides unchanged. DRC: same
   28 errors as before (16 J4 front courtyard, 12 U1 0.2 mm drills), no new ones. No part in
   the rail strips. More silkscreen warnings, from reference texts in the tighter groups.

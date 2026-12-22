@@ -95,7 +95,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "03c8d306-1e1e-4d80-80d1-032655e97fbf")
-		(at 137.609 129.55)
+		(at 137.609 125.85)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D18"
@@ -422,7 +422,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "0cd42341-d555-4f11-837f-1e0067831de2")
-		(at 178.595 103.15 180)
+		(at 178.595 129.6 180)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R42"
@@ -561,7 +561,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "1092422c-17c6-481e-ad60-98a40cf62975")
-		(at 126.636 129.55)
+		(at 126.636 125.85)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D17"
@@ -1384,7 +1384,7 @@
 	(footprint "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 		(layer "F.Cu")
 		(uuid "19bdfedd-cf04-4b95-9faa-d95ad7de234c")
-		(at 152.595 104.05 90)
+		(at 152.595 130.5 90)
 		(descr "SOIC, 16 Pin (JEDEC MS-012, variation AC, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_16.pdf)")
 		(tags "SOIC SO 16-pin-NSOP R-16 R-16-S D0016A M2B SO16 SOT109-1 751B SOIC_N narrow")
 		(property "Reference" "U11"
@@ -2030,7 +2030,7 @@
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "1bf5a6b3-f87b-46ca-adb1-e9547f82f3bb")
-		(at 107.595 103.15 180)
+		(at 107.595 129.6 180)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C28"
@@ -2180,7 +2180,7 @@
 	(footprint "Resistor_SMD:R_Array_Convex_4x0603"
 		(layer "F.Cu")
 		(uuid "27fc32e2-ef69-4cf1-83ec-33c1cff0cae8")
-		(at 121.595 105.85)
+		(at 121.595 132.3)
 		(descr "Chip Resistor Network, ROHM MNR14 (see mnr_g.pdf)")
 		(tags "resistor array")
 		(property "Reference" "RN4"
@@ -2417,7 +2417,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "29a0c8df-1baa-4387-acca-fb58cdee3c32")
-		(at 170.527 117.55)
+		(at 170.527 112.65)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D13"
@@ -2605,7 +2605,7 @@
 	(footprint "Resistor_SMD:R_Array_Convex_4x0603"
 		(layer "F.Cu")
 		(uuid "2c78e327-71c6-4d8f-8fcd-b8fb0a656c70")
-		(at 178.595 105.85)
+		(at 178.595 132.3)
 		(descr "Chip Resistor Network, ROHM MNR14 (see mnr_g.pdf)")
 		(tags "resistor array")
 		(property "Reference" "RN6"
@@ -3030,7 +3030,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "35a2b324-be61-4029-8ea6-5cea001599d1")
-		(at 181.5 129.55)
+		(at 181.5 125.85)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D22"
@@ -3218,7 +3218,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "3769c352-5a3e-4ef7-9dd2-486f862a0a33")
-		(at 115.663 129.55)
+		(at 115.663 125.85)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D16"
@@ -3643,7 +3643,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "3e51e497-ff14-42eb-88b8-92c71eed139a")
-		(at 115.663 125.1 90)
+		(at 115.663 121.4 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW20"
@@ -4104,7 +4104,7 @@
 	(footprint "Resistor_SMD:R_Array_Convex_4x0603"
 		(layer "F.Cu")
 		(uuid "41d1332c-ffc4-4229-9a43-9e2e5e00ead0")
-		(at 145.595 105.85)
+		(at 145.595 132.3)
 		(descr "Chip Resistor Network, ROHM MNR14 (see mnr_g.pdf)")
 		(tags "resistor array")
 		(property "Reference" "RN1"
@@ -4341,7 +4341,7 @@
 	(footprint "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 		(layer "F.Cu")
 		(uuid "439511b9-8e2c-41dc-8f59-0b7b3cb4faca")
-		(at 171.595 104.05 90)
+		(at 171.595 130.5 90)
 		(descr "SOIC, 16 Pin (JEDEC MS-012, variation AC, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_16.pdf)")
 		(tags "SOIC SO 16-pin-NSOP R-16 R-16-S D0016A M2B SO16 SOT109-1 751B SOIC_N narrow")
 		(property "Reference" "U13"
@@ -4953,7 +4953,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "4e381e6f-a8af-4ff6-b05c-120757ae57b7")
-		(at 170.527 125.1 90)
+		(at 170.527 121.4 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW25"
@@ -5177,7 +5177,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "5187ef32-e4e3-4f07-ab75-ee8dd657e87f")
-		(at 104.69 117.55)
+		(at 104.69 112.65)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D7"
@@ -5365,7 +5365,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "5ddd5b27-a005-4d2d-9e21-1eaabe5f5f76")
-		(at 159.554 125.1 90)
+		(at 159.554 121.4 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW24"
@@ -5589,7 +5589,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "60362b36-aee7-4d6d-b7e1-e4017838ec61")
-		(at 126.636 125.1 90)
+		(at 126.636 121.4 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW21"
@@ -6035,7 +6035,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "6149535b-277e-42bd-9ff6-964c579e6474")
-		(at 159.595 103.15 180)
+		(at 159.595 129.6 180)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R41"
@@ -6396,7 +6396,7 @@
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "627dad63-5f9a-4396-a690-427a34b4b8f9")
-		(at 164.595 103.15 180)
+		(at 164.595 129.6 180)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C29"
@@ -6546,7 +6546,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "63aab185-6c2a-4b2b-beb3-4dacf41020c3")
-		(at 170.527 113.1 90)
+		(at 170.527 108.2 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW17"
@@ -6770,7 +6770,7 @@
 	(footprint "Resistor_SMD:R_Array_Convex_4x0603"
 		(layer "F.Cu")
 		(uuid "64b912ef-9045-46b7-9c3b-ce283c0147fc")
-		(at 140.595 105.85)
+		(at 140.595 132.3)
 		(descr "Chip Resistor Network, ROHM MNR14 (see mnr_g.pdf)")
 		(tags "resistor array")
 		(property "Reference" "RN8"
@@ -7690,7 +7690,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "673352b4-0de7-4845-90b9-0a91f63f3574")
-		(at 104.69 129.55)
+		(at 104.69 125.85)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D15"
@@ -7878,7 +7878,7 @@
 	(footprint "Resistor_SMD:R_Array_Convex_4x0603"
 		(layer "F.Cu")
 		(uuid "69c825af-1977-4a0d-9938-27033c4763d6")
-		(at 164.595 105.85)
+		(at 164.595 132.3)
 		(descr "Chip Resistor Network, ROHM MNR14 (see mnr_g.pdf)")
 		(tags "resistor array")
 		(property "Reference" "RN5"
@@ -8352,7 +8352,7 @@
 	(footprint "Resistor_SMD:R_Array_Convex_4x0603"
 		(layer "F.Cu")
 		(uuid "6abd8c45-b8eb-46e4-b095-6a45a55b422c")
-		(at 159.595 105.85)
+		(at 159.595 132.3)
 		(descr "Chip Resistor Network, ROHM MNR14 (see mnr_g.pdf)")
 		(tags "resistor array")
 		(property "Reference" "RN2"
@@ -8589,7 +8589,7 @@
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "6c1da600-41a9-4109-ab0c-bb2f152aff3e")
-		(at 145.595 103.15 180)
+		(at 145.595 129.6 180)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C27"
@@ -8739,7 +8739,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "70caf319-64cd-470b-8e68-b52ba7c579d0")
-		(at 148.581 125.1 90)
+		(at 148.581 121.4 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW23"
@@ -8963,7 +8963,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "72262759-a510-4664-b515-74a086293879")
-		(at 148.581 129.55)
+		(at 148.581 125.85)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D19"
@@ -9151,7 +9151,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "78f74630-6af3-49d3-ad5e-35817eead8b2")
-		(at 181.5 125.1 90)
+		(at 181.5 121.4 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW26"
@@ -9375,7 +9375,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "7aca0134-af84-438f-b0d3-b7829e38d92e")
-		(at 126.636 117.55)
+		(at 126.636 112.65)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D9"
@@ -9563,7 +9563,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "7e5b9489-b94b-42c6-9b3a-f7e6cdfb60b3")
-		(at 115.663 113.1 90)
+		(at 115.663 108.2 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW12"
@@ -9787,7 +9787,7 @@
 	(footprint "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 		(layer "F.Cu")
 		(uuid "834a1328-8f8e-4f42-85fb-cd11d163343a")
-		(at 133.595 104.05 90)
+		(at 133.595 130.5 90)
 		(descr "SOIC, 16 Pin (JEDEC MS-012, variation AC, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_16.pdf)")
 		(tags "SOIC SO 16-pin-NSOP R-16 R-16-S D0016A M2B SO16 SOT109-1 751B SOIC_N narrow")
 		(property "Reference" "U14"
@@ -10211,7 +10211,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "84568ad3-1284-438d-88d9-799fde528fee")
-		(at 159.554 113.1 90)
+		(at 159.554 108.2 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW16"
@@ -10435,7 +10435,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "85a97d29-6b79-4030-8c96-c2d4c6321ac4")
-		(at 126.636 113.1 90)
+		(at 126.636 108.2 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW13"
@@ -10659,7 +10659,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "86a3624d-53cd-4682-bddc-6e88313fa737")
-		(at 137.609 117.55)
+		(at 137.609 112.65)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D10"
@@ -10847,7 +10847,7 @@
 	(footprint "Resistor_SMD:R_Array_Convex_4x0603"
 		(layer "F.Cu")
 		(uuid "87c0d962-3f6d-4ba1-8358-5d9c007df525")
-		(at 107.595 105.85)
+		(at 107.595 132.3)
 		(descr "Chip Resistor Network, ROHM MNR14 (see mnr_g.pdf)")
 		(tags "resistor array")
 		(property "Reference" "RN3"
@@ -11321,7 +11321,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "928a056c-59d0-45c4-8d80-c1ec752a5abe")
-		(at 148.581 113.1 90)
+		(at 148.581 108.2 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW15"
@@ -11545,7 +11545,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "9b137be7-dac0-4d58-8d22-30fdab701fbd")
-		(at 181.5 117.55)
+		(at 181.5 112.65)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D14"
@@ -11955,7 +11955,7 @@
 	(footprint "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 		(layer "F.Cu")
 		(uuid "9d2f68e7-aa85-4c52-a06c-f95e9ea3a0ff")
-		(at 114.595 104.05 90)
+		(at 114.595 130.5 90)
 		(descr "SOIC, 16 Pin (JEDEC MS-012, variation AC, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012, https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/soic_narrow-r/r_16.pdf)")
 		(tags "SOIC SO 16-pin-NSOP R-16 R-16-S D0016A M2B SO16 SOT109-1 751B SOIC_N narrow")
 		(property "Reference" "U12"
@@ -13208,7 +13208,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "a8539d47-3984-47d8-a7eb-6c9dbed23afb")
-		(at 159.554 117.55)
+		(at 159.554 112.65)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D12"
@@ -14031,7 +14031,7 @@
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "b7f262f7-ff3e-4a78-adfe-83f3a90b4a16")
-		(at 126.595 103.15 180)
+		(at 126.595 129.6 180)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C30"
@@ -14181,7 +14181,7 @@
 	(footprint "Resistor_SMD:R_Array_Convex_4x0603"
 		(layer "F.Cu")
 		(uuid "c45fd609-4169-4676-8467-9623f16daa00")
-		(at 126.595 105.85)
+		(at 126.595 132.3)
 		(descr "Chip Resistor Network, ROHM MNR14 (see mnr_g.pdf)")
 		(tags "resistor array")
 		(property "Reference" "RN7"
@@ -14418,7 +14418,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "c7cdec8e-8856-4358-87df-c125ee248f47")
-		(at 148.581 117.55)
+		(at 148.581 112.65)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D11"
@@ -15016,7 +15016,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "e10661a8-7f01-4202-b820-a8e929e83283")
-		(at 104.69 125.1 90)
+		(at 104.69 121.4 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW19"
@@ -15428,7 +15428,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "e589ebd4-3f6c-48d3-bbe8-a18d860d2c97")
-		(at 137.609 113.1 90)
+		(at 137.609 108.2 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW14"
@@ -15874,7 +15874,7 @@
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "e611c887-2e21-44d8-84d2-ef9e8dedd4df")
-		(at 121.595 103.15 180)
+		(at 121.595 129.6 180)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R44"
@@ -16013,7 +16013,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "ee1a43a7-9375-4061-833c-9e0471eb5bc5")
-		(at 181.5 113.1 90)
+		(at 181.5 108.2 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW18"
@@ -16237,7 +16237,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "f0b7fd6b-cc3c-4565-afa7-dc5691c1a38c")
-		(at 170.527 129.55)
+		(at 170.527 125.85)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D21"
@@ -16425,7 +16425,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "f16f5179-9916-4c0c-a307-3f3e59e5573f")
-		(at 137.609 125.1 90)
+		(at 137.609 121.4 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW22"
@@ -16649,7 +16649,7 @@
 	(footprint "uMODULAR:SW_Alps_SKHM_6.2x6.5mm"
 		(layer "F.Cu")
 		(uuid "f31b83d4-7c6f-4b95-a176-4dafff6151de")
-		(at 104.69 113.1 90)
+		(at 104.69 108.2 90)
 		(descr "Alps Alpine SKHM series 6.2x6.5x3.1mm SMD tact switch with ground terminal (SKHMQKE010/QLE010/QME010, SKHMQKK010/QLK010/QMK010), Ø3mm stem; lands 1.6x1.4 at 8.4x4.5mm per Alps catalog drawing No.1 (Update 2510). Pads 1 = Alps 1+2, 2 = Alps 3+4, SH = ground terminal 5")
 		(tags "tact switch SPST SKHM Alps pocket operator")
 		(property "Reference" "SW11"
@@ -17012,7 +17012,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "f8e53170-3cf9-497e-9de6-245699f6186d")
-		(at 159.554 129.55)
+		(at 159.554 125.85)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D20"
@@ -17388,7 +17388,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "fa0c5b9a-6a5c-419e-9263-8e5f43fb3d8f")
-		(at 115.663 117.55)
+		(at 115.663 112.65)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D8"

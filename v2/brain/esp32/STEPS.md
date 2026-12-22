@@ -100,24 +100,24 @@ All parts are on the front (F.Cu). Positions in mm.
 | | Buttons y | LEDs y |
 |---|---|---|
 | FUNCTION_1 / 2 (existing) | 95.0 | — |
-| Shift registers, arrays | 100.35 – 107.75 | |
-| Row 1 | 113.1 | 117.55 |
-| Row 2 | 125.1 | 129.55 |
+| Row 1 | 108.2 | 112.65 |
+| Row 2 | 121.4 | 125.85 |
+| Shift registers, arrays | 126.8 – 134.2 | |
 
 - **Columns:** x = 104.69 + 10.973 · n (n = 0…7). The first button is under LEFT (SW4) and
   the last one's right edge is on the display window's right edge (x = 184.75).
 - Buttons at 90°, LEDs at 0° (cathode beside the button's GND pad).
-- **Shift registers** in one line between the controls and row 1, at 90°, y = 104.05:
+- **Shift registers** in one line below row 2, along the bottom edge, at 90°, y = 130.5
+  (user request, 2026-12-22; before, they were between the controls and row 1):
   U12 (114.595), U14 (133.595), U11 (152.595), U13 (171.595). LED chain on the
   left, button chain on the right. Each has its two arrays at ± 7 mm and its capacitor beside
-  the VCC pin.
-- **Row pitch** 12 mm: 2 mm between the lands of the two rows (10.5 mm is the tightest).
-- **As high as it goes:** the shift registers sit 0.1 mm under the control buttons' courtyard
-  line, and row 1 right under them. 8.1 mm between the solder lands of the controls and row 1.
+  the VCC pin. The lowest pads are 0.5 mm from the board edge.
+- **Label space:** 3.2 mm clear between the solder lands above every button, over the full
+  width: y = 100.0–103.2 for row 1 and y = 113.2–116.4 for row 2.
+- **Row pitch** 13.2 mm.
 - **Pad 1 = GND, pad 2 = signal** on these buttons, the opposite of SW1–SW8 (the switch works
-  either way round). SW11's upper left land lies on U1's thermal vias (GND), so it must be GND.
-- U11, U13 and U14 overlap J4's front courtyard in DRC, like the control buttons and U2. The
-  OLED module is on the back, so nothing collides.
+  either way round). No button land lies on U1's thermal vias any more.
+- The step rows no longer overlap J4's front courtyard in DRC.
 - The SKHM footprint's courtyard has a notch between the lower lands for the LED.
 
 ## Jack LEDs

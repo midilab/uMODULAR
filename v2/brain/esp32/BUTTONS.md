@@ -293,9 +293,9 @@ The gain is free board area between buttons for routing and labels, and a tighte
 
 ## Open items
 
-- **J4 front courtyard (12 DRC errors).** The OLED footprint's courtyard covers the whole
-  module on **both** sides (x 120.5–191.5, y 52.5–101.5), so SW3, SW7, SW8, the U2 group and the step rows' U11, U13,
-  U14 overlap it.
+- **J4 front courtyard (13 DRC errors).** The OLED footprint's courtyard covers the whole
+  module on **both** sides (x 120.5–191.5, y 52.5–101.5), so SW3, SW7, SW8, the U2 group and the U17 group
+  overlap it.
   On the front there is only the window and the 4-pin header, so nothing collides
   physically. The fix is to shrink J4's front courtyard to the window plus the header
   (≈ x 126.75–185.25, y 54.2–89.55); it waits for approval.

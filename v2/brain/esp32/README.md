@@ -142,8 +142,8 @@ part is in it.
   display to R25 / R26. Keep both traces together with GND beside them, and cross the USB pair only once,
   at a right angle.
 - **`VBUS` for the audio regulator:** its own branch from J5 down the right side to FB1.
-- **I²S (BCK, LRCK, DIN):** along the bottom edge from U1 to U5's lower pins, away from the
-  audio outputs.
+- **I²S (BCK, LRCK, DIN):** on the back at about y = 122–126 from U1 to U5's lower pins, above the shift
+  registers' SPI lines (front, y = 127–134) and away from the audio outputs.
 - **Keep away from the audio outputs:** the SPI clock and `LED_OE` (PWM dimming).
 - **USB D+ / D−:** as a pair, U4 → U1 pins 13 / 14.
 - **2 layers (final, user, 2026-12-22):** GND pour on both faces, stitched with vias. Keep the front
