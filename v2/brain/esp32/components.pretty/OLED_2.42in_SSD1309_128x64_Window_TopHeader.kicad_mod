@@ -252,4 +252,15 @@
   )
   (fp_text reference "REF**" (at 0.0000 -21.1500 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
   (fp_text value "OLED_2.42in_SSD1309_128x64_Window_TopHeader" (at 0.0000 -16.4500 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (model "${KIPRJMOD}/components.3dshapes/OLED_2.42in_SSD1309_128x64_Window_TopHeader.step"
+    (offset
+      (xyz 0 0 0)
+    )
+    (scale
+      (xyz 1 1 1)
+    )
+    (rotate
+      (xyz 0 0 0)
+    )
+  )
 )

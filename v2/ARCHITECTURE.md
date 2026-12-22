@@ -16,6 +16,7 @@ one I²C node. The brain schedules and buffers; it does not bit-bang peripherals
 | Brain clock / gates | direct brain GPIOs, not I²C: 1 Eurorack CLOCK IN on GPIO21 (NPN level shifter, falling-edge interrupt) + 2 GATE OUTs on GPIO45/46 (0 / +5 V buffers) on 3.5 mm jacks (`brain/esp32/GATE.md`) |
 | Logic / power | 3.3 V rail on the cable |
 | First bridge module | `track_strip` — 24 buttons + 24 LEDs behind one `PY32F003` |
+| Board / case | Every board 100 × 100 mm, no screws or holes. Desktop case: two 3D-printed side rails grip the left and right edges by 3 mm. Keep the **left and right 4 mm free of parts, both faces**, using the `CaseRail_KeepOut_4mm_100x100` footprint (`brain/esp32/CASE.md`) |
 
 Verified in the PY32F003 datasheet (§2.14): the I²C block supports **slave mode**
 and **clock stretching** (optional in the shared F002A/F003 I²C IP, enabled for

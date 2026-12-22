@@ -1,0 +1,93 @@
+"""STEP models for the uone parts KiCad has no 3D model for.
+
+    uv run --no-project --python 3.12 --with cadquery python make_models.py
+
+Frame: KiCad's model frame, mm. Origin = footprint origin, X right, Y up, Z away from the
+board face. Simple shapes from the footprint outlines and the project's docs, for fit
+checks and renders, not manufacturer models.
+"""
+import os
+import cadquery as cq
+
+OUT = os.path.dirname(os.path.abspath(__file__))
+BLACK, CREAM, WHITE = (0.03, 0.03, 0.035), (0.85, 0.80, 0.66), (0.9, 0.9, 0.88)
+METAL, GOLD = (0.70, 0.70, 0.72), (0.83, 0.62, 0.25)
+GLASS, LIT, BLUE = (0.015, 0.015, 0.02), (0.03, 0.09, 0.2), (0.03, 0.10, 0.32)
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
+
+
+def cyl(x, y, r, z0, z1):
+    return cq.Workplane("XY").circle(r).extrude(z1 - z0).translate((x, y, z0))
+
+
+def cyl_x(z, r, x0, x1):
+    return cq.Workplane("YZ").circle(r).extrude(x1 - x0).translate((x0, 0, z))
+
+
+def slot_y(w, h, z, y0, y1):            # stadium section along Y
+    return cq.Workplane("XZ").slot2D(w, h).extrude(-(y1 - y0)).translate((0, y0, z))
+
+
+def save(name, *parts):
+    a = cq.Assembly(name=name)
+    for i, (shape, rgb) in enumerate(parts):
+        a.add(shape, name=f"p{i}", color=cq.Color(*rgb))
+    a.export(os.path.join(OUT, name + ".step"))
+    bb = a.toCompound().BoundingBox()
+    print(f"{name}: x {bb.xmin:.2f}..{bb.xmax:.2f} y {bb.ymin:.2f}..{bb.ymax:.2f} z {bb.zmin:.2f}..{bb.zmax:.2f}")
+
+
+# PJ-313D: body 11.5 x 6 x 5, 5 mm nose 2.5 mm past the board edge, 3.6 mm bore
+save("Jack_3.5mm_ShouHan_PJ-313D_Horizontal",
+     (box(0, 11.5, -3, 3, 0, 5).union(cyl_x(2.5, 2.5, -2.5, 0.1)).cut(cyl_x(2.5, 1.8, -3, 10)), BLACK))
+
+# Alps SKHM: 6.2 x 6.5, body 2.6, stem 3 mm to 3.1
+legs = [box(*sorted((s * 3.0, s * 4.6)), y - 0.35, y + 0.35, 0, 0.2) for s in (-1, 1) for y in (-2.25, 2.25)]
+body = box(-3.1, 3.1, -3.25, 3.25, 0.05, 2.6)
+for leg in legs:
+    body = body.union(leg)
+save("SW_Alps_SKHM_6.2x6.5mm", (body, METAL), (cyl(0, 0, 1.5, 2.6, 3.1), BLACK))
+
+# XKB TS-1187A: 5.1 x 5.1 x 1.5
+save("SW_Push_1P1T_XKB_TS-1187A", (box(-2.55, 2.55, -2.55, 2.55, 0, 1.2), METAL), (cyl(0, 0, 1, 1.2, 1.5), BLACK))
+
+# JST B5B-PH-SM4-TB: shrouded header, 6 mm high
+pins = box(-4.25, -3.75, 2.25, 2.75, 1, 5.2)
+for i in range(1, 5):
+    pins = pins.union(box(-4.25 + 2 * i, -3.75 + 2 * i, 2.25, 2.75, 1, 5.2))
+save("JST_PH_B5B-PH-SM4-TB_1x05-1MP_P2.00mm_Vertical",
+     (box(-6.98, 6.97, -0.75, 4.25, 0, 6).cut(box(-6.2, 6.2, 0, 3.5, 1.5, 7)), CREAM), (pins, METAL))
+
+# HRO TYPE-C-31-M-12: shell 8.94 x 3.26 x 7.3, mouth at -Y
+save("USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+     (slot_y(8.94, 3.26, 1.63, -3.65, 3.65).cut(slot_y(8.34, 2.66, 1.63, -4, 2.6)), METAL),
+     (box(-3.3, 3.3, -3.0, 2.7, 1.28, 1.98), BLACK))
+
+# 1812 polyfuse: part not chosen, 1.2 mm height assumed
+save("Fuse_1812_4532Metric", (box(-1.75, 1.75, -1.6, 1.6, 0, 1.2), BLACK),
+     (box(-2.25, -1.75, -1.6, 1.6, 0, 1.2).union(box(1.75, 2.25, -1.6, 1.6, 0, 1.2)), METAL))
+
+save("LED_WS2812B-2020_PLCC4_2.0x2.0mm", (box(-1.1, 1.1, -1, 1, 0, 0.84), WHITE))
+
+# 2.42" OLED: footprint on the front, module behind a 1.6 mm board, so Z is negative
+def d(below):
+    return -1.6 - below
+
+frame = (box(-31.05, 31.05, -22.1, 16.7, d(2.85), d(0))
+         .cut(box(-28.75, 28.75, -14.7, 14.7, d(4), d(-1)))
+         .cut(box(-30.3, 30.3, -21.25, 15.85, d(4), d(0.4))))
+pcb = box(-35, 35, -26.65, 21.35, d(4.45), d(2.85)).cut(box(-11, 11, -27, -22.9, d(5), d(2)))
+for x in (-33, 33):
+    for y in (-2.65 - 21.7, -2.65 + 21.7):
+        pcb = pcb.cut(cyl(x, y, 1.75, d(6), d(1)))
+hdr = box(-4.13, -3.49, 18.48, 19.12, d(5.5), 1.5)
+for i in range(1, 4):
+    hdr = hdr.union(box(-4.13 + 2.54 * i, -3.49 + 2.54 * i, 18.48, 19.12, d(5.5), 1.5))
+save("OLED_2.42in_SSD1309_128x64_Window_TopHeader",
+     (frame, METAL), (pcb, BLUE), (hdr, GOLD),
+     (box(-30.25, 30.25, -21.2, 15.8, d(2.5), d(0.5)), GLASS),
+     (box(-27.505, 27.505, -13.76, 13.73, d(0.5), d(0.45)), LIT),
+     (box(-5.08, 5.08, 17.53, 20.07, d(2.85), d(0)).cut(hdr), BLACK))

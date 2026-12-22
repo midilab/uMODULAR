@@ -249,7 +249,10 @@ database, snapshot 2026-12-19), the maker datasheets and Alps' SKRP series page.
 All stock KiCad footprints are in `Button_Switch_SMD`. All parts are JLCPCB Extended ($3.07
 feeder per order) except the XUNPU (Basic).
 
-**Pick: Alps SKRPANE010 (C470426).**
+**Decision (user, 2026-12-21): keep the SKHMQLE010 on uone.** The research below stays for
+later boards that need smaller buttons.
+
+**Pick if a smaller button is needed: Alps SKRPANE010 (C470426).**
 
 - **Same maker and feel family as the SKHM** (Alps "sharp" tact, 0.2 mm travel), and the
   **same 1.57 N** as the current SKHMQLE010.

@@ -147,4 +147,15 @@
   )
   (fp_text reference "REF**" (at 5.1500 -5.7500 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
   (fp_text value "Jack_3.5mm_ShouHan_PJ-313D_Horizontal" (at 5.1500 5.7500 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (model "${KIPRJMOD}/components.3dshapes/Jack_3.5mm_ShouHan_PJ-313D_Horizontal.step"
+    (offset
+      (xyz 0 0 0)
+    )
+    (scale
+      (xyz 1 1 1)
+    )
+    (rotate
+      (xyz 0 0 0)
+    )
+  )
 )

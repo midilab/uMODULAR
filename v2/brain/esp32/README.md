@@ -24,12 +24,15 @@ front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet), MIDI IN / OUT 
 | `JACKS.md` | Output jack research and the two planned versions: desktop (PJ-313D, bottom, current) and Eurorack (Thonkiconn, top) |
 | `BUTTONS.md` | Front-panel button research (Pocket Operator Alps SKHM), the push8 circuit, button map, placement and JLCPCB cost |
 | `DIRECTIONAL.md` | Research on directional / joystick + encoder parts (a later upgrade of the D-pad) |
+| `CASE.md` | Desktop case research and design: 3D-printed side rails, the 4 mm left / right keep-out rule for every v2 board, uone's SD / antenna windows, printing |
+| `case/` | Blender files for the case: `build_rails.py` (parametric build), `uone_board.py` (loads the current uone board and checks the fit), `uone_case.blend`, STLs `uone_rail_left` / `rail_right` / `rail_left`, preview renders |
 | `design-intake.md` | Design requirements record (rails, fab, assembly…) |
-| `components.kicad_sym` | The project's symbol library (nickname `Espressif` in `sym-lib-table`): vendored Espressif `ESP32-S3-DevKitC` symbol, CC-BY-SA 4.0 |
-| `components.pretty/` | The project's footprint library (nickname `uMODULAR` in `fp-lib-table`): `ESP32-S3-DevKitC` (Espressif, CC-BY-SA 4.0), `OLED_2.42in_SSD1309_128x64_Window_TopHeader` (used) and `OLED_2.42in_SSD1309_128x64_Window` (dual header, kept for later), `Jack_3.5mm_ShouHan_PJ-313D_Horizontal` (J6, J8–J12, drawn from the Shou Han datasheet), `SW_Alps_SKHM_6.2x6.5mm` (SW1–SW8, from the Alps catalog drawing), and copies of the `lib/uMODULAR.pretty` parts (`PY32F003_TSSOP-20`, `SW_Cherry_MX_tact_Dual`, `LED_3mm_0805_Dual`) |
+| `components.kicad_sym` | The project's symbol library (nicknames `Espressif` and `uMODULAR` in `sym-lib-table`, same file): vendored Espressif `ESP32-S3-DevKitC` symbol (CC-BY-SA 4.0) and `CaseRail_KeepOut` (KO1, the case-rail keep-out marker) |
+| `components.3dshapes/` | 3D models (STEP) for the parts KiCad's library has none for: OLED module, PJ-313D, SKHM, TS-1187A, JST PH SMD, USB-C, 1812 polyfuse, WS2812B-2020. Simple shapes for fit checks and renders, made by `make_models.py` (the command is in the file). If you run *Update Footprints from Library* with 3D models on J2, J3, J5, F1, D4, SW9 or SW10, KiCad puts its own missing path back |
+| `components.pretty/` | The project's footprint library (nickname `uMODULAR` in `fp-lib-table`): `ESP32-S3-DevKitC` (Espressif, CC-BY-SA 4.0), `OLED_2.42in_SSD1309_128x64_Window_TopHeader` (used) and `OLED_2.42in_SSD1309_128x64_Window` (dual header, kept for later), `Jack_3.5mm_ShouHan_PJ-313D_Horizontal` (J6, J8–J12, drawn from the Shou Han datasheet), `SW_Alps_SKHM_6.2x6.5mm` (SW1–SW8, from the Alps catalog drawing), `CaseRail_KeepOut_4mm_100x100` (any v2 board) and `CaseRail_KeepOut_4mm_100x100_uone` (KO1, with the SD / antenna gaps), and copies of the `lib/uMODULAR.pretty` parts (`PY32F003_TSSOP-20`, `SW_Cherry_MX_tact_Dual`, `LED_3mm_0805_Dual`) |
 | `sym-lib-table` / `fp-lib-table` | Project library tables, all paths `${KIPRJMOD}/…` so the folder is self-contained |
 
-The symbol library nickname is `Espressif` (file `components.kicad_sym`); the footprint library nickname is `uMODULAR` (folder `components.pretty`).
+The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `components.kicad_sym`); the footprint library nickname is `uMODULAR` (folder `components.pretty`).
 
 ## Board layout
 
@@ -38,6 +41,11 @@ The symbol library nickname is `Espressif` (file `components.kicad_sym`); the fo
   `PUSH8` parts (SW1–SW8, U2, R5–R14, C3). The front is the panel face: the display window,
   the D-pad left of it, and DEC / INC / FUNCTION_1 / FUNCTION_2 below (`BUTTONS.md`).
 - The OLED window is cut in the board itself (Edge.Cuts inside J4's footprint).
+- No screws or holes: the board is held by two 3D-printed side rails (`CASE.md`). Keep the
+  left and right 4 mm free of parts on both faces. KO1 (`CaseRail_KeepOut_4mm_100x100_uone`,
+  at the board centre) marks the strips with courtyards, so DRC flags any part in them. On
+  uone the left back strip has gaps for the microSD (J1) and the ESP32 antenna (U1), where
+  the left rail has windows.
 
 ## Components
 
@@ -58,6 +66,7 @@ The symbol library nickname is `Espressif` (file `components.kicad_sym`); the fo
 | D1, D2 | ST **USBLC6-4SC6** | 4-line ESD array | `Package_TO_SOT_SMD:SOT-23-6` | One per bus connector, on SDA, SCL and IRQ; rail pin on `+3V3_BUS`. |
 | F1 | Polyfuse (PTC) | 1 A hold | `Fuse:Fuse_1812_4532Metric` | Between `+3V3` and the cable rail `+3V3_BUS`. Part number not chosen yet. |
 | R1–R4 | Resistor | 10 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Pull-ups to `+3V3` on `SD_CS`, `SD_MOSI`, `SD_MISO`, `SD_CD`. |
+| KO1 | Case-rail keep-out marker (no part) | 4 mm strips, left and right | `uMODULAR:CaseRail_KeepOut_4mm_100x100_uone` | No pads; excluded from BOM and position files; courtyards on both faces. See `CASE.md`. |
 | R15–R17 | Resistor | 1.2 kΩ, 0603 | same | Pull-ups to `+3V3_BUS` on I²C-A SDA, SCL, IRQ. |
 | R18–R20 | Resistor | 1.2 kΩ, 0603 | same | Pull-ups to `+3V3_BUS` on I²C-B SDA, SCL, IRQ. |
 | C1 | Capacitor | 100 nF, 0603 | `Capacitor_SMD:C_0603_1608Metric` | `+3V3` decoupling. |
