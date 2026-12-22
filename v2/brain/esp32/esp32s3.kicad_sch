@@ -3330,10 +3330,6 @@
 		(uuid "b30ee093-d25c-4ec0-a481-624838d184a1")
 	)
 	(no_connect
-		(at 265.43 124.46)
-		(uuid "189a9162-4195-4386-b678-1ff5c07ca017")
-	)
-	(no_connect
 		(at 265.43 139.7)
 		(uuid "6d6da2dc-ce6d-4621-8932-ac85f85d49fc")
 	)
@@ -3344,10 +3340,6 @@
 	(no_connect
 		(at 265.43 144.78)
 		(uuid "822683ff-b183-48dd-9c64-0e9edb3805c4")
-	)
-	(no_connect
-		(at 265.43 157.48)
-		(uuid "f873d184-0b35-4ac8-8f1d-20db3bc9b7eb")
 	)
 	(no_connect
 		(at 265.43 165.1)
@@ -3929,6 +3921,20 @@
 			(xy 267.97 162.56)
 		)
 		(uuid "4884eddd-bddc-49e8-bebd-6f2e37b31e4c")
+	)
+	(wire
+		(pts
+			(xy 265.43 157.48)
+			(xy 267.97 157.48)
+		)
+		(uuid "7bd9112c-d7ba-4d28-8bfd-f6a5468dd4f7")
+	)
+	(wire
+		(pts
+			(xy 265.43 124.46)
+			(xy 267.97 124.46)
+		)
+		(uuid "ba0579c3-a97d-4fe7-9c23-40d28b473361")
 	)
 	(label "VBUS"
 		(at 68.58 124.46 0)
@@ -4692,6 +4698,28 @@
 			(justify left)
 		)
 		(uuid "2b797444-8b0c-4ee2-96bc-67dfdb812d29")
+	)
+	(global_label "SPI_CS2"
+		(shape output)
+		(at 267.97 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8d2d6419-5860-4735-a1ae-db151599f099")
+	)
+	(global_label "LED_OE"
+		(shape output)
+		(at 267.97 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1b460f80-b1fb-459f-9132-2826537701b0")
 	)
 	(hierarchical_label "SPI_MISO_MCU"
 		(shape input)

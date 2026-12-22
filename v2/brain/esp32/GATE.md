@@ -131,7 +131,7 @@ GPIO46 ── GATE_2 ── (same: R38 100k, U10, C26, R40 1k) ── J12 tip
 ## Pins
 
 After MIDI (GPIO17/18) the clean free GPIOs were 3, 21, 42, 47, 48, plus 43/44 (UART0,
-boot log) and 45/46 (strapping). 42 is kept for the push8 / led8 second latch and 47/48 for
+boot log) and 45/46 (strapping). 42 was kept for the LED latch (now `SPI_CS2`, `STEPS.md`) and 47/48 for
 the encoder, so:
 
 | Jack | Net | GPIO | Why this pin |
@@ -178,8 +178,8 @@ One new Extended part type (SN74LV1T34) = $3.07 per order.
 
 ## Board placement
 
-- **B.Cu (bottom)**, like everything on uone except the front panel (OLED window and the
-  push8 buttons, `BUTTONS.md`).
+- **B.Cu (bottom)**, like everything on uone except the front panel (OLED window, the
+  push8 buttons, `BUTTONS.md`, and the step rows, `STEPS.md`).
 - **Jack order on the top board edge**, from the USB side, matching the front labels:
   USB-C J5 (x = 178.68), audio J6 (165.68), MIDI IN J8 (153.68), MIDI OUT J9 (141.68),
   **CLOCK IN J10 (129.68), GATE OUT 1 J11 (117.68), GATE OUT 2 J12 (105.68)**. All at

@@ -20,7 +20,7 @@ No, so one UART goes to MIDI.
 
 | UART | Pins | Use |
 |---|---|---|
-| UART0 | GPIO43 (TX) / GPIO44 (RX) | Free. The ROM prints its boot log on GPIO43, so it is a bad pin for MIDI OUT. |
+| UART0 | GPIO43 (TX) / GPIO44 (RX) | Not used as a UART. The ROM prints its boot log on GPIO43, so it is a bad pin for MIDI OUT. GPIO44 drives `LED_OE` (`STEPS.md`). |
 | **UART1** | **GPIO17 (U1TXD) / GPIO18 (U1RXD)** | **MIDI.** These are UART1's IO-MUX pins: no GPIO matrix needed, no boot-time output. |
 | UART2 | any pins through the GPIO matrix | Free. |
 
@@ -129,8 +129,8 @@ JLCPCB Economic PCBA: 45 joints × $0.0016 = $0.07 per board. Two new Extended p
 
 ## Board placement
 
-- **B.Cu (bottom)**, like everything on uone except the front panel (OLED window and the
-  push8 buttons, `BUTTONS.md`).
+- **B.Cu (bottom)**, like everything on uone except the front panel (OLED window, the
+  push8 buttons, `BUTTONS.md`, and the step rows, `STEPS.md`).
 - **J8 (IN) and J9 (OUT):** on the **top board edge**: J8 x = 153.68, J9 x = 141.68
   (y = 34.5, rotation −90°), 12 mm apart. Jack order from the USB side: USB-C J5 (178.68),
   audio J6 (165.68), **MIDI IN J8 (153.68), MIDI OUT J9 (141.68)**, then the clock / gate

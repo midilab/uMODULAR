@@ -73,14 +73,14 @@ everything behind it. So protection is per connector, on both sides.
 | Every module | 0.5 A polyfuse on the **module's own** +3V3 tap (bus rail passes J2→J3 untouched) | a dead module cannot brown out the chain |
 | Every module | 100 Ω series R between the bus nets and the bridge pins | limits fault current into the PY32, keeps VOL in spec (220 Ω would put 0.6 V on the bus), pass-through stays direct |
 | Brain | 1.2 k pull-ups on SDA, SCL, IRQ per bus (only here) | bus bias, 100 pF–400 pF rise time |
-| Brain | ESD array per connector + 1 A polyfuse between the DevKitC 3V3 pin and `+3V3_BUS` | protects the LDO and the ESP32 pins |
+| Brain | ESD array per connector + 1 A polyfuse between the on-board 3.3 V LDO and `+3V3_BUS` | protects the LDO and the ESP32 pins |
 | Brain | no series R | the master drives the bus directly; a series R would eat VOL margin |
 
 Adding series R on the module tap (not the through-path) is what makes this
 work: the next module still sees a direct, low-capacitance bus, while a short
 in this module or its cable is limited to the bridge's own pin current.
 
-Power budget: the DevKitC 3V3 pin (AMS1117, 1 A rated, thermally lower) feeds
+Power budget: the on-board 3.3 V LDO (AMS1117, 1 A rated, thermally lower) feeds
 the whole chain through the brain fuse. One `track_strip` is ~120 mA, so ~4–6
 strips are realistic before the rail needs its own supply. `+3V3` on the cable
 is a convenience rail, not a power distribution network.
@@ -271,8 +271,9 @@ jitter on `I2C-A`.
   `SPI_CS` split, 100 × 100 mm board generated, bus protection fitted,
   `PY32F003F18P6TU` swapped in). Next: route the board.
 - Brain I²C front end is done (`v2/brain/esp32/uone.kicad_sch`): two connectors,
-  1.2 k pull-ups, ESD arrays, 1 A bus fuse. The old SPI / `PUSH8` sheet is still
-  in that schematic and is obsolete under v2.
+  1.2 k pull-ups, ESD arrays, 1 A bus fuse. The brain's own
+  front panel stays on SPI, not I²C: 24 buttons and 16 LEDs on 74HC165 / 74HC595 chains
+  (`brain/esp32/BUTTONS.md`, `brain/esp32/STEPS.md`).
 - Reference "smart module" schematic (bridge + connector + protection block +
   one I/O block) before per-module boards — copy the block from `track_strip`.
 - Confirm 12→16-bit DAC footprint compatibility (`MCP4922` → `DAC8565`).

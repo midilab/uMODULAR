@@ -6,7 +6,8 @@ State: given — Source: user, 2026-12-19 (replace plug-in DevKitC-1 with embedd
   power/programming (native USB, no USB-UART bridge), 3V3 LDO, BOOT/RST buttons,
   power LED, WS2812B-2020 RGB status LED; microSD; two I²C module buses; front-panel
   buttons (PUSH8 sheet: 74HC165 + 8 Alps SKHMQLE010 — D-pad, DEC / INC, FUNCTION_1 / 2;
-  user request 2026-12-21, `BUTTONS.md`); 2.42" OLED (I²C B); stereo I²S audio DAC sub-sheet (`audio.kicad_sch`,
+  user request 2026-12-21, `BUTTONS.md`); two step rows of 8 buttons + 8 red LEDs
+  (`pushled8.kicad_sch` × 2; user request 2026-12-22, `STEPS.md`); 2.42" OLED (I²C B); stereo I²S audio DAC sub-sheet (`audio.kicad_sch`,
   PCM5100A, Plaits-derived; user request 2026-12-20); MIDI IN / OUT sub-sheet
   (`midi.kicad_sch`); Eurorack clock in + 2 gate outs sub-sheet (`gate.kicad_sch`;
   user request 2026-12-21).
@@ -64,11 +65,12 @@ State: decided — Source: architecture choice (pre-certified WROOM module)
 ## assembly
 State: given — Source: user (JLCPCB); front side added by user request 2026-12-21
 - JLCPCB SMT. Back (B.Cu): everything except the front panel. Front (F.Cu): the push8
-  buttons SW1–SW8 and, "for now" (user, 2026-12-21), the 74HC165 U2 with R5–R14 and C3.
+  buttons SW1–SW8 and, "for now" (user, 2026-12-21), the 74HC165 U2 with R5, R7, RN13, RN14 and C3;
+  the two step rows (SW11–SW26, D7–D22, U11–U14, RN1–RN8, R41, R42, R44, C27–C30; 2026-12-22).
 - THT headers/connectors hand-soldered or JLCPCB manual assembly.
 - Open (user decision): two populated sides need JLCPCB **Standard** PCBA (+$57.83 per
   order over Economic, fee page 2026-10-22), or Economic for the back and the front parts
-  hand-soldered (78 joints). See `BUTTONS.md`.
+  hand-soldered (78 joints for push8, 254 for the step rows). See `BUTTONS.md`.
 
 ## test
 State: decided — Source: architecture
@@ -95,7 +97,7 @@ State: decided — Source: architecture
 | Power LED | R | (3.3 − 2.0) / 1.3 mA | KT-0603R Vf ~2.0 V | 1 kΩ | 1 kΩ | ~1.3 mA |
 | DAC output RC | f−3dB | 1 / (2π·R·C) | Plaits R11/C33 2.2 kΩ, 1 nF | ≈ 72 kHz | 2.2 kΩ / 1 nF | above audio band |
 | U6 headroom | Vin − Vout | 5 − 3.3 | LD2981 dropout 375 mV @ 100 mA (JLCPCB/LCSC data) | 1.7 V | — | ample |
-| R6, R8–R14 (buttons) | Current when pressed | I = 3.3 V / 10 kΩ | Alps SKHM rating 50 mA, 12 V DC | 0.33 mA | 10 kΩ (v1 push8) | 150× below the rating |
+| RN13, RN14 (buttons) | Current when pressed | I = 3.3 V / 10 kΩ | Alps SKHM rating 50 mA, 12 V DC | 0.33 mA | 10 kΩ (v1 push8) | 150× below the rating |
 | U2 / R5 (push8) | Max SPI clock | TI SN74HC165 fclock(max) at 2 V and 4.5 V; RC = R5 · (pin + trace C ≈ 10 pF) | 5 MHz at 2 V, 25 MHz at 4.5 V (−40 to 85 °C); 2.2 kΩ | RC ≈ 22 ns | ≤ 4 MHz | below the 2 V limit; RC ≪ 125 ns half period |
 | R31–R33 (MIDI OUT RA) | Short-circuit dissipation | P = V² / R | Ring shorted to GND (any mono plug); 3.3 V, 33.3 Ω; CA-033 | 99 mA, 0.33 W | 3 × 100 Ω 1206 (0.25 W each) | 0.11 W each, 2.3× |
 | R27 / U7 (MIDI IN) | Loop current | I = (Vs − Vf − Vol) / (RA + 220 Ω + RC) | H11L1 LED Vf ≈ 1.2 V; CA-033 3.3 V sender (33 + 10 Ω) and classic 5 V sender (220 + 220 Ω) | 7.6 mA (3.3 V sender), 5.5 mA (5 V sender) | 220 Ω, as CA-033 | H11L1 IF(on) ≤ 1.6 mA: > 3× |
@@ -104,6 +106,7 @@ State: decided — Source: architecture
 | D6 (CLOCK IN) | Base voltage at −12 V in | without D6: −12 · R35 / (R34 + R35); with D6: −Vf | MMBT3904 VEBO 6 V | −6 V without (at the limit); −0.7 V with, 113 µA in D6 | 1N4148W | 8.6× below VEBO |
 | R39 / R40 (GATE OUT) | Clamp current when patched into ±12 V | I = (12 − 5 − 0.5) / 1 k and (12 − 0.5) / 1 k | SN74LV1T34 IOK ±20 mA (TI datasheet); Grids 1.0 k | 6.5 mA (+12 V), 11.5 mA (−12 V); 5 mA into a short | 1 kΩ | 1.7× at −12 V |
 | U9 / U10 (GATE OUT) | Input high level | VIH(min) at VCC 4.5–5.5 V vs GPIO VOH | SN74LV1T34: VIH 2.03 V; ESP32-S3 VOH ≥ 0.8 · 3.3 V = 2.64 V | 0.61 V margin | SN74LV1T34 | works at any VBUS 1.6–5.5 V |
+| RN3/4, RN7/8 (step LEDs) | LED current | I = (3.3 − Vf) / R | KT-0603R Vf 1.8–2.4 V | 0.9–1.5 mA, ≈ 1.4 mA typ.; 22 mA for all 16 | 1 kΩ | 13× below the 20 mA test current; ≈ 11 mA per 74HC595 |
 
 ## electrical checks
 | Block | Check | Inputs and sources | Result |
@@ -133,6 +136,10 @@ State: decided — Source: architecture
 | PCB | Update from schematic + placement, 2026-12-21 | live KiCad IPC, get_component_pads, run_drc (saved board) | 20 footprints added, all on F.Cu: D-pad SW1–SW4 around (107.5, 74.35), pitch 8 mm; SW5 / SW6 (103.5 / 111.5, 95); SW7 / SW8 (136.435 / 165.185, 95); U2 (124.5, 109) r180 with R / C columns at x = 118.6 / 130.4. DRC: 3 new errors `courtyards_overlap` J4 ↔ SW3 / SW7 / SW8 (J4's front courtyard covers the whole module; shrinking it awaits user approval), new silk warnings (0603 reference texts in the U2 cluster; one "REF**" text per switch from Konnect's legacy `fp_text`). No clearance or electrical errors from push8 |
 | Root sheet / PCB | Case-rail keep-out KO1, 2026-12-21: symbol `uMODULAR:CaseRail_KeepOut` placed on the root sheet, Update PCB (only KO1 added), KO1 centred at (142.94272, 84.49632), DRC with live sync | update_pcb_from_schematic, set_component_placements, run_drc | KO1 ↔ J4 courtyard overlaps (2: front and back), the expected OLED conflict; no overlap with U1 or J1 (gaps); 1 new parity warning, KO1 "Exclude from BOM" differs between footprint and symbol. No other new items |
 | Case rails | Fit check against the full current board, 2026-12-22 | `case/build_rails.py` + `case/uone_board.py` (kicad-cli 10.0.9 GLB, Blender 5.3.1 BVH) | No part touches a rail; closest: J4 OLED module 1.31 mm (right), J1 1.54 / U1 1.90 mm (left); J2 / J3 9.9 mm above the desk with 16 mm rails |
+| Step rows | New `pushled8.kicad_sch` × 2 (SO-16 shift registers), 2026-12-22: ERC on the root, orphans, overlaps, net check | run_erc, find_orphan_items, check_schematic_overlaps, kicad-cli netlist export | ERC 0 errors, 1 warning (`LED_CHAIN_2` one-pin net, the free chain end, accepted; the SPI_MOSI warning is gone); none / none; every row's BTN / LEDQ / LED nets and both chains as in `STEPS.md` |
+| PCB | Step rows placed, 2026-12-22 | live KiCad IPC, run_drc (live sync) | 51 footprints added on F.Cu, no existing part moved; no new courtyard, clearance or edge errors except U11 / U13 / U14 inside J4's front courtyard (18 J4 overlaps, was 15; the module is on the back); 12 U1 drill sizes as before |
+| PUSH8 sheet / PCB | Same arrangement as the step rows (user request), 2026-12-22: R6, R8–R14 replaced by arrays RN13 / RN14 (C29718); U2, C3, R5, R7 moved between SW7 and SW8 | run_erc, find_orphan_items, kicad-cli netlist export, run_drc (live sync) | ERC 0 errors, 1 warning (`LED_CHAIN_2`, accepted); every `BTN_*` net = switch pin 1 + array pin + U2 input; no clearance or edge errors; 12 J4 front-courtyard overlaps (was 18), 12 U1 drill sizes as before |
+| Case rails | Model rebuilt with the step rows and the new PUSH8 layout, 2026-12-22 | `case/build_rails.py` | All 152 footprints in the scene, none missing a 3D model; no part touches a rail; same closest parts (J4 1.31 mm, J1 1.54 mm, U1 1.90 mm); rail STLs unchanged |
 
 ## sheet plans
 | Sheet | Page size | Block | Members | Nets in | Nets out | Power | Flow position |
@@ -140,8 +147,9 @@ State: decided — Source: architecture
 | esp32s3.kicad_sch | A3 | MCU | WROOM-1, USB-C, USBLC6-2SC6, AMS1117, buttons, LEDs, passives | — | SD_*, SPI_MISO_MCU, VBUS (hier.); I2C_*, SPI_CS/CLOCK/MOSI, DAC_BCK/LRCK/DIN (global) | +3V3, GND (global) | USB → LDO → module left-to-right |
 | audio.kicad_sch | A4 | Audio DAC | PCM5100A, LD2981, FB1, 12 caps, 2 R | VBUS (hier.); DAC_BCK/LRCK/DIN (global) | AUDIO_OUT_L/R (hier.) | +3V3, GND (global); +3V3_A (local) | VBUS → LDO top-left; DAC centre; RC → outputs right |
 | midi.kicad_sch | A4 | MIDI IN / OUT | J8, J9 (PJ-313D), H11L1, 74LVC1G07, 1N4148W, 7 R, 3 C | MIDI_TX (global) | MIDI_RX (global) | +3V3, GND (global) | IN top: jack → R → opto → MIDI_RX right; OUT bottom: MIDI_TX left → buffer → R → jack right |
-| push8.kicad_sch | A4 | Front-panel buttons | 74HC165, 8 × SKHMQLE010, 9 × 10 k, 2.2 k, 100 nF | SPI_CS, SPI_CLOCK; sheet pin `SPI_MISO_OUT` = DS chain in (root net `SPI_MISO`, R7 pull-up) (hier.) | sheet pin `SPI_MISO` = Q7 via R5 (root net `SPI_MISO_MCU`, GPIO7) (hier.) | VCC = +3V3, GND (hier.) | Switch row top; 74HC165 left, pull-ups right on the D lines |
+| push8.kicad_sch | A4 | Front-panel buttons | 74HC165, 8 × SKHMQLE010, 2 × 4 × 10 k arrays, 10 k, 2.2 k, 100 nF | SPI_CS, SPI_CLOCK; sheet pin `SPI_MISO_OUT` = DS chain in (root net `SPI_MISO`, R7 pull-up) (hier.) | sheet pin `SPI_MISO` = Q7 via R5 (root net `SPI_MISO_MCU`, GPIO7) (hier.) | VCC = +3V3, GND (hier.) | Switch row top; 74HC165 left, pull-up arrays right |
 | gate.kicad_sch | A4 | Clock in / gate out | J10–J12 (PJ-313D), MMBT3904, 1N4148W, 2 × SN74LV1T34, 7 R, 2 C | VBUS (hier.); GATE_1, GATE_2 (global) | CLOCK_IN (global) | +3V3, GND (global) | CLOCK IN top: jack left → R → NPN → CLOCK_IN right; GATE OUT 1 / 2 below: GATE_x left → buffer → R → jack right |
+| pushled8.kicad_sch (× 2) | A4 | Step row | 74HC165D, 74HC595D, 8 × SKHMQLE010, 8 × KT-0603R, 4 arrays, 10 k, 2 × 100 nF | BTN_CHAIN_IN, LED_CHAIN_IN (hier.); SPI_CLOCK, SPI_CS, SPI_CS2, LED_OE (global) | BTN_CHAIN_OUT, LED_CHAIN_OUT (hier.) | +3V3, GND (global) | Switches and LEDs top; 74HC165 left, 74HC595 right |
 
 ## board decisions
 

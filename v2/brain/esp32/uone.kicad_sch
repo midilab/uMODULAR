@@ -3710,6 +3710,146 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(no_connect
 		(at 327.66 170.18)
@@ -4140,6 +4280,76 @@
 		)
 		(uuid "14b474ff-aaf2-4676-9c61-b3e0063747fa")
 	)
+	(wire
+		(pts
+			(xy 254 118.11)
+			(xy 248.92 118.11)
+		)
+		(uuid "f47beb58-f8e7-490d-928f-045ed5a5ec95")
+	)
+	(wire
+		(pts
+			(xy 254 120.65)
+			(xy 248.92 120.65)
+		)
+		(uuid "99b48bf8-1818-42a1-9f49-6abea084ecb5")
+	)
+	(wire
+		(pts
+			(xy 254 123.19)
+			(xy 248.92 123.19)
+		)
+		(uuid "875418fc-db93-4909-a2ed-5bc4f537f20d")
+	)
+	(wire
+		(pts
+			(xy 254 125.73)
+			(xy 248.92 125.73)
+		)
+		(uuid "84ddcc0f-1624-44a8-9d27-1f72fad4e25a")
+	)
+	(wire
+		(pts
+			(xy 254 135.89)
+			(xy 248.92 135.89)
+		)
+		(uuid "4ed5941f-0aee-4a12-b61a-f09800bc2516")
+	)
+	(wire
+		(pts
+			(xy 254 138.43)
+			(xy 248.92 138.43)
+		)
+		(uuid "b763c86d-b562-44f3-9cc2-cc9e105aef6b")
+	)
+	(wire
+		(pts
+			(xy 254 140.97)
+			(xy 248.92 140.97)
+		)
+		(uuid "8f81a22e-2350-4fe2-b799-2f1e37e2d7ed")
+	)
+	(wire
+		(pts
+			(xy 254 143.51)
+			(xy 248.92 143.51)
+		)
+		(uuid "d3cf4ff2-9d62-41db-b0eb-24757f5228ae")
+	)
+	(wire
+		(pts
+			(xy 317.5 120.65)
+			(xy 317.5 118.11)
+		)
+		(uuid "a2a652af-b773-4182-b61f-9a5f38f2b592")
+	)
+	(wire
+		(pts
+			(xy 317.5 128.27)
+			(xy 317.5 130.81)
+		)
+		(uuid "afbc2436-937b-48a4-af9d-d31b8c4ff7f6")
+	)
 	(text "External bus (global labels): SPI_CLOCK, SPI_CS, SPI_MOSI out; SPI_MISO in from the last track_strip."
 		(at 20 75 0)
 		(effects
@@ -4421,6 +4631,76 @@
 		)
 		(uuid "5e5c9751-32a8-4e11-abd9-55162609de49")
 	)
+	(label "BTN_CHAIN_1"
+		(at 229.87 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1395db5f-022f-40b0-ab8e-bcf8d5d70c4e")
+	)
+	(label "BTN_CHAIN_2"
+		(at 248.92 118.11 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0efd3ca0-81d6-4db6-8af5-d381c1b53818")
+	)
+	(label "BTN_CHAIN_1"
+		(at 248.92 120.65 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b98a7d17-ac1f-4616-acee-a49e9f9f2676")
+	)
+	(label "LED_CHAIN_1"
+		(at 248.92 125.73 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7e241ef0-ff9a-40ae-88bc-3c28a64780bf")
+	)
+	(label "BTN_CHAIN_2"
+		(at 248.92 138.43 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "891587f9-8084-40f0-a1dc-f8af12e1fb35")
+	)
+	(label "LED_CHAIN_1"
+		(at 248.92 140.97 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a0bf8799-2525-4372-9165-26790a96e566")
+	)
+	(label "LED_CHAIN_2"
+		(at 248.92 143.51 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ab18a3b0-2d79-4a09-a6d5-233d59bf82c6")
+	)
 	(global_label "+3V3"
 		(shape input)
 		(at 327.66 177.8 180)
@@ -4596,17 +4876,6 @@
 			(justify right)
 		)
 		(uuid "f38651fa-ec8a-4c7f-ad82-683198240091")
-	)
-	(global_label "SPI_MISO"
-		(shape input)
-		(at 229.87 45.72 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "de956e7e-af8c-4519-8dfa-b1db47a9b661")
 	)
 	(global_label "GND"
 		(shape input)
@@ -5048,6 +5317,50 @@
 		)
 		(uuid "9bb7bd33-5b1b-4e33-a45e-19152f00df96")
 	)
+	(global_label "SPI_MOSI"
+		(shape input)
+		(at 248.92 123.19 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "981e1129-42e8-4142-9bb2-81d3d0e57cc6")
+	)
+	(global_label "+3V3"
+		(shape input)
+		(at 317.5 118.11 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0d334639-0794-42c9-9442-2b3965e71405")
+	)
+	(global_label "LED_OE"
+		(shape input)
+		(at 317.5 130.81 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7bfeb599-e66e-4c0a-ac57-b9c2f3c030e7")
+	)
+	(global_label "SPI_MISO"
+		(shape input)
+		(at 248.92 135.89 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b315f91f-beae-4fd9-a1a1-c0b3ecf87760")
+	)
 	(sheet
 		(at 234.95 30.48)
 		(size 95 75)
@@ -5342,6 +5655,130 @@
 			(project "uone"
 				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
 					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 254 115.57)
+		(size 50.8 12.7)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "504bd632-d884-4ed4-b4ed-98f311a99eb0")
+		(property "Sheetname" "PUSHLED8_ROW1"
+			(at 254 114.935 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "pushled8.kicad_sch"
+			(at 254 128.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "BTN_CHAIN_IN" input
+			(at 254 118.11 180)
+			(uuid "34c7806b-567c-4f3d-aac0-d95b47212b22")
+		)
+		(pin "BTN_CHAIN_OUT" output
+			(at 254 120.65 180)
+			(uuid "3cd13e57-2a32-42de-b6ce-a768136828ee")
+		)
+		(pin "LED_CHAIN_IN" input
+			(at 254 123.19 180)
+			(uuid "1664470d-7f02-48fe-a26e-ae99c16dbad2")
+		)
+		(pin "LED_CHAIN_OUT" output
+			(at 254 125.73 180)
+			(uuid "5c8e5a87-79e4-49c3-965f-ef3e1d897ac1")
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 254 133.35)
+		(size 50.8 12.7)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "6f2305fe-15d3-4ec4-a35e-ba7eb55dfe8b")
+		(property "Sheetname" "PUSHLED8_ROW2"
+			(at 254 132.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "pushled8.kicad_sch"
+			(at 254 146.685 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "BTN_CHAIN_IN" input
+			(at 254 135.89 180)
+			(uuid "fe86b43e-fb50-4daf-876e-0ecce6728c34")
+		)
+		(pin "BTN_CHAIN_OUT" output
+			(at 254 138.43 180)
+			(uuid "d1d86989-6256-4043-b76b-92aa9138badd")
+		)
+		(pin "LED_CHAIN_IN" input
+			(at 254 140.97 180)
+			(uuid "49af602b-9bb7-4513-90f3-ec66e1e13986")
+		)
+		(pin "LED_CHAIN_OUT" output
+			(at 254 143.51 180)
+			(uuid "c45a24d3-2bbd-4ada-92bd-e1faa589a498")
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(page "8")
 				)
 			)
 		)
@@ -6711,6 +7148,93 @@
 			(project "uone"
 				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
 					(reference "KO1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 317.5 124.46 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d888a5b8-5220-4a90-80a8-d2d5d64cf007")
+		(property "Reference" "R44"
+			(at 319.532 124.46 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 317.5 124.46 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 317.5 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 317.5 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 317.5 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 317.5 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 317.5 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 317.5 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "R44")
 					(unit 1)
 				)
 			)

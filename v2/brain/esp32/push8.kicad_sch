@@ -1150,24 +1150,400 @@
 			)
 			(embedded_fonts no)
 		)
-	)
-	(junction
-		(at 209.55 106.68)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1ad5a60e-c7fa-41a8-a3ec-3d2dccd43ed4")
-	)
-	(junction
-		(at 209.55 111.76)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1fe4cb10-e2e5-413a-a444-3be61fbe706a")
-	)
-	(junction
-		(at 209.55 114.3)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3fbebeb9-6c0d-4504-87f5-d82fcdd1245e")
+		(symbol "Device:R_Pack04"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "RN"
+				(at -7.62 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R_Pack04"
+				(at 5.08 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 6.985 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "4 resistor network, parallel topology"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R network parallel topology isolated"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "DIP* SOIC* R*Array*Concave* R*Array*Convex* MSOP*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_Pack04_0_1"
+				(rectangle
+					(start -6.35 -2.413)
+					(end 3.81 2.413)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -5.715 1.905)
+					(end -4.445 -1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 1.905)
+						(xy -5.08 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 -2.54)
+						(xy -5.08 -1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -3.175 1.905)
+					(end -1.905 -1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 1.905)
+						(xy -2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -2.54)
+						(xy -2.54 -1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.635 1.905)
+					(end 0.635 -1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.905)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54)
+						(xy 0 -1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 1.905 1.905)
+					(end 3.175 -1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 1.905)
+						(xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54)
+						(xy 2.54 -1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_Pack04_1_1"
+				(pin passive line
+					(at -5.08 -5.08 90)
+					(length 2.54)
+					(name "R1.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -5.08 90)
+					(length 2.54)
+					(name "R2.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "R3.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "R4.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "R4.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 5.08 270)
+					(length 2.54)
+					(name "R3.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 5.08 270)
+					(length 2.54)
+					(name "R2.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 270)
+					(length 2.54)
+					(name "R1.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(junction
 		(at 104.14 128.27)
@@ -1181,29 +1557,9 @@
 		(color 0 0 0 0)
 		(uuid "ad237654-9752-45c3-8575-96b666aa4230")
 	)
-	(junction
-		(at 209.55 109.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c626a658-e4a6-482a-9ba0-3bf78ec816ee")
-	)
-	(junction
-		(at 209.55 101.6)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cb38110d-bf6b-4443-a3d0-6b4992e08311")
-	)
-	(junction
-		(at 209.55 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d1cf8edb-c328-4d25-9654-23ac3f32ef0a")
-	)
-	(junction
-		(at 209.55 104.14)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f43f1525-88e7-4ff2-b4f1-93eaf7216ab2")
+	(no_connect
+		(at 91.44 114.3)
+		(uuid "ee9a5e61-aa15-4f2f-936b-d867f47ec714")
 	)
 	(wire
 		(pts
@@ -1218,17 +1574,6 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 114.3)
-			(xy 209.55 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0604fbd3-9313-4e0f-a216-00d10e7e2fcb")
-	)
-	(wire
-		(pts
 			(xy 123.19 91.44)
 			(xy 116.84 91.44)
 		)
@@ -1237,50 +1582,6 @@
 			(type default)
 		)
 		(uuid "09528e64-132e-4809-9c9a-a384ebc01519")
-	)
-	(wire
-		(pts
-			(xy 161.29 104.14)
-			(xy 173.99 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0c3d90c1-488d-497f-9b5f-63911b3e6fd3")
-	)
-	(wire
-		(pts
-			(xy 171.45 99.06)
-			(xy 189.23 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1e1313ba-c09a-484f-b844-fe8aac3ff993")
-	)
-	(wire
-		(pts
-			(xy 116.84 106.68)
-			(xy 156.21 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "28ff44a5-f3f2-4630-8cda-155f30903f9d")
-	)
-	(wire
-		(pts
-			(xy 209.55 111.76)
-			(xy 209.55 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "330e2c53-e493-4e94-a3f4-355216113018")
 	)
 	(wire
 		(pts
@@ -1295,61 +1596,6 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 111.76)
-			(xy 151.13 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "39a2865a-a6b5-4615-9886-7d0253d47930")
-	)
-	(wire
-		(pts
-			(xy 209.55 96.52)
-			(xy 204.47 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4230d717-e5f7-40b5-9b54-855690e87e4d")
-	)
-	(wire
-		(pts
-			(xy 176.53 96.52)
-			(xy 196.85 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4a4fa91d-1acb-408f-987c-bf96d7534e1d")
-	)
-	(wire
-		(pts
-			(xy 196.85 99.06)
-			(xy 209.55 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5a5ac4d1-c676-4230-929f-37b8e6800523")
-	)
-	(wire
-		(pts
-			(xy 173.99 106.68)
-			(xy 209.55 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b4e61f9-618e-4352-a27e-a847317ae39c")
-	)
-	(wire
-		(pts
 			(xy 116.84 116.84)
 			(xy 119.38 116.84)
 		)
@@ -1361,28 +1607,6 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 101.6)
-			(xy 209.55 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "605db9eb-efe5-4b0c-9d31-3d90d29461bf")
-	)
-	(wire
-		(pts
-			(xy 189.23 101.6)
-			(xy 209.55 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "61a72f65-27c3-4651-a8ec-8aa5310caa04")
-	)
-	(wire
-		(pts
 			(xy 116.84 83.82)
 			(xy 123.19 83.82)
 		)
@@ -1391,50 +1615,6 @@
 			(type default)
 		)
 		(uuid "71798137-a47e-47a4-bc11-d1eb416a91f2")
-	)
-	(wire
-		(pts
-			(xy 158.75 111.76)
-			(xy 209.55 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "74a73d54-bc45-409a-9065-f8be98996c3b")
-	)
-	(wire
-		(pts
-			(xy 116.84 96.52)
-			(xy 176.53 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "816e5fd2-3041-4f19-a3e9-5477e5bd5a1a")
-	)
-	(wire
-		(pts
-			(xy 116.84 104.14)
-			(xy 161.29 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8296970e-16ed-4549-aaae-0cbd1abc3483")
-	)
-	(wire
-		(pts
-			(xy 116.84 99.06)
-			(xy 171.45 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "84f8b1ca-f1bc-46a8-8916-a19b6344766d")
 	)
 	(wire
 		(pts
@@ -1460,50 +1640,6 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 111.76)
-			(xy 146.05 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8cd30158-a8a7-40ae-9bfc-fb4ac109f9fb")
-	)
-	(wire
-		(pts
-			(xy 209.55 121.92)
-			(xy 209.55 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8de194a7-257e-4601-8150-7fb3380b624a")
-	)
-	(wire
-		(pts
-			(xy 156.21 106.68)
-			(xy 166.37 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "94f00717-e15c-439e-9f24-c50c4ddb7a23")
-	)
-	(wire
-		(pts
-			(xy 209.55 114.3)
-			(xy 209.55 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a40ddf37-4534-4c4d-aa37-95107eec995d")
-	)
-	(wire
-		(pts
 			(xy 119.38 116.84)
 			(xy 123.19 116.84)
 		)
@@ -1512,50 +1648,6 @@
 			(type default)
 		)
 		(uuid "a4db2261-1907-4bed-bbea-46556a570d16")
-	)
-	(wire
-		(pts
-			(xy 116.84 101.6)
-			(xy 166.37 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a58d9139-6095-417f-b7db-95a653c426d4")
-	)
-	(wire
-		(pts
-			(xy 181.61 104.14)
-			(xy 209.55 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a79f89a7-a0c3-4b3c-b973-db8516b4d88f")
-	)
-	(wire
-		(pts
-			(xy 209.55 99.06)
-			(xy 209.55 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a91c5c01-ae05-4cb4-9ffd-277b604f98a1")
-	)
-	(wire
-		(pts
-			(xy 151.13 109.22)
-			(xy 158.75 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aaf18b25-f03d-4f35-9c16-9853a0e7fb66")
 	)
 	(wire
 		(pts
@@ -1570,17 +1662,6 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 114.3)
-			(xy 140.97 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b09d6cd7-1390-46bc-9636-70fde443bfac")
-	)
-	(wire
-		(pts
 			(xy 119.38 128.27)
 			(xy 119.38 133.35)
 		)
@@ -1589,39 +1670,6 @@
 			(type default)
 		)
 		(uuid "b282be2d-5098-46e4-84d2-74f154f23cd5")
-	)
-	(wire
-		(pts
-			(xy 209.55 104.14)
-			(xy 209.55 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ba821dee-a549-4757-950c-65ee7b13eb99")
-	)
-	(wire
-		(pts
-			(xy 116.84 109.22)
-			(xy 151.13 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c23c51dd-222b-4cf6-afa2-481963440035")
-	)
-	(wire
-		(pts
-			(xy 140.97 114.3)
-			(xy 143.51 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c6d6d76c-50ca-45bb-9f53-aec21a095704")
 	)
 	(wire
 		(pts
@@ -1636,39 +1684,6 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 101.6)
-			(xy 181.61 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d4a27332-e793-46c3-804f-cb28f3f88ecf")
-	)
-	(wire
-		(pts
-			(xy 209.55 106.68)
-			(xy 209.55 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dc2d7482-6085-4d33-b71b-26d596e05f7a")
-	)
-	(wire
-		(pts
-			(xy 209.55 109.22)
-			(xy 209.55 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eee67328-73fc-4e57-bb08-db777ed13c0d")
-	)
-	(wire
-		(pts
 			(xy 119.38 120.65)
 			(xy 119.38 116.84)
 		)
@@ -1677,17 +1692,6 @@
 			(type default)
 		)
 		(uuid "f83abcc5-c1f7-4dbe-ae7a-02b6a386c208")
-	)
-	(wire
-		(pts
-			(xy 166.37 109.22)
-			(xy 209.55 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb875a3d-078a-424c-98ad-84c2fec5bc3d")
 	)
 	(wire
 		(pts
@@ -1857,6 +1861,174 @@
 		)
 		(uuid "4a58eabc-e8c0-4b09-ab7f-7b1c4fb19ce0")
 	)
+	(wire
+		(pts
+			(xy 116.84 96.52)
+			(xy 127 96.52)
+		)
+		(uuid "1d62a121-3e73-4b69-a3b0-c71da10e80b4")
+	)
+	(wire
+		(pts
+			(xy 116.84 99.06)
+			(xy 127 99.06)
+		)
+		(uuid "61f2a3be-e7d8-4d8f-8ce2-1ac0c2912e86")
+	)
+	(wire
+		(pts
+			(xy 116.84 101.6)
+			(xy 127 101.6)
+		)
+		(uuid "c918ec47-b798-4066-a6c6-8fc9bc8e1de9")
+	)
+	(wire
+		(pts
+			(xy 116.84 104.14)
+			(xy 127 104.14)
+		)
+		(uuid "bd231274-e3aa-404e-ab63-d15bab3059d2")
+	)
+	(wire
+		(pts
+			(xy 116.84 106.68)
+			(xy 127 106.68)
+		)
+		(uuid "ff6b9ca8-92fd-4c7c-9f7b-5687c184694e")
+	)
+	(wire
+		(pts
+			(xy 116.84 109.22)
+			(xy 127 109.22)
+		)
+		(uuid "42c0dce3-b97b-4362-b672-a902ab4404a5")
+	)
+	(wire
+		(pts
+			(xy 116.84 111.76)
+			(xy 127 111.76)
+		)
+		(uuid "95d9a7ea-9eab-4bbf-937d-6999f073cc66")
+	)
+	(wire
+		(pts
+			(xy 116.84 114.3)
+			(xy 127 114.3)
+		)
+		(uuid "9c4e6630-db5f-45c4-af00-f5c5e6859038")
+	)
+	(wire
+		(pts
+			(xy 185.42 116.84)
+			(xy 187.96 116.84)
+		)
+		(uuid "a43a5d70-0ba4-4b40-8ca4-46b41aa577fd")
+	)
+	(wire
+		(pts
+			(xy 185.42 114.3)
+			(xy 187.96 114.3)
+		)
+		(uuid "ea429c4d-f8f3-4f9b-9957-3eb50c5b145a")
+	)
+	(wire
+		(pts
+			(xy 185.42 111.76)
+			(xy 187.96 111.76)
+		)
+		(uuid "509aaefd-b615-4139-a6d6-0ec886d08a0d")
+	)
+	(wire
+		(pts
+			(xy 185.42 109.22)
+			(xy 187.96 109.22)
+		)
+		(uuid "c4a90641-a969-4b7c-9478-32a38f00f427")
+	)
+	(wire
+		(pts
+			(xy 175.26 88.9)
+			(xy 172.72 88.9)
+		)
+		(uuid "d96690e1-58ab-43e6-b8f7-5194ddecad89")
+	)
+	(wire
+		(pts
+			(xy 175.26 91.44)
+			(xy 172.72 91.44)
+		)
+		(uuid "1e288ad4-0dba-4e06-a00d-0757abaf1eee")
+	)
+	(wire
+		(pts
+			(xy 175.26 93.98)
+			(xy 172.72 93.98)
+		)
+		(uuid "ab9a7112-444e-4dc3-8023-659a1e88083f")
+	)
+	(wire
+		(pts
+			(xy 175.26 96.52)
+			(xy 172.72 96.52)
+		)
+		(uuid "b1211cd6-1f0f-4565-bb97-eef780c3b9e5")
+	)
+	(wire
+		(pts
+			(xy 175.26 116.84)
+			(xy 172.72 116.84)
+		)
+		(uuid "835b03f3-3a86-46e2-9559-565a03d5ccc3")
+	)
+	(wire
+		(pts
+			(xy 175.26 114.3)
+			(xy 172.72 114.3)
+		)
+		(uuid "224b1393-9cbc-4117-8ba6-c13953597cb0")
+	)
+	(wire
+		(pts
+			(xy 175.26 111.76)
+			(xy 172.72 111.76)
+		)
+		(uuid "b3e6c04c-ec48-4c31-917f-ea80d5b3a0f1")
+	)
+	(wire
+		(pts
+			(xy 175.26 109.22)
+			(xy 172.72 109.22)
+		)
+		(uuid "2434df83-7bfb-458c-812f-8eb814f27366")
+	)
+	(wire
+		(pts
+			(xy 185.42 88.9)
+			(xy 187.96 88.9)
+		)
+		(uuid "263bc090-7c07-4640-b70b-906cb43b3ef6")
+	)
+	(wire
+		(pts
+			(xy 185.42 91.44)
+			(xy 187.96 91.44)
+		)
+		(uuid "7755864b-5829-4a10-95d1-d51f194e5495")
+	)
+	(wire
+		(pts
+			(xy 185.42 93.98)
+			(xy 187.96 93.98)
+		)
+		(uuid "286ec71e-0f97-40b8-a6fd-270402c98e51")
+	)
+	(wire
+		(pts
+			(xy 185.42 96.52)
+			(xy 187.96 96.52)
+		)
+		(uuid "1b8ecc76-d680-46ea-8fac-7e966f79b40a")
+	)
 	(label "BTN_UP"
 		(at 137.16 63.5 0)
 		(effects
@@ -2017,6 +2189,86 @@
 		)
 		(uuid "4f3b097d-93a6-476a-a663-bfe3f2070ce5")
 	)
+	(label "BTN_UP"
+		(at 172.72 116.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d46f6a04-468c-4695-bbf1-fb2707999135")
+	)
+	(label "BTN_DOWN"
+		(at 172.72 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b1dcd198-5348-438c-b8b1-73c4ab2d7b15")
+	)
+	(label "BTN_RIGHT"
+		(at 172.72 111.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4971a038-c4a2-45ad-92d3-df42f7f2aafd")
+	)
+	(label "BTN_LEFT"
+		(at 172.72 109.22 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1ef6e72d-b4c8-4e14-a422-12b034be0169")
+	)
+	(label "BTN_DEC"
+		(at 187.96 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "88ba8668-2af1-40bf-9ac0-0a0b277baf98")
+	)
+	(label "BTN_INC"
+		(at 187.96 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "10018922-34dc-4e17-bd84-c5bf8d86ef73")
+	)
+	(label "BTN_FUNCTION_1"
+		(at 187.96 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a66020ea-c88f-40ac-8bde-a81a87177d70")
+	)
+	(label "BTN_FUNCTION_2"
+		(at 187.96 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fb87656f-2e2b-4206-9152-621d10b43150")
+	)
 	(hierarchical_label "SPI_CLOCK"
 		(shape input)
 		(at 123.19 86.36 0)
@@ -2038,17 +2290,6 @@
 			(justify right)
 		)
 		(uuid "2982a78e-ddb9-43d1-a760-8c83ea1edb17")
-	)
-	(hierarchical_label "VCC"
-		(shape input)
-		(at 209.55 121.92 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "320451d8-f437-470a-af2e-0402aa1affa8")
 	)
 	(hierarchical_label "GND"
 		(shape input)
@@ -2303,15 +2544,99 @@
 		)
 		(uuid "4900eb68-f1e5-49d8-b107-e755191912f0")
 	)
+	(hierarchical_label "VCC"
+		(shape input)
+		(at 187.96 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5d2174a6-678c-4336-9f27-d16d68a7ed6f")
+	)
+	(hierarchical_label "VCC"
+		(shape input)
+		(at 187.96 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "83ea4ab9-142a-4896-bb95-a83a7b2c2b18")
+	)
+	(hierarchical_label "VCC"
+		(shape input)
+		(at 187.96 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2830f7c1-35c6-45ef-b941-dbe1590d81c4")
+	)
+	(hierarchical_label "VCC"
+		(shape input)
+		(at 187.96 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5775a984-c259-47a5-b950-c7d61cf85581")
+	)
+	(hierarchical_label "VCC"
+		(shape input)
+		(at 172.72 88.9 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "38a7baba-095c-4816-94c3-3b215b381bb0")
+	)
+	(hierarchical_label "VCC"
+		(shape input)
+		(at 172.72 91.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2abf4085-7c3b-4c2a-b80d-5f51b2c055e9")
+	)
+	(hierarchical_label "VCC"
+		(shape input)
+		(at 172.72 93.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bf70dfdf-5c8d-4f17-afcc-89afc56b1824")
+	)
+	(hierarchical_label "VCC"
+		(shape input)
+		(at 172.72 96.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "47ee01f0-09e7-47b1-80cc-80b2ba9e5e7f")
+	)
 	
-  (no_connect
-    (at 91.44 114.3)
-    (uuid "ee9a5e61-aa15-4f2f-936b-d867f47ec714")
-  )
-  (text "uone front-panel buttons (BUTTONS.md): 8x Alps SKHMQLE010 (Pocket Operator SKHM family, 1.57 N, 300k cycles) on F.Cu.\n74HC165 D0..D7 = UP, DOWN, RIGHT, LEFT, DEC, INC, FUNCTION_1, FUNCTION_2. Pressed = 0 (10k pull-ups to VCC = +3V3).\nPL = SPI_CS (GPIO4, latch: low loads, high shifts), CP = SPI_CLOCK (GPIO5), Q7 -> 2.2k -> SPI_MISO (GPIO7). CE tied low.\nQ7 shows D7 first: an MSB-first byte reads bit7 = FUNCTION_2 ... bit0 = UP. DS (chain in) pulled up, not used.\nSH = the switch's metal-frame ground terminal (Alps pin 5), tied to GND for ESD."
-    (at 25.4 25.4 0)
-    (effects (font (size 1.27 1.27)) (justify left top))
-    (uuid "c53d059c-99c2-4073-bf13-4a059c6c5f64")
+  (text "uone front-panel buttons (BUTTONS.md): 8x Alps SKHMQLE010 (Pocket Operator SKHM family, 1.57 N, 300k cycles) on F.Cu.\n74HC165 D0..D7 = UP, DOWN, RIGHT, LEFT, DEC, INC, FUNCTION_1, FUNCTION_2. Pressed = 0 (10k arrays RN13 / RN14 to VCC = +3V3).\nPL = SPI_CS (GPIO4, latch: low loads, high shifts), CP = SPI_CLOCK (GPIO5), Q7 -> 2.2k -> SPI_MISO (GPIO7). CE tied low.\nQ7 shows D7 first: an MSB-first byte reads bit7 = FUNCTION_2 ... bit0 = UP. DS takes the button chain of the step rows (STEPS.md).\nSH = the switch's metal-frame ground terminal (Alps pin 5), tied to GND for ESD."
+    (at 25.4 35.56 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "aa385ab5-1191-4e3c-8279-e22c817159c5")
   )(symbol
 		(lib_id "74xx:74HC165")
 		(at 104.14 101.6 180)
@@ -2363,15 +2688,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "U2")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C5613"
 			(at 104.14 101.6 0)
 			(hide yes)
@@ -2398,7 +2714,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 96.52 128.27 90)
@@ -2452,15 +2777,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "C3")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C14663"
 			(at 96.52 128.27 0)
 			(hide yes)
@@ -2487,7 +2803,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R_US")
 		(at 87.63 116.84 270)
@@ -2539,15 +2864,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "R5")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C4190"
 			(at 87.63 116.84 0)
 			(hide yes)
@@ -2574,7 +2890,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R_US")
 		(at 119.38 124.46 0)
@@ -2626,6 +2951,33 @@
 				)
 			)
 		)
+		(property "LCSC" "C25804"
+			(at 119.38 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 119.38 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 119.38 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(instances
 			(project "uone"
 				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
@@ -2634,730 +2986,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C25804"
-			(at 119.38 124.46 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 119.38 124.46 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 119.38 124.46 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
-	(symbol
-		(lib_id "Device:R_US")
-		(at 147.32 114.3 270)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "956946bc-8187-496e-9fa5-8d6e9d649bd5")
-		(property "Reference" "R8"
-			(at 147.32 116.84 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 147.32 111.76 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 147.32 114.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 147.32 114.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, US symbol"
-			(at 147.32 114.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "R8")
-					(unit 1)
-				)
-			)
-		)
-	
-		(property "LCSC" "C25804"
-			(at 147.32 114.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 147.32 114.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 147.32 114.3 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
-	(symbol
-		(lib_id "Device:R_US")
-		(at 154.94 111.76 270)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "ad42973f-1b31-46ec-9c8e-e2ff9f083651")
-		(property "Reference" "R9"
-			(at 154.94 114.3 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 154.94 109.22 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 154.94 111.76 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 111.76 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, US symbol"
-			(at 154.94 111.76 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "R9")
-					(unit 1)
-				)
-			)
-		)
-	
-		(property "LCSC" "C25804"
-			(at 154.94 111.76 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 154.94 111.76 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 154.94 111.76 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
-	(symbol
-		(lib_id "Device:R_US")
-		(at 162.56 109.22 270)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "132668b0-543a-4f92-a92a-a6f2e7645b9f")
-		(property "Reference" "R10"
-			(at 162.56 111.76 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 162.56 106.68 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 162.56 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 162.56 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, US symbol"
-			(at 162.56 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "R10")
-					(unit 1)
-				)
-			)
-		)
-	
-		(property "LCSC" "C25804"
-			(at 162.56 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 162.56 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 162.56 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
-	(symbol
-		(lib_id "Device:R_US")
-		(at 170.18 106.68 270)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "a5f52e41-f602-4f2f-b031-f811007a47a7")
-		(property "Reference" "R11"
-			(at 170.18 109.22 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 170.18 104.14 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 170.18 106.68 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 170.18 106.68 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, US symbol"
-			(at 170.18 106.68 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "R11")
-					(unit 1)
-				)
-			)
-		)
-	
-		(property "LCSC" "C25804"
-			(at 170.18 106.68 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 170.18 106.68 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 170.18 106.68 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
-	(symbol
-		(lib_id "Device:R_US")
-		(at 177.8 104.14 270)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "1143be80-d8e3-43a4-88a5-331ae24f3425")
-		(property "Reference" "R12"
-			(at 177.8 106.68 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 177.8 101.6 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 177.8 104.14 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 104.14 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, US symbol"
-			(at 177.8 104.14 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "R12")
-					(unit 1)
-				)
-			)
-		)
-	
-		(property "LCSC" "C25804"
-			(at 177.8 104.14 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 177.8 104.14 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 177.8 104.14 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
-	(symbol
-		(lib_id "Device:R_US")
-		(at 185.42 101.6 270)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "899283d9-ed67-4969-a326-392389c2957b")
-		(property "Reference" "R13"
-			(at 185.42 104.14 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 185.42 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 185.42 101.6 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 185.42 101.6 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, US symbol"
-			(at 185.42 101.6 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "R13")
-					(unit 1)
-				)
-			)
-		)
-	
-		(property "LCSC" "C25804"
-			(at 185.42 101.6 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 185.42 101.6 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 185.42 101.6 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
-	(symbol
-		(lib_id "Device:R_US")
-		(at 193.04 99.06 270)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "67ccc447-3538-4678-ac6c-3de7f8910fac")
-		(property "Reference" "R14"
-			(at 193.04 101.6 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 193.04 96.52 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 193.04 99.06 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 193.04 99.06 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, US symbol"
-			(at 193.04 99.06 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "R14")
-					(unit 1)
-				)
-			)
-		)
-	
-		(property "LCSC" "C25804"
-			(at 193.04 99.06 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 193.04 99.06 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 193.04 99.06 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
-	(symbol
-		(lib_id "Device:R_US")
-		(at 200.66 96.52 270)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "3771de3f-c9f1-44d6-9c08-e108efcbeb0b")
-		(property "Reference" "R6"
-			(at 200.66 99.06 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 200.66 93.98 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 200.66 96.52 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 96.52 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, US symbol"
-			(at 200.66 96.52 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "R6")
-					(unit 1)
-				)
-			)
-		)
-	
-		(property "LCSC" "C25804"
-			(at 200.66 96.52 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 200.66 96.52 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 200.66 96.52 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "Switch:SW_Push_Shielded")
 		(at 137.16 55.88 90)
@@ -3411,15 +3040,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "SW1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "Function" "UP (D0)"
 			(at 137.16 55.88 0)
 			(hide yes)
@@ -3455,7 +3075,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
+					(reference "SW1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Switch:SW_Push_Shielded")
 		(at 152.4 55.88 90)
@@ -3509,15 +3138,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "SW2")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "Function" "DOWN (D1)"
 			(at 152.4 55.88 0)
 			(hide yes)
@@ -3553,7 +3173,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
+					(reference "SW2")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Switch:SW_Push_Shielded")
 		(at 167.64 55.88 90)
@@ -3607,15 +3236,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "SW3")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "Function" "RIGHT (D2)"
 			(at 167.64 55.88 0)
 			(hide yes)
@@ -3651,7 +3271,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
+					(reference "SW3")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Switch:SW_Push_Shielded")
 		(at 182.88 55.88 90)
@@ -3705,15 +3334,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "SW4")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "Function" "LEFT (D3)"
 			(at 182.88 55.88 0)
 			(hide yes)
@@ -3749,7 +3369,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
+					(reference "SW4")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Switch:SW_Push_Shielded")
 		(at 198.12 55.88 90)
@@ -3803,15 +3432,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "SW5")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "Function" "DEC (D4)"
 			(at 198.12 55.88 0)
 			(hide yes)
@@ -3847,7 +3467,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
+					(reference "SW5")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Switch:SW_Push_Shielded")
 		(at 213.36 55.88 90)
@@ -3901,15 +3530,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "SW6")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "Function" "INC (D5)"
 			(at 213.36 55.88 0)
 			(hide yes)
@@ -3945,7 +3565,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
+					(reference "SW6")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Switch:SW_Push_Shielded")
 		(at 228.6 55.88 90)
@@ -3999,15 +3628,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "SW7")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "Function" "FUNCTION_1 (D6)"
 			(at 228.6 55.88 0)
 			(hide yes)
@@ -4043,7 +3663,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
+					(reference "SW7")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Switch:SW_Push_Shielded")
 		(at 243.84 55.88 90)
@@ -4097,15 +3726,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
-					(reference "SW8")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "Function" "FUNCTION_2 (D7)"
 			(at 243.84 55.88 0)
 			(hide yes)
@@ -4141,5 +3761,188 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
+					(reference "SW8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Pack04")
+		(at 180.34 111.76 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1a2a1a02-ad54-44f5-9223-c18df57b4abd")
+		(property "Reference" "RN13"
+			(at 180.34 119.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 180.34 106.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0603"
+			(at 180.34 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 180.34 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology"
+			(at 180.34 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C29718"
+			(at 180.34 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "4D03WGJ0103T5E"
+			(at 180.34 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 180.34 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
+					(reference "RN13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Pack04")
+		(at 180.34 91.44 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a5992f4b-0796-481c-83c4-3592833699df")
+		(property "Reference" "RN14"
+			(at 180.34 99.06 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 180.34 86.36 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0603"
+			(at 180.34 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 180.34 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "4 resistor network, parallel topology"
+			(at 180.34 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C29718"
+			(at 180.34 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "4D03WGJ0103T5E"
+			(at 180.34 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 180.34 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/6f1996af-2b48-4e73-8179-775962878de9"
+					(reference "RN14")
+					(unit 1)
+				)
+			)
+		)
+	)
 )

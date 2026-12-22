@@ -124,13 +124,12 @@ into the frame goes to ground, not into a `BTN_*` line.
 
 - **U2 Nexperia 74HC165D,653** (C5613, SO-16, JLCPCB "Preferred": no feeder fee, $0.096).
   Alternatives: 74HC165PW (C80696, TSSOP-16), SN74HC165DR (C61060).
-- Each input has a 10 kΩ pull-up to `+3V3` (R8–R14, R6); the button shorts it to GND. **Pressed
-  = 0.**
+- Each input has a 10 kΩ pull-up to `+3V3`, in two 4 × 10 kΩ arrays as on the step rows (RN13 =
+  D0–D3, RN14 = D4–D7, C29718); the button shorts it to GND. **Pressed = 0.**
 - No RC per button: debounce in firmware (scan every 1–5 ms, accept a change after 2–3 equal
   reads).
-- **CE** (pin 15) is tied to GND. **DS** (pin 10, chain in) goes to the root net `SPI_MISO`
-  with a 10 kΩ pull-up (R7): a second 74HC165 can chain in later; with nothing there, extra
-  bits read 1.
+- **CE** (pin 15) is tied to GND. **DS** (pin 10, chain in, 10 kΩ pull-up R7) takes the step
+  rows' button chain, root net `BTN_CHAIN_1` (`STEPS.md`).
 - **Q7** (pin 9) → R5 2.2 kΩ → `SPI_MISO_MCU`. /Q7 (pin 7) is not connected.
 - C3 100 nF on VCC.
 
@@ -154,14 +153,14 @@ into the frame goes to ground, not into a `BTN_*` line.
 | `SPI_MISO_MCU` | Q7 (pin 9) via R5 2.2 kΩ | 7 | 7 |
 
 - **The latch is a plain GPIO, not a hardware SPI chip select.** Pull PL low to load the
-  eight buttons, then high to shift. The future led8 (74HC595) gets its own latch, as on the
-  v1 ctrl16: `SPI_CS2`, planned on GPIO42.
+  eight buttons, then high to shift. The step LEDs (74HC595) have their own latch, as on the
+  v1 ctrl16: `SPI_CS2` on GPIO42.
 - **Read with SPI mode 0, MSB first.** After the load, Q7 already shows **D7**, so one byte
   reads bit 7 = FUNCTION_2 … bit 0 = UP. Invert it so pressed = 1.
 - **Clock ≤ 4 MHz.** That is below the 74HC165's guaranteed maximum even at a 2 V supply
   (TI: 5 MHz at 2 V, 25 MHz at 4.5 V, −40 to 85 °C), and 3.3 V sits between the two. R5
   with the pin capacitance (≈ 20 ns) costs nothing at that speed.
-- `SPI_MOSI` (GPIO6) is unused by push8. It is kept for the led8 data line.
+- `SPI_MOSI` (GPIO6) is unused by push8. It carries the step LED data (`STEPS.md`).
 
 ## Board placement
 
@@ -170,28 +169,29 @@ the panel face, and the switch stems are pressed directly, as on a PO.
 
 | Ref | Function | Position (mm) | Rotation |
 |---|---|---|---|
-| SW1 | UP | (107.5, 66.35) | 90° |
-| SW2 | DOWN | (107.5, 82.35) | 90° |
-| SW3 | RIGHT | (115.5, 74.35) | 90° |
-| SW4 | LEFT | (99.5, 74.35) | 90° |
-| SW5 | DEC | (103.5, 95.0) | 90° |
-| SW6 | INC | (111.5, 95.0) | 90° |
-| SW7 | FUNCTION_1 | (136.435, 95.0) | 90° |
-| SW8 | FUNCTION_2 | (165.185, 95.0) | 90° |
-| U2 | 74HC165 | (124.5, 109.0) | 180° |
+| SW1 | UP | (112.69, 66.35) | 90° |
+| SW2 | DOWN | (112.69, 82.35) | 90° |
+| SW3 | RIGHT | (120.69, 74.35) | 90° |
+| SW4 | LEFT | (104.69, 74.35) | 90° |
+| SW5 | DEC | (108.69, 95.0) | 90° |
+| SW6 | INC | (116.69, 95.0) | 90° |
+| SW7 | FUNCTION_1 | (141.625, 95.0) | 90° |
+| SW8 | FUNCTION_2 | (170.375, 95.0) | 90° |
+| U2 | 74HC165 | (156.0, 95.0) | 90° |
+| RN13 | Pull-ups D0–D3 | (149.0, 96.8) | 0° |
+| RN14 | Pull-ups D4–D7 | (163.0, 96.8) | 0° |
+| C3 | U2 decoupling | (149.0, 94.1) | 0° |
+| R7 | DS pull-up | (163.0, 94.1) | 0° |
+| R5 | Q7 series | (163.0, 92.5) | 0° |
 
-- **D-pad:** centred on y = 74.35, the window's vertical centre. In x it sits halfway between
-  the board edge (92.94) and the window (122.06). The pitch is 8 mm, a 1 mm courtyard gap
-  between neighbours.
+- **D-pad:** centred on y = 74.35, the window's vertical centre. The pitch is 8 mm, a 1 mm
+  courtyard gap between neighbours.
 - **DEC / INC** sit under the D-pad, centred on it. **FUNCTION_1 / FUNCTION_2** sit under the
-  window, at the centres of its left and right halves, so on-screen labels can sit right
-  above them. All four share one row, y = 95.0: the pads start 1.95 mm below the window edge
-  (y = 89.05).
-- **74HC165 cluster:** U2 sits below, between INC and FUNCTION_1, clear of U1's thermal vias.
-  - Left column (x = 118.6, facing D0–D3): R5, R7, R8–R11 and C3 at y = 103.6 … 114.4.
-  - Right column (x = 130.4, facing D4–D7): R6, R14, R13, R12 at y = 106.3 … 111.7.
-- The antenna keep-out (no copper at x < 99.08 for y > 89.25) is respected: SW5's nearest
-  pad is at x = 100.55.
+  window, so on-screen labels can sit right above them. All four share one row, y = 95.0: the
+  pads start 1.95 mm below the window edge (y = 89.05).
+- **74HC165 group:** centred between FUNCTION_1 and FUNCTION_2, in the same arrangement as the
+  step-row chips (`STEPS.md`): an array on each side of the chip, C3 at the VCC end, R7 and R5
+  at the DS / Q7 end.
 
 ## Assembly and cost
 
@@ -201,16 +201,17 @@ Parts per board:
 |---|---|---|---|
 | SKHMQLE010 (C139767) | 8 | $0.12 (50+: $0.08) | $0.96 (50+: $0.64) |
 | 74HC165D,653 (C5613) | 1 | $0.096 | $0.096 |
-| 10 kΩ 0603 (C25804) | 9 | $0.002 | $0.018 |
+| 4 × 10 kΩ array (C29718) | 2 | $0.007 | $0.014 |
+| 10 kΩ 0603 (C25804) | 1 | $0.002 | $0.002 |
 | 2.2 kΩ 0603 (C4190) | 1 | $0.002 | $0.002 |
 | 100 nF 0603 (C14663) | 1 | $0.004 | $0.004 |
 | **Total** | | | **≈ $1.08** (≈ $0.76 from 7 boards up) |
 
-- Joints: 8 × 5 + 16 + 11 × 2 = 78 → 78 × $0.0016 = $0.12 per board.
+- Joints: 8 × 5 + 16 + 2 × 8 + 3 × 2 = 78 → 78 × $0.0016 = $0.12 per board.
 - One new Extended part type (SKHMQLE010) = $3.07 feeder fee per order. The 74HC165 is
   "Preferred" and the passives are Basic.
 
-**The catch: these are the first parts on the front.** JLCPCB **Economic** PCBA places one
+**The catch: these parts and the step rows are on the front.** JLCPCB **Economic** PCBA places one
 side only (setup $8.18, stencil $1.53). Both sides need **Standard** PCBA (setup $51.12,
 stencil $16.42), so **+$57.83 per order** (JLCPCB fee page, 2026-10-22). The options:
 
@@ -220,8 +221,8 @@ stencil $16.42), so **+$57.83 per order** (JLCPCB fee page, 2026-10-22). The opt
 | 10 | 10 × $0.89 + $3.07 + $57.83 = $69.75 | ≈ $6.98 |
 | 50 | 50 × $0.89 + $3.07 + $57.83 = $105.15 | ≈ $2.10 |
 
-- **Or keep Economic** and hand-solder the front: 78 joints per board, including the
-  SOIC-16 and 0603s. Moving U2 and its passives to the back later would leave only the 40
+- **Or keep Economic** and hand-solder the front: 78 joints per board for these parts
+  and 254 for the step rows (`STEPS.md`), including SOIC-16s, arrays and 0603s. Moving U2 and its passives to the back later would leave only the 40
   gull-wing switch joints to do by hand. The back is tight there, though: U1's courtyard
   covers x 78–119, y 89–137.
 
@@ -291,20 +292,21 @@ The gain is free board area between buttons for routing and labels, and a tighte
 
 ## Open items
 
-- **J4 front courtyard (3 DRC errors).** The OLED footprint's courtyard covers the whole
-  module on **both** sides (x 115.31–186.31, y 52.5–101.5), so SW3, SW7 and SW8 overlap it.
+- **J4 front courtyard (12 DRC errors).** The OLED footprint's courtyard covers the whole
+  module on **both** sides (x 120.5–191.5, y 52.5–101.5), so SW3, SW7, SW8, the U2 group and the step rows' U11, U13,
+  U14 overlap it.
   On the front there is only the window and the 4-pin header, so nothing collides
   physically. The fix is to shrink J4's front courtyard to the window plus the header
-  (≈ x 121.56–180.06, y 54.2–89.55); it waits for approval.
+  (≈ x 126.75–185.25, y 54.2–89.55); it waits for approval.
 - **Stray "REF**" texts.** Footprints made by Konnect's `create_footprint` carry a legacy
   `fp_text reference "REF**"`, which KiCad 10 loads as a literal "REF**" silk text. It sits
-  next to each switch on the front silk, and on the back silk of the six PJ-313D jacks
+  next to each switch (SW1–SW8, SW11–SW26) on the front silk, and on the back silk of the six PJ-313D jacks
   (J6, J8–J12). Konnect has no tool to edit footprint text. Fix it in KiCad:
   1. In the Footprint Editor, delete the "REF**" text from the footprint.
-  2. On the board, delete the 14 "REF**" texts, or run Update Footprints from Library with
+  2. On the board, delete the 30 "REF**" texts, or run Update Footprints from Library with
      "remove text items not in library" ticked.
-- **Front silk of the U2 cluster.** The 0603 reference texts overlap in the 1.8 mm-pitch
-  columns (DRC warnings only). Hide them or move them before ordering: they print on the
+- **Front silk of the U2 cluster.** The reference texts of the arrays and 0603 parts overlap, here
+  and at the step-row chips (DRC warnings only). Hide them or move them before ordering: they print on the
   panel face.
 - **Routing:** not done.
 

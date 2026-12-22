@@ -85,7 +85,7 @@ the left **back** strip at the rail openings (local y −16…4 and 12…40). Th
 the OLED module on both faces (local y −32.5…17.5): J4's courtyard covers the module on both
 sides. The left front strip is full. Place nothing else in the gaps.
 
-**Fit check** (2026-12-22, all 107 footprints of the current board; runs on every build):
+**Fit check** (2026-12-22, all 152 footprints of the current board, step rows included; runs on every build):
 
 | Rail | Parts touching it | Closest parts |
 |---|---|---|
@@ -148,7 +148,7 @@ Run inside an open Blender (Text Editor or the Blender MCP), the script builds a
 
 ## Open items
 
-- **`REF**` texts:** SW1–SW8 (front) and J6, J8–J12 (back) each carry a stray `REF**` on the
+- **`REF**` texts:** SW1–SW8 and SW11–SW26 (front) and J6, J8–J12 (back) each carry a stray `REF**` on the
   silkscreen, left by the placement tool. Delete them in KiCad before ordering boards.
 - **KO1 Reference text:** KiCad gave the placed footprint a visible `KO1` on F.SilkS at
   the board centre. Today it falls inside the OLED window cut, so it would not print. Hide

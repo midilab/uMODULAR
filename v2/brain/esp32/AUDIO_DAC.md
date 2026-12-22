@@ -87,7 +87,8 @@ Prices are qty 1, from the JLCPCB catalog snapshot of 2026-12-19.
     its clocks from BCK in this 3-wire mode.
 - **Sheet wiring:** the pins come from the `ESP32-S3` sheet as global labels.
   - IO39 = BCK, IO40 = LRCK, IO41 = DIN.
-  - IO42 stays free for a future ADC's data line on the other I²S controller.
+  - IO42 was reserved for a future ADC's data line; it is now the step-LED latch
+    (`SPI_CS2`, `STEPS.md`). An ADC would use IO47 or IO48.
 - **Power-up:** XSMT is tied high, so the DAC un-mutes as soon as clocks are valid. If pops
   matter, a later revision can drive XSMT from a GPIO.
 
@@ -134,8 +135,8 @@ I²S goes through the GPIO matrix, so any of these work. Example: BCLK IO39, WS 
 DOUT IO41, DIN IO42, MCLK IO21. Codecs with I²C control can share **I²C-B** (or a
 local bus).
 
-**Now used by the chosen DAC:** IO39 (BCK), IO40 (LRCK) and IO41 (DIN). Still free:
-IO17, IO18, IO21, IO42, IO47 and IO48.
+**Now used by the chosen DAC:** IO39 (BCK), IO40 (LRCK) and IO41 (DIN). The other pins in
+that list have since been used, except IO47 and IO48 (`README.md` pin map).
 
 ## A. DAC only (stereo out): recommended for synth / sampler playback
 
