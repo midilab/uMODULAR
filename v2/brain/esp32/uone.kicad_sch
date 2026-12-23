@@ -3850,6 +3850,173 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "uMODULAR:AudioJack3_Dual_SplitTR"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "AudioJack3_Dual_SplitTR"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AudioJack3_Dual_SplitTR_0_1"
+				(rectangle
+					(start -1.2700 -7.6200)
+					(end 13.9700 7.6200)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 16.51 5.08 180)
+					(length 2.54)
+					(name "DESK_TIP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "T"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 16.51 2.54 180)
+					(length 2.54)
+					(name "DESK_RING"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "R"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 16.51 0 180)
+					(length 2.54)
+					(name "SLEEVE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 16.51 -2.54 180)
+					(length 2.54)
+					(name "RACK_TIP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "TE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 16.51 -5.08 180)
+					(length 2.54)
+					(name "RACK_RING"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "RE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(no_connect
 		(at 327.66 170.18)
@@ -4254,27 +4421,6 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 182.88)
-			(xy 58.42 182.88)
-		)
-		(uuid "62b605f9-f1db-4161-87e4-3e3f2c57f047")
-	)
-	(wire
-		(pts
-			(xy 55.88 177.8)
-			(xy 58.42 177.8)
-		)
-		(uuid "76f88bb2-8478-4c3c-835a-db00784ba6e6")
-	)
-	(wire
-		(pts
-			(xy 55.88 180.34)
-			(xy 58.42 180.34)
-		)
-		(uuid "5f8daa0a-cc75-404a-9f9f-8cd5f5408eb5")
-	)
-	(wire
-		(pts
 			(xy 152.4 187.96)
 			(xy 147.32 187.96)
 		)
@@ -4363,6 +4509,90 @@
 			(xy 248.92 156.21)
 		)
 		(uuid "df233e36-dec5-4387-a2e1-205da7b312c8")
+	)
+	(wire
+		(pts
+			(xy 53.34 175.26)
+			(xy 55.88 175.26)
+		)
+		(uuid "1390d3e0-5436-4a9a-801e-42d2bc28fb3f")
+	)
+	(wire
+		(pts
+			(xy 53.34 177.8)
+			(xy 55.88 177.8)
+		)
+		(uuid "eb2aa951-009c-4db1-bcf7-6a974e0cbd4f")
+	)
+	(wire
+		(pts
+			(xy 53.34 182.88)
+			(xy 55.88 182.88)
+		)
+		(uuid "3b4088eb-5b0f-4b5b-9446-cd90510cd875")
+	)
+	(wire
+		(pts
+			(xy 53.34 185.42)
+			(xy 55.88 185.42)
+		)
+		(uuid "c0293021-97f7-44df-aaae-a5fd00f71412")
+	)
+	(wire
+		(pts
+			(xy 53.34 180.34)
+			(xy 55.88 180.34)
+		)
+		(uuid "7a1468da-5e16-49ac-b074-25f8b1fc7724")
+	)
+	(wire
+		(pts
+			(xy 93.98 182.88)
+			(xy 88.9 182.88)
+		)
+		(uuid "b7ca64b6-e806-4b15-a6e3-8c803fc9ca8c")
+	)
+	(wire
+		(pts
+			(xy 93.98 185.42)
+			(xy 88.9 185.42)
+		)
+		(uuid "b02b3704-9c10-4d28-a498-1e37db53cb1e")
+	)
+	(wire
+		(pts
+			(xy 152.4 208.28)
+			(xy 147.32 208.28)
+		)
+		(uuid "42164355-f412-45dc-bf93-71335a9b1420")
+	)
+	(wire
+		(pts
+			(xy 152.4 210.82)
+			(xy 147.32 210.82)
+		)
+		(uuid "a1aaf09c-2539-4db1-bebb-1ece154c16bb")
+	)
+	(wire
+		(pts
+			(xy 152.4 213.36)
+			(xy 147.32 213.36)
+		)
+		(uuid "6519f57c-a6b5-4418-a338-66baa3ac0839")
+	)
+	(wire
+		(pts
+			(xy 152.4 215.9)
+			(xy 147.32 215.9)
+		)
+		(uuid "f65c64b6-c86a-4ad7-a0e4-cbda76b758d0")
+	)
+	(wire
+		(pts
+			(xy 152.4 218.44)
+			(xy 147.32 218.44)
+		)
+		(uuid "fb2b1bb2-471a-4b89-ba0b-df6d3997a8bc")
 	)
 	(text "External bus (global labels): SPI_CLOCK, SPI_CS, SPI_MOSI out; SPI_MISO in from the last track_strip."
 		(at 20 75 0)
@@ -4615,26 +4845,6 @@
 		)
 		(uuid "c79524e2-011f-4b1f-b467-fd153da30d22")
 	)
-	(label "AUDIO_OUT_L"
-		(at 58.42 182.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c27dc4fb-71d3-4544-8ed0-ab17abc670b2")
-	)
-	(label "AUDIO_OUT_R"
-		(at 58.42 180.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8fc6537b-be7e-4d0f-b97c-9631d7e6259b")
-	)
 	(label "VBUS"
 		(at 147.32 187.96 180)
 		(effects
@@ -4734,6 +4944,116 @@
 			(justify right bottom)
 		)
 		(uuid "6f9b66b8-2623-4f73-a765-2c1dc52098ed")
+	)
+	(label "AUDIO_OUT_L"
+		(at 55.88 175.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2685df58-7b9e-49a6-b02f-c9818840378a")
+	)
+	(label "AUDIO_OUT_R"
+		(at 55.88 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9db14d3-8056-4a26-bd76-9f71af59fe22")
+	)
+	(label "RACK_OUT_L"
+		(at 55.88 182.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0f08dbd9-4916-4def-9e75-b02e50036ced")
+	)
+	(label "RACK_OUT_R"
+		(at 55.88 185.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3d8df1bf-c92f-46db-ae90-c32a1bc9cf41")
+	)
+	(label "DAC_OUTL"
+		(at 88.9 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0e2a890e-0bb6-437b-b18c-823f0176e1bc")
+	)
+	(label "DAC_OUTR"
+		(at 88.9 185.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "36120ea7-ab7d-491f-89d3-bb97bc284438")
+	)
+	(label "VBUS"
+		(at 147.32 208.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "89d52e65-4263-4e82-b19e-20d3411dee47")
+	)
+	(label "DAC_OUTL"
+		(at 147.32 210.82 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "305a6e76-e8f6-4a92-82cb-82e39ee31196")
+	)
+	(label "DAC_OUTR"
+		(at 147.32 213.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9963c831-b1bc-4ed6-9354-4a5075a88d74")
+	)
+	(label "RACK_OUT_L"
+		(at 147.32 215.9 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "864bda09-0cca-42dc-aa63-2afd8a8b5952")
+	)
+	(label "RACK_OUT_R"
+		(at 147.32 218.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a33bd3c0-1a5c-4261-8ff4-5fb276aaeccc")
 	)
 	(global_label "+3V3"
 		(shape input)
@@ -5340,17 +5660,6 @@
 		)
 		(uuid "f3c9f785-4b31-404e-9d53-a7004982457a")
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 58.42 177.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "9bb7bd33-5b1b-4e33-a45e-19152f00df96")
-	)
 	(global_label "SPI_MOSI"
 		(shape input)
 		(at 248.92 123.19 180)
@@ -5394,6 +5703,17 @@
 			(justify right)
 		)
 		(uuid "b315f91f-beae-4fd9-a1a1-c0b3ecf87760")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 55.88 180.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "348bedf4-8365-473b-86c8-728dff142d3e")
 	)
 	(sheet
 		(at 234.95 30.48)
@@ -5588,6 +5908,14 @@
 		(pin "AUDIO_OUT_R" output
 			(at 93.98 180.34 180)
 			(uuid "926dbeb0-136d-4975-b845-72228f440977")
+		)
+		(pin "DAC_OUTL" output
+			(at 93.98 182.88 180)
+			(uuid "469506f8-7ece-4880-a3d4-44347d16cfdf")
+		)
+		(pin "DAC_OUTR" output
+			(at 93.98 185.42 180)
+			(uuid "edc7d642-8e47-4083-a019-ff56589e085b")
 		)
 		(instances
 			(project "uone"
@@ -5867,6 +6195,72 @@
 			(project "uone"
 				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
 					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 152.4 205.74)
+		(size 40.64 17.78)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "23cbf364-71dc-448d-a9f2-48ceba76d35c")
+		(property "Sheetname" "Eurorack"
+			(at 152.4 205.105 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "eurorack.kicad_sch"
+			(at 152.4 224.155 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "VBUS" passive
+			(at 152.4 208.28 180)
+			(uuid "e71a0bc7-d673-47cd-90c7-70a02f62ff1c")
+		)
+		(pin "DAC_OUTL" input
+			(at 152.4 210.82 180)
+			(uuid "507b6215-3f05-44c2-9649-cf21c4d45632")
+		)
+		(pin "DAC_OUTR" input
+			(at 152.4 213.36 180)
+			(uuid "0e62ee8e-42bf-4ecc-94f2-fba7bdd72c65")
+		)
+		(pin "RACK_OUT_L" output
+			(at 152.4 215.9 180)
+			(uuid "51c66798-4418-4867-b289-4f45c1f9c08d")
+		)
+		(pin "RACK_OUT_R" output
+			(at 152.4 218.44 180)
+			(uuid "1540fdd5-1a5c-4e17-99b1-03048abc0f29")
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(page "10")
 				)
 			)
 		)
@@ -7138,104 +7532,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Audio:AudioJack3")
-		(at 50.8 180.34 0)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e7d43bea-45a7-4cc3-aaf8-86eaa4fbc830")
-		(property "Reference" "J6"
-			(at 44.45 179.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "PJ-313D"
-			(at 44.45 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal"
-			(at 50.8 180.34 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://jlcpcb.com/partdetail/C668608"
-			(at 50.8 180.34 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Audio Jack, 3 Poles (Stereo / TRS)"
-			(at 50.8 180.34 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Channel" "OUT stereo (tip = L, ring = R, sleeve = GND)"
-			(at 50.8 180.34 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C668608"
-			(at 50.8 180.34 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "PJ-313D"
-			(at 50.8 180.34 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Shenzhen Shou Han"
-			(at 50.8 180.34 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
-					(reference "J6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "uMODULAR:CaseRail_KeepOut")
 		(at 60.96 101.6 0)
 		(unit 1)
@@ -7382,6 +7678,75 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "uMODULAR:AudioJack3_Dual_SplitTR")
+		(at 36.83 180.34 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "92f3f527-d546-4a83-b771-741c720151b0")
+		(property "Reference" "J6"
+			(at 36.83 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PJ-313D or Thonkiconn"
+			(at 36.83 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "uMODULAR:Jack_3.5mm_Dual_PJ-313D_Thonkiconn_SplitTR"
+			(at 36.83 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 36.83 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 36.83 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C668608"
+			(at 36.83 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(embedded_fonts no)
 	(sheet_instances
 		(path "/"

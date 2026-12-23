@@ -10,7 +10,35 @@ used mono: see `GATE.md`.
 - Prices: JLCPCB catalog snapshot of 2026-12-19 (Konnect JLCPCB database), plus the shop
   pages as read on 2026-12-21. Qty 1 unless noted. Re-check stock before ordering.
 
-## Two versions of uone
+## Current design: one board, two jack options (since 2026-12-23)
+
+Every 3.5 mm jack position is a **dual footprint**. Solder **one** of the two jacks:
+
+| | **Desktop** | **Eurorack** |
+|---|---|---|
+| Jack | Shou Han **PJ-313D** (C668608), horizontal SMD | **Stereo** Thonkiconn, QingPu WQP419GR / PJ366ST (green), vertical THT |
+| Side | Back, at the top board edge | Front, barrel up through the panel (Ø6 mm hole) |
+| Pins from the board edge | S 1.8, R 5.0, T 8.5 mm, ±3.625 mm off centre; pegs at 2.5 and 8.5 mm | T 4.8, R 13.1, S 16.2 mm, on the centre line; barrel axis at 9.72 mm |
+
+Both can never be fitted together: the Thonkiconn's pins come out where the PJ-313D's body sits.
+
+| Footprint (`uMODULAR`) | Used by | Pads |
+|---|---|---|
+| `Jack_3.5mm_Dual_PJ-313D_Thonkiconn_SplitTR` | J6 (audio) | T / R for the desktop jack, TE / RE for the Thonkiconn, S shared |
+| `Jack_3.5mm_Dual_PJ-313D_Thonkiconn` | J8–J12 (MIDI, clock, gates) | T / R / S joined: either jack carries the same signals |
+
+- **On J6 the fitted jack selects the audio path**, with no jumper: desktop = DAC level (±3 V), Eurorack = the
+  Plaits op-amp stage (about ±8 V, needs the rack's ±12 V). Symbol: `uMODULAR:AudioJack3_Dual_SplitTR`.
+- **Use the stereo Thonkiconn.** Per Thonk it has the mono one's footprint, with the switch pin as the ring. A
+  rack user splits L / R with a stereo-to-two-mono cable.
+- **Keep copper away from the barrel** (Ø3.6 mm around its axis) on the front side when routing.
+- **Before ordering:** print the footprint at 1:1 and try both jacks. The Thonkiconn pins come from KiCad's
+  `Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles`.
+- A metal panel joins all the jack sleeves; MIDI IN keeps working but loses its ground-loop isolation.
+
+## Earlier plan: two versions of uone (replaced)
+
+The rest of this section is the plan of 2026-12-21, kept for its research and part numbers.
 
 uone will later be split into two versions that differ only in the output jacks.
 - **Unchanged in both:** everything before the jacks: PCM5100A, R25/R26 2.2 kΩ + C18/C19

@@ -1792,7 +1792,7 @@
 				)
 			)
 		)
-		(property "Footprint" "uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal"
+		(property "Footprint" "uMODULAR:Jack_3.5mm_Dual_PJ-313D_Thonkiconn"
 			(at 40.64 63.5 0)
 			(hide yes)
 			(effects
@@ -2951,7 +2951,7 @@
 				)
 			)
 		)
-		(property "Footprint" "uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal"
+		(property "Footprint" "uMODULAR:Jack_3.5mm_Dual_PJ-313D_Thonkiconn"
 			(at 132.08 124.46 0)
 			(hide yes)
 			(effects

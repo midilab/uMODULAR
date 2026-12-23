@@ -42,14 +42,20 @@ input), so one ESP32-S3 core can run DSP: samplers, synth voices, effects.
 | LRCK / BCK / DIN from the STM32 | **`DAC_LRCK` IO40 / `DAC_BCK` IO39 / `DAC_DIN` IO41** | Global labels from the `ESP32-S3` sheet. |
 | IC3 LD2981ABU33, L5 ferrite from +12 V, C13 22 µF in, C22 10 µF out | **U6 LD2981ABU33TR, FB1 from VBUS (5 V), C20 22 µF in, C21 10 µF out** | Fed from USB VBUS instead of +12 V (dropout 375 mV @ 100 mA). |
 | OUTL/OUTR: R11/R12 2.2 k + C33/C35 1 nF to GND | **R25/R26 2.2 k + C18/C19 1 nF** to `AUDIO_OUT_L` / `AUDIO_OUT_R` | RC ≈ 72 kHz. |
-| TL072 inverting stage (10 k / 33 k ∥ 100 pF), 1 k to jacks | **dropped** | Needs ±12 V; it scales 2.1 Vrms up to Eurorack ±5 V. R25/R26 (2.2 k) now sit in series with the jacks where Plaits had its 1 k. |
-| Jacks J9/J10 (two mono outs, Thonkiconn) | **Desktop version (current): one stereo Shou Han PJ-313D, J6**, root sheet, bottom side at the board edge. **Eurorack version (later):** two mono Thonkiconns J6 / J7, as Plaits, top side. | Desktop: tip = `AUDIO_OUT_L`, ring = `AUDIO_OUT_R`, sleeve = GND. Eurorack: tip + switch tied, as Plaits. See [`JACKS.md`](JACKS.md). |
+| TL072 inverting stage (10 k / 33 k ∥ 100 pF), 1 k to jacks | **kept for the Eurorack jack** (since 2026-12-23): U18 TL072H, R47–R54, C34–C37, `Eurorack` sheet | Gain 33 k / 12.2 k ≈ 2.7: about ±8 V full scale. Powered only from the rack's ±12 V. The desktop jack bypasses it (R25/R26, zeners D37–D40, R45/R46 1 k). |
+| Jacks J9/J10 (two mono outs, Thonkiconn) | **One dual footprint, J6:** a PJ-313D (back) or a stereo Thonkiconn (front). | The fitted jack selects the path. Desktop: tip / ring = `AUDIO_OUT_L` / `_R`. Eurorack: tip / ring = `RACK_OUT_L` / `_R`. See [`JACKS.md`](JACKS.md). |
 
 The output is **2.1 Vrms (≈ ±3 V peak) ground-centred line level**. That is fine for line
-inputs, mixers and headphone amps (load ≥ 1 kΩ). For Eurorack level, re-add the TL072
-stage on a ±12 V supply.
+inputs, mixers and headphone amps (load ≥ 1 kΩ). The Eurorack jack gets the op-amp stage instead.
+
+**CV use:** the outputs are DC-coupled, so firmware can also send slow control voltages on either channel:
+±3 V on the desktop jack, about ±8 V (inverted) on the Eurorack jack. Each board needs calibration, and the
+output drops to 0 V if the I²S stream stops.
 
 ### BOM and JLCPCB cost
+
+> This table is the 2026-12-20 DAC section only. The current parts and totals, with the protection and the rack
+> parts, are in [`BOM.md`](BOM.md).
 
 Prices are qty 1, from the JLCPCB catalog snapshot of 2026-12-19.
 

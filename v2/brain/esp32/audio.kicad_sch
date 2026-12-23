@@ -1212,6 +1212,178 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:D_Zener"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_Zener"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Zener diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_Zener_0_1"
+				(polyline
+					(pts
+						(xy -1.27 -1.27)
+						(xy -1.27 1.27)
+						(xy -0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0)
+						(xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27)
+						(xy 1.27 1.27)
+						(xy -1.27 0)
+						(xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_Zener_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(junction
 		(at 63.5 45.72)
@@ -1233,6 +1405,26 @@
 		(at 226.06 118.11)
 		(diameter 0)
 		(uuid "f861ce18-a2ec-4c87-ad71-f920a137b3e0")
+	)
+	(junction
+		(at 236.22 95.25)
+		(diameter 0)
+		(uuid "29abc68c-5fd0-4656-a497-ee466c73bc04")
+	)
+	(junction
+		(at 236.22 118.11)
+		(diameter 0)
+		(uuid "e95c0eda-be7e-4e4e-b23b-0cc582fda18c")
+	)
+	(junction
+		(at 212.09 95.25)
+		(diameter 0)
+		(uuid "ddbd383f-6013-48b2-8fae-c2982adb17eb")
+	)
+	(junction
+		(at 212.09 118.11)
+		(diameter 0)
+		(uuid "edb645b8-ab66-4b6a-af83-760a02971a19")
 	)
 	(wire
 		(pts
@@ -1687,6 +1879,76 @@
 		)
 		(uuid "d5c3ab26-e1e6-4144-a9da-4dd09c61c767")
 	)
+	(wire
+		(pts
+			(xy 236.22 95.25)
+			(xy 245.11 95.25)
+		)
+		(uuid "73c373e8-4dd5-4dfe-9969-0c748497b39c")
+	)
+	(wire
+		(pts
+			(xy 236.22 95.25)
+			(xy 236.22 99.06)
+		)
+		(uuid "bb8d542e-b7d9-4bbc-85ca-163886980dd6")
+	)
+	(wire
+		(pts
+			(xy 252.73 95.25)
+			(xy 259.08 95.25)
+		)
+		(uuid "c461f2e6-f593-4e8f-8606-1d751b0dfe93")
+	)
+	(wire
+		(pts
+			(xy 236.22 118.11)
+			(xy 245.11 118.11)
+		)
+		(uuid "575d5441-5a72-44ca-aca8-1cc9468b5363")
+	)
+	(wire
+		(pts
+			(xy 236.22 118.11)
+			(xy 236.22 121.92)
+		)
+		(uuid "2a9563d8-208b-4980-b375-64d154ab3c37")
+	)
+	(wire
+		(pts
+			(xy 252.73 118.11)
+			(xy 259.08 118.11)
+		)
+		(uuid "a1fc785c-9b66-4aa1-8cf0-17fc63eabad4")
+	)
+	(wire
+		(pts
+			(xy 212.09 95.25)
+			(xy 212.09 87.63)
+		)
+		(uuid "0c4d9bcf-020a-471c-b1e0-032e7124420f")
+	)
+	(wire
+		(pts
+			(xy 212.09 87.63)
+			(xy 259.08 87.63)
+		)
+		(uuid "d6c59346-b8b0-463f-a1f4-588415a94f70")
+	)
+	(wire
+		(pts
+			(xy 212.09 118.11)
+			(xy 212.09 146.05)
+		)
+		(uuid "98df1c3c-32ff-4624-a520-0ce3c246112b")
+	)
+	(wire
+		(pts
+			(xy 212.09 146.05)
+			(xy 259.08 146.05)
+		)
+		(uuid "11aac204-0f3a-4890-980a-f14d9c22e68c")
+	)
 	(label "+3V3_A"
 		(at 144.78 85.09 180)
 		(effects
@@ -2131,6 +2393,28 @@
 		)
 		(uuid "24c18537-0b28-41f3-9dff-21a566d93346")
 	)
+	(global_label "GND"
+		(shape passive)
+		(at 236.22 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f2ccc6e1-d088-4f86-a9f3-caca4bd8e9c2")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 236.22 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d78cb386-ce98-4954-935e-eeb9011f98ce")
+	)
 	(hierarchical_label "VBUS"
 		(shape input)
 		(at 48.26 45.72 180)
@@ -2144,31 +2428,53 @@
 	)
 	(hierarchical_label "AUDIO_OUT_L"
 		(shape output)
-		(at 236.22 95.25 0)
+		(at 259.08 95.25 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "033d72a9-9768-46c6-a2bc-d07f37cab5a8")
+		(uuid "35d6abc0-a41d-4f41-9d1d-1c9628801766")
 	)
 	(hierarchical_label "AUDIO_OUT_R"
 		(shape output)
-		(at 236.22 118.11 0)
+		(at 259.08 118.11 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "c6532ff4-1337-4668-aed1-b1374573f709")
+		(uuid "aec4ea5e-6ad1-4de5-bb60-8fffc64aebf6")
+	)
+	(hierarchical_label "DAC_OUTL"
+		(shape output)
+		(at 259.08 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b60e3516-4cc4-4a6f-bef0-adbeec5c4a1c")
+	)
+	(hierarchical_label "DAC_OUTR"
+		(shape output)
+		(at 259.08 146.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c8d341a5-ed93-4a6d-a915-436118559f54")
 	)
 	
-  (text "Audio DAC — derived from Mutable Instruments Plaits v50 (page 4 \"DAC and outputs\", page 5 analog LDO), CC-BY-SA 3.0\nPCM5100A in hardware mode: FMT=GND (I2S), DEMP=GND (de-emphasis off), FLT=+3V3 (low-latency IIR filter), XSMT=+3V3 (unmuted),\nSCK=GND (no MCLK: the internal PLL locks to BCK, so the ESP32-S3 jittery fractional MCLK is never used).\nI2S0 TX from the ESP32-S3: DAC_BCK=IO39, DAC_LRCK=IO40, DAC_DIN=IO41. Fs 48 kHz, 16/24/32-bit.\nAnalog rail +3V3_A: VBUS -> FB1 -> LD2981 (U6, 100 mA low-noise LDO) — kept separate from the digital +3V3 (AMS1117).\nOutputs: 2.1 Vrms (≈ ±3 V peak) ground-centred line level, 2.2k / 1 nF RC (≈ 72 kHz) as in Plaits; drive ≥ 1 kΩ loads.\nOmitted from Plaits: the TL072 inverting gain stage (±12 V, 10 Vpp Eurorack level) and the output jacks."
-    (at 40.64 160.02 0)
+  (text "Audio DAC — derived from Mutable Instruments Plaits v50 (page 4 \"DAC and outputs\", page 5 analog LDO), CC-BY-SA 3.0\nPCM5100A in hardware mode: FMT=GND (I2S), DEMP=GND (de-emphasis off), FLT=+3V3 (low-latency IIR filter), XSMT=+3V3 (unmuted),\nSCK=GND (no MCLK: the internal PLL locks to BCK, so the ESP32-S3 jittery fractional MCLK is never used).\nI2S0 TX from the ESP32-S3: DAC_BCK=IO39, DAC_LRCK=IO40, DAC_DIN=IO41. Fs 48 kHz, 16/24/32-bit.\nAnalog rail +3V3_A: VBUS -> FB1 -> LD2981 (U6, 100 mA low-noise LDO) — kept separate from the digital +3V3 (AMS1117).\nDesktop path (AUDIO_OUT_L/R): 2.1 Vrms (≈ ±3 V peak) ground-centred, 2.2k / 1 nF RC as in Plaits,\nthen 6.2 V zener clamps and 1k in series to protect the DAC from a wrong patch.\nRack path (DAC_OUTL/R): straight from the DAC pins to the Plaits op-amp stage on sheet Eurorack."
+    (at 40.64 162.56 0)
     (effects (font (size 1.524 1.524)) (justify left bottom))
-    (uuid "026f1c40-f2f8-45b9-968e-18277edd1427")
+    (uuid "ae2b0c8a-b8d8-4e19-860c-9863e8f12fab")
   )(symbol
 		(lib_id "Audio:PCM5100A")
 		(at 152.4 105.41 0)
@@ -2222,15 +2528,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "U5")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C131154"
 			(at 152.4 105.41 0)
 			(hide yes)
@@ -2248,7 +2545,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "U5")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Regulator_Linear:L78L33_SOT89")
 		(at 78.74 45.72 0)
@@ -2301,15 +2607,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "U6")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C221514"
 			(at 78.74 45.72 0)
 			(hide yes)
@@ -2327,7 +2624,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:FerriteBead_Small")
 		(at 53.34 45.72 90)
@@ -2381,15 +2687,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "FB1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C14709"
 			(at 53.34 45.72 0)
 			(hide yes)
@@ -2407,7 +2704,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "FB1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 63.5 53.34 0)
@@ -2461,15 +2767,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "C20")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C45783"
 			(at 63.5 53.34 0)
 			(hide yes)
@@ -2487,7 +2784,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "C20")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 96.52 53.34 0)
@@ -2541,15 +2847,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "C21")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C15850"
 			(at 96.52 53.34 0)
 			(hide yes)
@@ -2567,7 +2864,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "C21")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 116.84 72.39 0)
@@ -2621,15 +2927,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "C10")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C15850"
 			(at 116.84 72.39 0)
 			(hide yes)
@@ -2647,7 +2944,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 127 72.39 0)
@@ -2701,15 +3007,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "C11")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C14663"
 			(at 127 72.39 0)
 			(hide yes)
@@ -2727,7 +3024,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 177.8 72.39 0)
@@ -2781,15 +3087,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "C12")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C14663"
 			(at 177.8 72.39 0)
 			(hide yes)
@@ -2807,7 +3104,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 187.96 72.39 0)
@@ -2861,15 +3167,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "C13")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C14663"
 			(at 187.96 72.39 0)
 			(hide yes)
@@ -2887,7 +3184,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "C13")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 198.12 72.39 0)
@@ -2941,15 +3247,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "C14")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C15850"
 			(at 198.12 72.39 0)
 			(hide yes)
@@ -2967,7 +3264,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 185.42 111.76 0)
@@ -3021,15 +3327,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "C15")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C23630"
 			(at 185.42 111.76 0)
 			(hide yes)
@@ -3047,7 +3344,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 198.12 127 0)
@@ -3101,15 +3407,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "C16")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C23630"
 			(at 198.12 127 0)
 			(hide yes)
@@ -3127,7 +3424,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 185.42 134.62 0)
@@ -3181,15 +3487,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "C17")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C14663"
 			(at 185.42 134.62 0)
 			(hide yes)
@@ -3207,7 +3504,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "C17")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 215.9 95.25 90)
@@ -3259,15 +3565,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "R25")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C4190"
 			(at 215.9 95.25 0)
 			(hide yes)
@@ -3285,7 +3582,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "R25")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 215.9 118.11 90)
@@ -3337,15 +3643,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "R26")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C4190"
 			(at 215.9 118.11 0)
 			(hide yes)
@@ -3363,7 +3660,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "R26")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 226.06 102.87 0)
@@ -3417,15 +3723,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "C18")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C1588"
 			(at 226.06 102.87 0)
 			(hide yes)
@@ -3443,7 +3740,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "C18")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 226.06 125.73 0)
@@ -3497,15 +3803,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
-					(reference "C19")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C1588"
 			(at 226.06 125.73 0)
 			(hide yes)
@@ -3523,7 +3820,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "C19")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 63.5 45.72 0)
@@ -3580,6 +3886,420 @@
 			(project "uone"
 				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
 					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Zener")
+		(at 236.22 102.87 270)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c0588b6e-d8bb-432c-8824-6c1d42e52fe7")
+		(property "Reference" "D37"
+			(at 241.3 101.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BZT52C6V2"
+			(at 245.11 104.14 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 236.22 102.87 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 102.87 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Zener diode"
+			(at 236.22 102.87 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19077403"
+			(at 236.22 102.87 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "D37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Zener")
+		(at 236.22 110.49 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "afbf7b89-f1ca-4d28-be6e-05fa5737ff46")
+		(property "Reference" "D38"
+			(at 241.3 109.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BZT52C6V2"
+			(at 245.11 111.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 236.22 110.49 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 110.49 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Zener diode"
+			(at 236.22 110.49 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19077403"
+			(at 236.22 110.49 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "D38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Zener")
+		(at 236.22 125.73 270)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f6e33e46-20a4-48b1-b880-4268ab19edff")
+		(property "Reference" "D39"
+			(at 241.3 124.46 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BZT52C6V2"
+			(at 245.11 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 236.22 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Zener diode"
+			(at 236.22 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19077403"
+			(at 236.22 125.73 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "D39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Zener")
+		(at 236.22 133.35 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "acf5495d-3abc-4f35-ab53-f74b0b1325b0")
+		(property "Reference" "D40"
+			(at 241.3 132.08 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BZT52C6V2"
+			(at 245.11 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 236.22 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Zener diode"
+			(at 236.22 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19077403"
+			(at 236.22 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "D40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 248.92 95.25 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fb2bc552-c764-49c8-802e-9a7196d4d7fc")
+		(property "Reference" "R45"
+			(at 248.92 93.218 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 248.92 95.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 248.92 95.25 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 95.25 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 248.92 95.25 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 248.92 95.25 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "R45")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 248.92 118.11 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "396f5412-27bd-4442-ae3c-8eeef2ef1d45")
+		(property "Reference" "R46"
+			(at 248.92 116.078 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 248.92 118.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 248.92 118.11 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 118.11 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 248.92 118.11 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 248.92 118.11 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/52046974-c537-422f-8488-23859231d0a8"
+					(reference "R46")
 					(unit 1)
 				)
 			)

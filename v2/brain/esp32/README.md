@@ -15,6 +15,7 @@ rows of 8 buttons + 8 LEDs for steps, tracks and mutes (`PUSHLED8_ROW1`, `_ROW2`
 | `uone.kicad_pro` / `.kicad_sch` / `.kicad_pcb` | KiCad project, root schematic (A3) and board |
 | `esp32s3.kicad_sch` | `ESP32-S3` sub-sheet (A3): WROOM-1 module, USB-C, 3V3 LDO, BOOT/RST, power and RGB LEDs |
 | `audio.kicad_sch` | `Audio` sub-sheet (A4): PCM5100A stereo DAC with its own analog 3.3 V LDO, the DAC section of Mutable Instruments Plaits |
+| `eurorack.kicad_sch` | `Eurorack` sub-sheet (A4): rack power input (±12 V, 12 V → 5 V converter) and the Plaits op-amp output stage, used only with the Eurorack audio jack |
 | `midi.kicad_sch` | `MIDI` sub-sheet (A4): MIDI IN (H11L1 opto) and MIDI OUT (74LVC1G07 buffer) on TRS Type A jacks, CA-033 3.3 V values |
 | `gate.kicad_sch` | `Gate` sub-sheet (A4): Eurorack CLOCK IN (NPN level shifter, Mutable Marbles circuit) and two 0 / +5 V GATE OUTs (SN74LV1T34 buffer + 1 kΩ) |
 | `push8.kicad_sch` | `PUSH8` sub-sheet (A4): 74HC165 reading the 8 front-panel buttons (D-pad, DEC / INC, FUNCTION_1 / 2), Alps SKHMQLE010 |
@@ -24,7 +25,7 @@ rows of 8 buttons + 8 LEDs for steps, tracks and mutes (`PUSHLED8_ROW1`, `_ROW2`
 | `AUDIO_DAC.md` | Research on I²S DACs / codecs, the chosen Plaits-derived design and its JLCPCB cost |
 | `MIDI.md` | MIDI research: UART choice, TRS Type A, receiver comparison, circuit values and JLCPCB cost |
 | `GATE.md` | Eurorack clock in / gate out research: Doepfer levels, five praised modules compared, chosen circuits, pins and JLCPCB cost |
-| `JACKS.md` | Output jack research and the two planned versions: desktop (PJ-313D, bottom, current) and Eurorack (Thonkiconn, top) |
+| `JACKS.md` | The dual jack footprint (solder a desktop PJ-313D or a Eurorack Thonkiconn) and the output jack research |
 | `BUTTONS.md` | Front-panel button research (Pocket Operator Alps SKHM), the push8 circuit, button map, placement and JLCPCB cost |
 | `STEPS.md` | Step rows: Pocket Operator LED research, circuit, chain order, firmware, placement and JLCPCB cost |
 | `DIRECTIONAL.md` | Research on directional / joystick + encoder parts (a later upgrade of the D-pad) |
@@ -82,13 +83,13 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 | FB1 | Murata **BLM18PG121SN1D** (C14709) | 120 Ω @ 100 MHz, 0603 | `Inductor_SMD:L_0603_1608Metric` | Ferrite between VBUS and U6. |
 | C10–C19 | Capacitors | 10 µF / 100 nF / 2.2 µF / 1 nF | 0805 / 0603 | U5 decoupling (DVDD, AVDD, CPVDD), charge pump CAPP–CAPM and VNEG 2.2 µF, LDOO 100 nF, output RC 1 nF. |
 | R25, R26 | Resistor | 2.2 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Output RC with C18/C19 (≈ 72 kHz), as in Plaits. |
-| J6 | Shou Han **PJ-313D** (C668608) | 3.5 mm stereo TRS jack, horizontal SMD, no switch | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | Desktop-version stereo line out: tip = `AUDIO_OUT_L`, ring = `AUDIO_OUT_R`, sleeve = GND. On the root sheet. **Bottom side** (B.Cu) at the top board edge: the footprint origin is the jack's front face, on the board outline; the barrel overhangs 2.5 mm. The Eurorack version uses two top-mounted mono Thonkiconns instead: see `JACKS.md`. |
-| J8, J9 | Shou Han **PJ-313D** (C668608), ×2 | 3.5 mm TRS jack, as J6 | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | **J8 = MIDI IN, J9 = MIDI OUT**, TRS Type A (tip = DIN 5, ring = DIN 4, sleeve = DIN 2). On the `MIDI` sheet. Bottom side, top board edge (J9 x = 141.68, J8 x = 153.68). See [MIDI](#midi). |
+| J6 | Shou Han **PJ-313D** (C668608) **or** stereo Thonkiconn | 3.5 mm stereo TRS jack, no switch | `uMODULAR:Jack_3.5mm_Dual_PJ-313D_Thonkiconn_SplitTR` | Audio out; **the fitted jack selects the path** (see [Audio](#audio)). Desktop jack: tip = `AUDIO_OUT_L`, ring = `AUDIO_OUT_R`, sleeve = GND. On the root sheet. **Bottom side** (B.Cu) at the top board edge: the footprint origin is the jack's front face, on the board outline; the barrel overhangs 2.5 mm. Thonkiconn (front side): tip = `RACK_OUT_L`, ring = `RACK_OUT_R`. See `JACKS.md`. |
+| J8, J9 | Shou Han **PJ-313D** (C668608), ×2 | 3.5 mm TRS jack; PJ-313D or Thonkiconn, same signals | `uMODULAR:Jack_3.5mm_Dual_PJ-313D_Thonkiconn` | **J8 = MIDI IN, J9 = MIDI OUT**, TRS Type A (tip = DIN 5, ring = DIN 4, sleeve = DIN 2). On the `MIDI` sheet. Bottom side, top board edge (J9 x = 141.68, J8 x = 153.68). See [MIDI](#midi). |
 | U7 | onsemi **H11L1SR2M** (C20082) | Schmitt-trigger opto, 3.0–15 V, SMDIP-6 | `Package_DIP:SMDIP-6_W9.53mm` | MIDI IN receiver. R27 220 Ω in, D5 1N4148W reverse, R28 270 Ω pull-up, C22 100 nF. |
 | U8 | Nexperia **74LVC1G07GW** (C282345) | open-drain buffer, SOT-353 | `Package_TO_SOT_SMD:SOT-353_SC-70-5` | MIDI OUT driver. R29 10 kΩ pull-up on its input, C24 100 nF. |
 | R30, R31–R33 | Resistor | 10 Ω / 3 × 100 Ω, 1206 | `Resistor_SMD:R_1206_3216Metric` | MIDI OUT RC (tip) and RA = 33.3 Ω 0.75 W (ring), CA-033 3.3 V values. |
 | C23 | Capacitor | 100 nF, 0603 | `Capacitor_SMD:C_0603_1608Metric` | MIDI IN sleeve to GND (RF only; no DC path, per CA-033). |
-| J10, J11, J12 | Shou Han **PJ-313D** (C668608), ×3 | 3.5 mm jack, as J6, used mono | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` | **J10 = CLOCK IN, J11 = GATE OUT 1, J12 = GATE OUT 2** (tip = signal, sleeve = GND, ring not connected). On the `Gate` sheet. Bottom side, top board edge (J12 x = 105.68, J11 x = 117.68, J10 x = 129.68). See [Clock and gates](#clock-and-gates). |
+| J10, J11, J12 | Shou Han **PJ-313D** (C668608), ×3 | 3.5 mm jack used mono; PJ-313D or Thonkiconn, same signals | `uMODULAR:Jack_3.5mm_Dual_PJ-313D_Thonkiconn` | **J10 = CLOCK IN, J11 = GATE OUT 1, J12 = GATE OUT 2** (tip = signal, sleeve = GND, ring not connected). On the `Gate` sheet. Bottom side, top board edge (J12 x = 105.68, J11 x = 117.68, J10 x = 129.68). See [Clock and gates](#clock-and-gates). |
 | SW1–SW8 | Alps **SKHMQLE010** (C139767), ×8 | 6.2 x 6.5 x 3.1 mm tact, 1.57 N, 300 000 cycles, ground terminal | `uMODULAR:SW_Alps_SKHM_6.2x6.5mm` | Front side. SW1–SW4 = UP / DOWN / RIGHT / LEFT, SW5 / SW6 = DEC / INC, SW7 / SW8 = FUNCTION_1 / 2. The Pocket Operator's SKHM family. `SH` (frame) to GND. See [Buttons](#buttons). |
 | U2 | Nexperia **74HC165D,653** (C5613) | 8-bit PISO shift register, SO-16 | `Package_SO:SOIC-16_3.9x9.9mm_P1.27mm` | Front side. On the `PUSH8` sheet: PL = `SPI_CS`, CP = `SPI_CLOCK`, Q7 → R5 2.2 kΩ → `SPI_MISO_MCU`, CE to GND, C3 100 nF. |
 | RN13, RN14 | UNI-ROYAL **4D03WGJ0103T5E** (C29718), ×2 | 4 × 10 kΩ array | `Resistor_SMD:R_Array_Convex_4x0603` | Front side. SW1–SW8 pull-ups to `+3V3` (pressed = 0), same part as the step rows. |
@@ -168,7 +169,7 @@ part is in it.
 
 ## Power
 
-Everything runs from **3.3 V**. USB-C `VBUS` (J5) feeds the on-board **AMS1117-3.3** (U3),
+Everything runs from **3.3 V**. `VBUS` comes from USB-C (J5, through Q2) or from the rack, and feeds the on-board **AMS1117-3.3** (U3),
 which drives `+3V3`. `PWR_FLAG` is on `VBUS` (in the `ESP32-S3` sheet) and `GND`.
 
 The `+3V3` budget is **~1 A total** (ESP32 Wi-Fi peaks ~0.5 A, OLED ~50 mA, the module
@@ -178,6 +179,14 @@ area. The AMS1117 needs VBUS ≥ ~4.4 V (1.1 V dropout).
 `F1` (1 A polyfuse) sits between `+3V3` and the cable rail `+3V3_BUS`, so a short
 on a module or a harness cannot take the LDO down. One `track_strip` is ~120 mA,
 so ~4–6 strips fit before the chain needs its own regulator.
+
+**USB or rack** (`Eurorack` and `ESP32-S3` sheets):
+- **Rack input:** J13, 2×5 header: pins 1–2 = −12 V (red stripe), 3–8 = GND, 9–10 = +12 V. D41 / D42 block a
+  reversed cable.
+- **5 V:** U19 (TPS54202) makes `RACK_5V` (5.18 V), which feeds `VBUS` through D43 (≈ 4.7 V, above the
+  AMS1117's minimum).
+- **Q2 (AO3401A)** joins USB power (`VBUS_USB`) to `VBUS`. It is on with USB only, and `RACK_5V` turns it off, so
+  the rack never feeds the USB port. Both can be plugged in at once.
 
 The audio DAC's analog side (AVDD, CPVDD) has its **own rail, `+3V3_A`**: VBUS → FB1 →
 U6 LD2981 (100 mA low-noise LDO), as in Plaits. Its digital side (DVDD, mode pins) is on
@@ -245,21 +254,22 @@ usable on a 5 V USB-powered board:
 - **Wiring:** 3 GPIOs, any I²S controller in standard (Philips) mode, ESP32 as master, e.g.
   48 kHz / 16- or 32-bit.
 - **Outputs `AUDIO_OUT_L` / `AUDIO_OUT_R`:** 2.1 Vrms (≈ ±3 V peak) ground-centred line level
-  after a 2.2 kΩ / 1 nF RC.
+  after a 2.2 kΩ / 1 nF RC, then two back-to-back 6.2 V zeners and 1 kΩ in series, which protect the DAC
+  from a wrong patch.
   - They leave the sheet as sheet pins and go to the stereo jack **J6** on the root sheet.
-  - **Desktop version (current board):** one Shou Han PJ-313D on the bottom side at the
+  - **Desktop jack:** one Shou Han PJ-313D on the bottom side at the
     top board edge. Tip = L, ring = R, sleeve = GND. A mono plug hears L only; it shorts R
     to ground behind R26 (2.2 kΩ), which does no harm.
-  - **Eurorack version (later):** two mono Thonkiconns (QingPu WQP518MA, the Plaits jack) on the
-    top side, tip and switch tied as in Plaits. Its footprint, positions and fields are kept
-    in `JACKS.md`.
   - Load ≥ 1 kΩ: it is a line out. Headphones work, but quietly.
   - No cable detection: a switch contact would put the ±3 V signal on a GPIO.
-- **Left out on purpose:** Plaits' TL072 inverting stage. It needs ±12 V and makes
-  Eurorack level. Its 1 kΩ output resistor is covered by R25/R26 (2.2 kΩ).
+- **Outputs `RACK_OUT_L` / `RACK_OUT_R` (Eurorack jack):** Plaits' op-amp stage (U18 TL072H, `Eurorack` sheet),
+  gain 2.7, about ±8 V full scale.
+  - It takes its own feed from the DAC pins and reaches only the Thonkiconn holes of J6.
+  - It runs only from the rack's ±12 V: with a Thonkiconn and USB power alone there is no usable sound.
+  - Use a **stereo** Thonkiconn: a mono one ties its switch pin (the right channel here) to the tip when unplugged.
+- **Firmware:** needs a desktop / rack setting. The op-amp inverts, so rack mode must send inverted samples.
 
-For Eurorack level, add a ±12 V op-amp stage later. Research, alternatives and cost are in
-`AUDIO_DAC.md`.
+Research, alternatives and cost are in `AUDIO_DAC.md`.
 
 ## MIDI
 
