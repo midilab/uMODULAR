@@ -1,17 +1,19 @@
 """STEP models for the uone parts KiCad has no 3D model for.
 
-    uv run --no-project --python 3.12 --with cadquery python make_models.py
+    uv run --no-project --python 3.12 --with cadquery python make_models.py [model name ...]
 
 Frame: KiCad's model frame, mm. Origin = footprint origin, X right, Y up, Z away from the
 board face. Simple shapes from the footprint outlines and the project's docs, for fit
 checks and renders, not manufacturer models.
 """
 import os
+import sys
 import cadquery as cq
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 BLACK, CREAM, WHITE = (0.03, 0.03, 0.035), (0.85, 0.80, 0.66), (0.9, 0.9, 0.88)
 METAL, GOLD = (0.70, 0.70, 0.72), (0.83, 0.62, 0.25)
+GREEN = (0.05, 0.30, 0.22)
 GLASS, LIT, BLUE = (0.015, 0.015, 0.02), (0.03, 0.09, 0.2), (0.03, 0.10, 0.32)
 
 
@@ -32,6 +34,8 @@ def slot_y(w, h, z, y0, y1):            # stadium section along Y
 
 
 def save(name, *parts):
+    if sys.argv[1:] and name not in sys.argv[1:]:
+        return
     a = cq.Assembly(name=name)
     for i, (shape, rgb) in enumerate(parts):
         a.add(shape, name=f"p{i}", color=cq.Color(*rgb))
@@ -106,6 +110,29 @@ for i in range(8):
         leads = lead if leads is None else leads.union(lead)
 save("USB_C_Receptacle_G-Switch_GT-USB-7051A_Vertical",
      (shell.cut(base), METAL), (base.union(box(-3.345, 3.345, -0.35, 0.35, 5.8, 10.3)), BLACK), (leads, GOLD))
+
+# Alps EC12E, no switch (datasheet drawing): body 13.2 x 12.4 x 5, bushing 6.8 mm to 10, insulated 6 mm shaft
+# to 20 with a 7 mm long flat (4.5 mm thick), two tabs 14 mm apart outside. Pin A is the origin, axis at (7.5, -2.5)
+EX, EY = 7.5, -2.5
+case = box(EX - 6.6, EX + 6.6, EY - 6.2, EY + 6.2, 0, 4.2)
+plate = box(EX - 5.1, EX + 6.6, EY - 6.2, EY + 6.2, 4.2, 5).union(cyl(EX, EY, 3.4, 5, 10))
+for s in (-1, 1):
+    plate = plate.union(box(EX - 1, EX + 1, *sorted((EY + s * 6.2, EY + s * 7)), -1.0, 5))
+    plate = plate.union(box(EX - 1, EX + 1, *sorted((EY + s * 5.0, EY + s * 6.0)), -3.5, 0))
+leads = None
+for y in (0, -2.5, -5):
+    lead = box(-0.15, 0.9, y - 0.4, y + 0.4, 0.3, 0.6).union(box(-0.15, 0.15, y - 0.4, y + 0.4, -3.5, 0.6))
+    leads = lead if leads is None else leads.union(lead)
+shaft = cyl(EX, EY, 3, 10, 20).cut(box(EX + 1.5, EX + 4, EY - 4, EY + 4, 13, 21))
+save("RotaryEncoder_Alps_EC12E_Vertical_H20mm", (case, GREEN), (plate, METAL), (leads, METAL), (shaft, BLACK))
+
+# 22 x 15 mm jog knob for it (own shape, not a bought part): hollow over the bushing, grip grooves, finger dimple
+knob = cyl(EX, EY, 11, 6.5, 21.5).faces(">Z").edges().chamfer(1.0).faces("<Z").edges().chamfer(0.4)
+knob = knob.cut(cyl(EX, EY, 4, 6, 10.5)).cut(cyl(EX, EY, 3, 6, 20.2).cut(box(EX + 1.5, EX + 4, EY - 4, EY + 4, 13, 21)))
+knob = knob.cut(cq.Workplane("XY").polarArray(11.5, 0, 360, 30).circle(0.8).extrude(12.5).translate((EX, EY, 7.2)))
+knob = knob.cut(cq.Workplane("XY").sphere(6.08).translate((EX - 5.8, EY, 26.08)))  # 8 wide, 1.5 deep, 0.5 above the bore
+assert knob.solids().size() == 1
+save("Knob_Jog_D22mm_H15mm_Shaft6mmD", (knob, BLACK))
 
 # 1812 polyfuse: part not chosen, 1.2 mm height assumed
 save("Fuse_1812_4532Metric", (box(-1.75, 1.75, -1.6, 1.6, 0, 1.2), BLACK),

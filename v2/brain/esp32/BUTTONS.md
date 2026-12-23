@@ -4,11 +4,14 @@ Eight front-panel buttons read through one 74HC165 shift register (the `PUSH8` s
 `push8.kicad_sch`):
 
 - a 4-button D-pad (UP, DOWN, RIGHT, LEFT), left of the display;
-- SHIFT and TRANSPOSE below it, one above the other; TRANSPOSE has its own LED (D45, `STEPS.md`);
-- DEC and INC side by side at the bottom left.
+- TRANSPOSE_1, TRANSPOSE_2 and TRANSPOSE_3 in a row, below the encoder (`ENCODERS.md`); TRANSPOSE_3 has its own LED
+  (D45, `STEPS.md`);
+- SHIFT below them, in the middle.
 
-This is the simple first version. The directional / encoder parts in `DIRECTIONAL.md` can
-take over UP / DOWN / RIGHT / LEFT / DEC / INC later on the same shift-register inputs.
+Names and places since 2026-12-23 (user request). Older notes call D4–D7 DEC, INC, SHIFT and TRANSPOSE.
+
+This is the simple first version. The directional parts in `DIRECTIONAL.md` can
+take over UP / DOWN / RIGHT / LEFT later on the same shift-register inputs.
 
 - Researched: 2026-12-21
 - Prices: USD, qty 1 unless noted. Source: the JLCPCB/LCSC catalog snapshot of 2026-12-19
@@ -103,7 +106,7 @@ site, but they are still in stock at LCSC, and cheaper.
 - The cheap clones (XKB, DEALON) are a fallback. They are not proven on a PO-style panel.
 
 Fields on SW1–SW8: `LCSC` = C139767, `MPN` = SKHMQLE010, `Manufacturer` = Alps Alpine,
-`Function` = UP (D0) … TRANSPOSE (D7).
+`Function` = UP (D0) … SHIFT (D7).
 
 ## Footprint
 
@@ -139,10 +142,10 @@ into the frame goes to ground, not into a `BTN_*` line.
 | D1 | 12 | `BTN_DOWN` | DOWN | SW2 |
 | D2 | 13 | `BTN_RIGHT` | RIGHT | SW3 |
 | D3 | 14 | `BTN_LEFT` | LEFT | SW4 |
-| D4 | 3 | `BTN_DEC` | DEC | SW5 |
-| D5 | 4 | `BTN_INC` | INC | SW6 |
-| D6 | 5 | `BTN_SHIFT` | SHIFT | SW7 |
-| D7 | 6 | `BTN_TRANSPOSE` | TRANSPOSE | SW8 |
+| D4 | 3 | `BTN_TRANSPOSE_1` | TRANSPOSE_1 | SW5 |
+| D5 | 4 | `BTN_TRANSPOSE_2` | TRANSPOSE_2 | SW6 |
+| D6 | 5 | `BTN_TRANSPOSE_3` | TRANSPOSE_3 | SW7 |
+| D7 | 6 | `BTN_SHIFT` | SHIFT | SW8 |
 
 ## Pins and firmware notes
 
@@ -156,7 +159,7 @@ into the frame goes to ground, not into a `BTN_*` line.
   eight buttons, then high to shift. The step LEDs (74HC595) have their own latch, as on the
   v1 ctrl16: `SPI_CS2` on GPIO42.
 - **Read with SPI mode 0, MSB first.** After the load, Q7 already shows **D7**, so one byte
-  reads bit 7 = TRANSPOSE … bit 0 = UP. Invert it so pressed = 1.
+  reads bit 7 = SHIFT … bit 0 = UP. Invert it so pressed = 1.
 - **Clock ≤ 4 MHz.** That is below the 74HC165's guaranteed maximum even at a 2 V supply
   (TI: 5 MHz at 2 V, 25 MHz at 4.5 V, −40 to 85 °C), and 3.3 V sits between the two. R5
   with the pin capacitance (≈ 20 ns) costs nothing at that speed.
@@ -173,10 +176,10 @@ on a PO. The 74HC165 and its small parts moved to the back on 2026-12-23 (user r
 | SW2 | DOWN | (113.6, 82.35) | 90° | front |
 | SW3 | RIGHT | (121.6, 74.35) | 90° | front |
 | SW4 | LEFT | (105.6, 74.35) | 90° | front |
-| SW7 | SHIFT | (113.6, 95.25) | 90° | front |
-| SW8 | TRANSPOSE | (113.6, 106.25) | 90° | front |
-| SW5 | DEC | (109.6, 122.75) | 90° | front |
-| SW6 | INC | (117.6, 122.75) | 90° | front |
+| SW5 | TRANSPOSE_1 | (105.6, 117.25) | 90° | front |
+| SW6 | TRANSPOSE_2 | (113.6, 117.25) | 90° | front |
+| SW7 | TRANSPOSE_3 | (121.6, 117.25) | 90° | front |
+| SW8 | SHIFT | (113.6, 128.25) | 90° | front |
 | U2 | 74HC165 | (135.6, 121.2) | 270° | back |
 | RN13 | Pull-ups D0–D3 | (125.0, 122.0) | 0° | back |
 | RN14 | Pull-ups D4–D7 | (128.4, 122.0) | 180° | back |
@@ -187,10 +190,13 @@ on a PO. The 74HC165 and its small parts moved to the back on 2026-12-23 (user r
 - **The left column** is centred on x = 113.6, halfway between the left case rail and the display window.
 - **D-pad:** centred on y = 74.35, the window's vertical centre. The pitch is 8 mm, a 1 mm
   courtyard gap between neighbours.
-- **SHIFT / TRANSPOSE** are level with rows 1 and 2 of the step matrix (`STEPS.md`).
-- **DEC / INC** are 8 mm apart, halfway between matrix rows 3 and 4.
-- **Do not move TRANSPOSE left:** U1's GND holes come through the front at x = 106.8–110.2,
-  y = 107.4–110.8. Its signal pad is 0.49 mm from them; 0.6 mm further left would short it to GND.
+- **Encoder:** between the D-pad and these buttons, halfway between matrix rows 1 and 2 (`ENCODERS.md`).
+- **TRANSPOSE_1 / _2 / _3** are level with row 3 of the step matrix, at the D-pad's 8 mm pitch.
+- **SHIFT** is level with row 4, centred under the D-pad.
+- **Do not move TRANSPOSE_1 or _2 up or sideways:** U1's GND holes come through the front between them, at x = 106.8–110.2,
+  y = 108.9–112.3. They end just above TRANSPOSE_1's GND pad (same net); TRANSPOSE_2's signal pad is 0.8 mm away.
+- **No printed names:** the buttons have no labels on the board. "TRANSPOSE_1" at the size of the jack labels is wider
+  than the 8 mm pitch.
 - **74HC165 group:** in the shift-register grid below J2 / J3 (`STEPS.md`).
 
 ## Assembly and cost
@@ -223,7 +229,7 @@ stencil $16.42), so **+$57.83 per order** (JLCPCB fee page, 2026-10-22). The opt
 
 - **Or keep Economic** and hand-solder the front. Since the shift registers moved to the back (2026-12-23), that
   is only the switches and LEDs: 40 joints for these eight buttons, 112 for the step matrix and 16 for the
-  jack, USB HOST and TRANSPOSE LEDs, 168 in all, plus 20 for the USB host port J14. Costs of both ways for the whole board: `BOM.md`.
+  jack, USB HOST and TRANSPOSE_3 LEDs, 168 in all, plus 20 for the USB host port J14. Costs of both ways for the whole board: `BOM.md`.
 
 ## Smaller buttons (research, 2026-12-21)
 
@@ -291,9 +297,9 @@ The gain is free board area between buttons for routing and labels, and a tighte
 
 ## Open items
 
-- **J4 front courtyard (13 DRC errors).** The OLED footprint's courtyard covers the whole
-  module on **both** sides (x 120.5–191.5, y 52.5–101.5), so SW3 and matrix rows 1–2 (SW11–SW18, D7–D10)
-  overlap it.
+- **J4 front courtyard (10 DRC errors).** The OLED footprint's courtyard covers the whole
+  module on **both** sides (x 120.5–191.5, y 52.5–101.5), so SW3, matrix row 1 (SW11–SW14, D7–D10)
+  and the encoder (by 0.2 mm) overlap it.
   On the front there is only the window and the 4-pin header, so nothing collides
   physically. The fix is to shrink J4's front courtyard to the window plus the header
   (≈ x 126.75–185.25, y 54.2–89.55); it waits for approval.

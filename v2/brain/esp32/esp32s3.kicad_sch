@@ -4110,10 +4110,6 @@
 		(uuid "ff698ff9-dcf4-469b-8827-f18ad6c4441c")
 	)
 	(no_connect
-		(at 265.43 121.92)
-		(uuid "b30ee093-d25c-4ec0-a481-624838d184a1")
-	)
-	(no_connect
 		(at 265.43 139.7)
 		(uuid "6d6da2dc-ce6d-4621-8932-ac85f85d49fc")
 	)
@@ -4124,10 +4120,6 @@
 	(no_connect
 		(at 265.43 144.78)
 		(uuid "822683ff-b183-48dd-9c64-0e9edb3805c4")
-	)
-	(no_connect
-		(at 234.95 134.62)
-		(uuid "8f138bc4-1337-417a-83c3-9fb869927776")
 	)
 	(no_connect
 		(at 66.04 152.4)
@@ -5111,6 +5103,20 @@
 			(xy 195.58 247.65)
 		)
 		(uuid "370db2d5-f524-4772-b441-a3022877c540")
+	)
+	(wire
+		(pts
+			(xy 234.95 134.62)
+			(xy 229.87 134.62)
+		)
+		(uuid "85fd68a0-63a9-41bd-a152-10cff7c97876")
+	)
+	(wire
+		(pts
+			(xy 265.43 121.92)
+			(xy 267.97 121.92)
+		)
+		(uuid "93dda1b2-065a-4194-b187-32affe4ff725")
 	)
 	(text "USB / rack power switch: Q2 is on with USB only\n(gate low), off when RACK_5V is present."
 		(at 22.86 76.2 0)
@@ -6452,6 +6458,28 @@
 			(justify left)
 		)
 		(uuid "b6acf1b9-cffa-46c2-851d-73734d333927")
+	)
+	(global_label "ENC_B"
+		(shape input)
+		(at 229.87 134.62 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f29e5b16-b526-4359-a96b-6b75887d78b3")
+	)
+	(global_label "ENC_A"
+		(shape input)
+		(at 267.97 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d84521a8-c016-496c-9cce-0ea40384e968")
 	)
 	(hierarchical_label "SPI_MISO_MCU"
 		(shape input)

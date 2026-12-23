@@ -1797,16 +1797,6 @@
 		)
 		(uuid "7314ec7f-d95f-4330-9a4c-d47936b08598")
 	)
-	(label "LED_TRANSPOSE"
-		(at 233.68 49.53 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d4317265-f9fb-4122-8ece-18ea120beb88")
-	)
 	(label "LED_USB_C"
 		(at 124.46 124.46 180)
 		(effects
@@ -1817,7 +1807,17 @@
 		)
 		(uuid "10335b3f-b96c-4e32-bb57-eb73dd79a506")
 	)
-	(label "LED_TRANSPOSE"
+	(label "LED_TRANSPOSE_3"
+		(at 233.68 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ea21793f-a6ef-4d68-a641-12bd2647496c")
+	)
+	(label "LED_TRANSPOSE_3"
 		(at 124.46 127 180)
 		(effects
 			(font
@@ -1825,7 +1825,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "01e57d03-a974-43a8-aa73-c71e4e612881")
+		(uuid "713fec00-97b1-4acb-a505-c61a8f3f2829")
 	)
 	(global_label "+3V3"
 		(shape input)
@@ -2026,11 +2026,10 @@
 		(uuid "d5045268-0213-4764-ace3-adb0e7a4b28d")
 	)
 	
-  
-  (text "Jack, USB HOST and TRANSPOSE LEDs (STEPS.md): one 74HC595 at the end of the step LED chain, same circuit as pushled8.kicad_sch.\nQA-QF = the six jacks, left to right on the front: GATE OUT 2, GATE OUT 1, CLOCK IN, MIDI OUT, MIDI IN, AUDIO. 1 = on, 1k = about 1.4 mA.\nQG = USB HOST (net LED_USB_C, below the front port J14), QH = TRANSPOSE (on the button, SW8). All eight outputs are used.\nSPI_CS2 (GPIO42) shows the LEDs, LED_OE (active low, PWM on GPIO44) dims them with the step LEDs."
+  (text "Jack, USB HOST and TRANSPOSE_3 LEDs (STEPS.md): one 74HC595 at the end of the step LED chain, same circuit as pushled8.kicad_sch.\nQA-QF = the six jacks, left to right on the front: GATE OUT 2, GATE OUT 1, CLOCK IN, MIDI OUT, MIDI IN, AUDIO. 1 = on, 1k = about 1.4 mA.\nQG = USB HOST (net LED_USB_C, below the front port J14), QH = TRANSPOSE_3 (on the button, SW7). All eight outputs are used.\nSPI_CS2 (GPIO42) shows the LEDs, LED_OE (active low, PWM on GPIO44) dims them with the step LEDs."
     (at 25.4 35.56 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "7ce0156b-d1af-43ec-9e0e-4c6823262cbe")
+    (uuid "bd3577f3-56e5-4441-bc65-66968f1ade55")
   )(symbol
 		(lib_id "Device:R_Pack04")
 		(at 132.08 93.98 90)
@@ -3085,15 +3084,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/a68a9f56-2c77-44ce-8b4c-a4525e623d75"
-					(reference "D44")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "Function" "USB HOST"
 			(at 205.74 55.88 0)
 			(hide yes)
@@ -3129,7 +3119,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/a68a9f56-2c77-44ce-8b4c-a4525e623d75"
+					(reference "D44")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:LED")
 		(at 233.68 55.88 90)
@@ -3192,16 +3191,7 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/a68a9f56-2c77-44ce-8b4c-a4525e623d75"
-					(reference "D45")
-					(unit 1)
-				)
-			)
-		)
-	
-		(property "Function" "TRANSPOSE"
+		(property "Function" "TRANSPOSE_3"
 			(at 233.68 55.88 0)
 			(hide yes)
 			(effects
@@ -3236,5 +3226,14 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/a68a9f56-2c77-44ce-8b4c-a4525e623d75"
+					(reference "D45")
+					(unit 1)
+				)
+			)
+		)
+	)
 )

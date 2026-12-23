@@ -145,7 +145,7 @@ ESP32-S2, 46 is input-only, not on the S3). The strapping latches sample them on
 reset; after that they are ordinary GPIOs. Outputs with pull-downs are the safe use for
 them: an input from outside could hold them high at reset and stop the board booting.
 
-**Left free after this:** 3 (the last ADC1 pin), 42, 47, 48, and 43/44 (UART0). Since then 42, 44, 47 and 48 were used too: the current list is in `README.md`.
+**Left free after this:** 3 (the last ADC1 pin), 42, 47, 48, and 43/44 (UART0). Since then all of them were used: the pin map is in `README.md`.
 
 ## Grounding
 

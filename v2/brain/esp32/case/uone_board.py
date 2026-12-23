@@ -37,6 +37,11 @@ def footprints(pcb):
     return out
 
 
+def parked(fps):
+    """Parts put aside next to the board in KiCad (none now): not on the board, so not drawn."""
+    return {r for r, (x, y, _, _) in fps.items() if abs(x - CX) > 50.1 or abs(y - CY) > 50.1}
+
+
 def mat(name, rgb, rough=0.5, metal=0.0, emit=0.0):
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     if m.node_tree is None:
@@ -94,7 +99,8 @@ def load(pcb, z0, coll, rack_coll):
     """Import the board so its underside is at z0. Returns its objects.
 
     Dual jack footprints carry two models, only one is ever soldered: the desktop jack goes to
-    coll with the board, the Eurorack jack to rack_coll.
+    coll with the board, the Eurorack jack to rack_coll. Any other second model
+    (a knob on ENC1, later) stays with the board.
     """
     with tempfile.TemporaryDirectory() as tmp:
         glb = os.path.join(tmp, "uone.glb")
@@ -125,6 +131,8 @@ def load(pcb, z0, coll, rack_coll):
     def top(items):
         return max((mw @ v.co).z for o, mw in items for v in o.data.vertices)
 
+    fps = footprints(pcb)
+    aside = parked(fps)
     models = {}
     for o in new:
         if o.type == "MESH":
@@ -135,14 +143,20 @@ def load(pcb, z0, coll, rack_coll):
         first, *second = sorted(nodes.values(), key=top) if len(nodes) > 1 else nodes.values()
         groups[ref] = first
         if second:                       # the taller one stands on the front
-            groups[ref + RACK] = second[0]
+            groups[ref + (RACK if ref.startswith("J") else " knob")] = second[0]
     out = []
-    for ref in NOT_FITTED & set(groups):
-        del groups[ref]
+    for name in [n for n in groups if n.split()[0] in NOT_FITTED | aside]:
+        del groups[name]
     for ref, items in groups.items():
         for i, (o, mw) in enumerate(items):
             me = o.data.copy()
             me.transform(mw)
+            if ref == "board" and aside:             # pads and silkscreen of the parked parts
+                bm = bmesh.new()
+                bm.from_mesh(me)
+                bmesh.ops.delete(bm, geom=[v for v in bm.verts if max(abs(v.co.x), abs(v.co.y)) > 50.1], context="VERTS")
+                bm.to_mesh(me)
+                bm.free()
             ob = bpy.data.objects.new("tmp", me)
             coll.objects.link(ob)
             out.append((ref, ob))
@@ -162,7 +176,6 @@ def load(pcb, z0, coll, rack_coll):
             if ref.endswith(RACK):
                 coll.objects.unlink(ob)
                 rack_coll.objects.link(ob)
-    fps = footprints(pcb)
     draw_card(fps, z0, coll)
     bpy.data.orphans_purge(do_recursive=True)
     co = [v.co for o in coll.objects if o.name.startswith("board layer") for v in o.data.vertices]
@@ -170,10 +183,11 @@ def load(pcb, z0, coll, rack_coll):
         lo, hi = min(c[i] for c in co), max(c[i] for c in co)
         assert abs(lo + 50) < 0.1 and abs(hi - 50) < 0.1, f"board not 100 mm / centred: {lo} {hi}"
     have = {o.name.split()[0].split(".")[0] for o in coll.objects}
-    missing = sorted(set(fps) - have - {"KO1"} - NOT_FITTED)
+    missing = sorted(set(fps) - have - {"KO1"} - NOT_FITTED - aside)
     print(f"board: {len(fps)} footprints; model file not found: {no_model or 'none'};"
           f" not in the scene: {missing or 'none'};"
           f" left out (rack only): {sorted(NOT_FITTED & set(fps)) or 'none'};"
+          f" parked beside the board: {sorted(aside) or 'none'};"
           f" Eurorack jacks: {sorted(o.name.split()[0] for o in rack_coll.objects) or 'none'}")
     return list(coll.objects)
 

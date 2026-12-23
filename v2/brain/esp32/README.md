@@ -5,8 +5,8 @@ MCU (ESP32-S3-WROOM-1-N16R8 module, embedded on the `ESP32-S3` sub-sheet), the S
 front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet), MIDI IN / OUT on
 3.5 mm TRS jacks (`MIDI` sub-sheet), a Eurorack clock input and two gate outputs
 (`Gate` sub-sheet), eight front-panel buttons on a 74HC165 (`PUSH8` sub-sheet), and a
-4 × 4 matrix of 16 buttons + 16 LEDs for steps, tracks and mutes (`PUSHLED8_ROW1`, `_ROW2`), and an LED for each 3.5 mm jack
-(`LED8_JACKS`). 100 x 100 mm.
+4 × 4 matrix of 16 buttons + 16 LEDs for steps, tracks and mutes (`PUSHLED8_ROW1`, `_ROW2`), an LED for each 3.5 mm jack
+(`LED8_JACKS`), and a smooth encoder for a jog-style knob (ENC1). 100 x 100 mm.
 
 ## Files
 
@@ -18,9 +18,9 @@ front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet), MIDI IN / OUT 
 | `eurorack.kicad_sch` | `Eurorack` sub-sheet (A4): rack power input (±12 V, 12 V → 5 V converter) and the Plaits op-amp output stage, used only with the Eurorack audio jack |
 | `midi.kicad_sch` | `MIDI` sub-sheet (A4): MIDI IN (H11L1 opto) and MIDI OUT (74LVC1G07 buffer) on TRS Type A jacks, CA-033 3.3 V values |
 | `gate.kicad_sch` | `Gate` sub-sheet (A4): Eurorack CLOCK IN (NPN level shifter, Mutable Marbles circuit) and two 0 / +5 V GATE OUTs (SN74LV1T34 buffer + 1 kΩ) |
-| `push8.kicad_sch` | `PUSH8` sub-sheet (A4): 74HC165 reading the 8 front-panel buttons (D-pad, DEC / INC, SHIFT / TRANSPOSE), Alps SKHMQLE010 |
+| `push8.kicad_sch` | `PUSH8` sub-sheet (A4): 74HC165 reading the 8 front-panel buttons (D-pad, TRANSPOSE_1 to _3, SHIFT), Alps SKHMQLE010 |
 | `pushled8.kicad_sch` | 8 buttons + 8 LEDs (A4), used twice: `PUSHLED8_ROW1` (matrix rows 1–2), `_ROW2` (rows 3–4) |
-| `led8.kicad_sch` | `LED8_JACKS` sub-sheet (A4): 74HC595 at the end of the LED chain, LEDs of the six jacks, the USB host port and the TRANSPOSE button |
+| `led8.kicad_sch` | `LED8_JACKS` sub-sheet (A4): 74HC595 at the end of the LED chain, LEDs of the six jacks, the USB host port and the TRANSPOSE_3 button |
 | `ESP32S3_EMBED.md` | Research and JLCPCB cost for embedding the ESP32-S3 (replaces the plug-in DevKitC-1) |
 | `AUDIO_DAC.md` | Research on I²S DACs / codecs, the chosen Plaits-derived design and its JLCPCB cost |
 | `MIDI.md` | MIDI research: UART choice, TRS Type A, receiver comparison, circuit values and JLCPCB cost |
@@ -30,12 +30,14 @@ front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet), MIDI IN / OUT 
 | `BUTTONS.md` | Front-panel button research (Pocket Operator Alps SKHM), the push8 circuit, button map, placement and JLCPCB cost |
 | `STEPS.md` | Step matrix: Pocket Operator LED research, circuit, chain order, firmware, placement and JLCPCB cost |
 | `DIRECTIONAL.md` | Research on directional / joystick + encoder parts (a later upgrade of the D-pad) |
+| `ENCODERS.md` | The jog-style encoder ENC1: compared parts, circuit, pins, firmware notes, placement and knob |
+| `JOG-WHELL.md` | Research on a real mini jog wheel (bearing + magnet): the space, the options that fit, and links to every jog wheel found (not built) |
 | `CASE.md` | Desktop case research and design: 3D-printed side rails, the 4 mm left / right keep-out rule for every v2 board, uone's SD opening, antenna pocket and OLED relief, printing |
 | `case/` | Blender files for the case: `build_rails.py` (parametric build), `uone_board.py` (loads the current uone board and checks the fit), `uone_case.blend`, STLs `uone_rail_left` / `uone_rail_right` (uone) and `rail_left` / `rail_right` (generic), preview renders |
 | `BOM.md` | Full parts list with prices, PCB and JLCPCB assembly costs, and the total per board for 5, 10 and 50 boards |
 | `design-intake.md` | Design requirements record (rails, fab, assembly…) |
 | `components.kicad_sym` | The project's symbol library (nicknames `Espressif` and `uMODULAR` in `sym-lib-table`, same file): vendored Espressif `ESP32-S3-DevKitC` symbol (CC-BY-SA 4.0) and `CaseRail_KeepOut` (KO1, the case-rail keep-out marker) |
-| `components.3dshapes/` | 3D models (STEP) for the parts KiCad's library has none for: OLED module, PJ-313D, stereo Thonkiconn, SKHM, TS-1187A, JST PH SMD, USB-C (J5 and the vertical J14), 1812 polyfuse, WS2812B-2020. Simple shapes for fit checks and renders, made by `make_models.py` (the command is in the file). If you run *Update Footprints from Library* with 3D models on J2, J3, J5, J14, F1, D4, SW9 or SW10, KiCad puts its own missing path back |
+| `components.3dshapes/` | 3D models (STEP) for the parts KiCad's library has none for: OLED module, PJ-313D, stereo Thonkiconn, SKHM, TS-1187A, JST PH SMD, USB-C (J5 and the vertical J14), 1812 polyfuse, WS2812B-2020, the EC12E encoder, and a draft knob for it (not used yet). Simple shapes for fit checks and renders, made by `make_models.py` (the command is in the file). If you run *Update Footprints from Library* with 3D models on J2, J3, J5, J14, F1, D4, SW9, SW10 or ENC1, KiCad puts its own missing path back |
 | `components.pretty/` | The project's footprint library (nickname `uMODULAR` in `fp-lib-table`): `ESP32-S3-DevKitC` (Espressif, CC-BY-SA 4.0), `OLED_2.42in_SSD1309_128x64_Window_TopHeader` (used) and `OLED_2.42in_SSD1309_128x64_Window` (dual header, kept for later), `Jack_3.5mm_ShouHan_PJ-313D_Horizontal` (J6, J8–J12, drawn from the Shou Han datasheet), `SW_Alps_SKHM_6.2x6.5mm` (SW1–SW8, SW11–SW26, from the Alps catalog drawing), `CaseRail_KeepOut_4mm_100x100` (any v2 board) and `CaseRail_KeepOut_4mm_100x100_uone` (KO1, with the SD / antenna gaps), and copies of the `lib/uMODULAR.pretty` parts (`PY32F003_TSSOP-20`, `SW_Cherry_MX_tact_Dual`, `LED_3mm_0805_Dual`) |
 | `sym-lib-table` / `fp-lib-table` | Project library tables, all paths `${KIPRJMOD}/…` so the folder is self-contained |
 
@@ -44,10 +46,10 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 ## Board layout
 
 - Outline 100 x 100 mm.
-- The **front** has only the display (J4), the 24 buttons (SW1–SW8, SW11–SW26), the 24 LEDs (D7–D22,
-  D31–D36, D44, D45) and the USB host port (J14). Everything else sits on the **back** (B.Cu), the shift registers included (since 2026-12-23).
-- The front is the panel face. Left column, top to bottom: D-pad, SHIFT, TRANSPOSE, DEC / INC
-  (`BUTTONS.md`). On the right: the display window, with the 4 × 4 step matrix below it, exactly as
+- The **front** has only the display (J4), 24 buttons (SW1–SW8, SW11–SW26), the 24 LEDs (D7–D22,
+  D31–D36, D44, D45), the USB host port (J14) and the encoder (ENC1). Everything else sits on the **back** (B.Cu), the shift registers included (since 2026-12-23).
+- The front is the panel face. Left column, top to bottom: D-pad, encoder (`ENCODERS.md`) beside matrix rows 1 and 2,
+  TRANSPOSE_1 / _2 / _3 at row 3, SHIFT at row 4 (`BUTTONS.md`). On the right: the display window, with the 4 × 4 step matrix below it, exactly as
   wide as the window (`STEPS.md`).
 - The OLED window is cut in the board itself (Edge.Cuts inside J4's footprint).
 - No screws or holes: the board is held by two 3D-printed side rails (`CASE.md`). Keep the
@@ -97,17 +99,19 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 | R30, R31–R33 | Resistor | 10 Ω / 3 × 100 Ω, 1206 | `Resistor_SMD:R_1206_3216Metric` | MIDI OUT RC (tip) and RA = 33.3 Ω 0.75 W (ring), CA-033 3.3 V values. |
 | C23 | Capacitor | 100 nF, 0603 | `Capacitor_SMD:C_0603_1608Metric` | MIDI IN sleeve to GND (RF only; no DC path, per CA-033). |
 | J10, J11, J12 | Shou Han **PJ-313D** (C668608), ×3 | 3.5 mm jack used mono; PJ-313D or Thonkiconn, same signals | `uMODULAR:Jack_3.5mm_Dual_PJ-313D_Thonkiconn` | **J10 = CLOCK IN, J11 = GATE OUT 1, J12 = GATE OUT 2** (tip = signal, sleeve = GND, ring not connected). On the `Gate` sheet. Bottom side, top board edge (J12 x = 105.68, J11 x = 117.68, J10 x = 129.68). See [Clock and gates](#clock-and-gates). |
-| SW1–SW8 | Alps **SKHMQLE010** (C139767), ×8 | 6.2 x 6.5 x 3.1 mm tact, 1.57 N, 300 000 cycles, ground terminal | `uMODULAR:SW_Alps_SKHM_6.2x6.5mm` | Front side. SW1–SW4 = UP / DOWN / RIGHT / LEFT, SW5 / SW6 = DEC / INC, SW7 / SW8 = SHIFT / TRANSPOSE. The Pocket Operator's SKHM family. `SH` (frame) to GND. See [Buttons](#buttons). |
+| SW1–SW8 | Alps **SKHMQLE010** (C139767), ×8 | 6.2 x 6.5 x 3.1 mm tact, 1.57 N, 300 000 cycles, ground terminal | `uMODULAR:SW_Alps_SKHM_6.2x6.5mm` | Front side. SW1–SW4 = UP / DOWN / RIGHT / LEFT, SW5–SW7 = TRANSPOSE_1 / _2 / _3, SW8 = SHIFT. The Pocket Operator's SKHM family. `SH` (frame) to GND. See [Buttons](#buttons). |
+| ENC1 | Alps **EC12E24104A6** (C351237) | encoder without clicks, 24 pulses per turn, 20 mm shaft | `Rotary_Encoder:RotaryEncoder_Alps_EC12E_Vertical_H20mm` | Front side, through-hole, for a plastic knob up to 22 mm. See `ENCODERS.md`. |
+| R63, R64 / R65, R66 / C51, C52 | Resistor / resistor / capacitor | 5.1 kΩ / 1 kΩ / 10 nF, 0603 | `Resistor_SMD:R_0603_1608Metric`, `Capacitor_SMD:C_0603_1608Metric` | Back side. ENC1's pull-ups, series resistors and filters, for A / B. |
 | U2 | Nexperia **74HC165D,653** (C5613) | 8-bit PISO shift register, SO-16 | `Package_SO:SOIC-16_3.9x9.9mm_P1.27mm` | Back side. On the `PUSH8` sheet: PL = `SPI_CS`, CP = `SPI_CLOCK`, Q7 → R5 2.2 kΩ → `SPI_MISO_MCU`, CE to GND, C3 100 nF. |
 | RN13, RN14 | UNI-ROYAL **4D03WGJ0103T5E** (C29718), ×2 | 4 × 10 kΩ array | `Resistor_SMD:R_Array_Convex_4x0603` | Back side. SW1–SW8 pull-ups to `+3V3` (pressed = 0), same part as the step matrix. |
 | R7 | Resistor | 10 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Back side. Pull-up on U2's chain-in DS. |
 | R5 | Resistor | 2.2 kΩ, 0603 | same | Back side. In series with U2's Q7, on the button data line. |
 | SW11–SW26 | Alps **SKHMQLE010** (C139767), ×16 | as SW1–SW8 | `uMODULAR:SW_Alps_SKHM_6.2x6.5mm` | Front side. Step buttons 1–16, left to right, top to bottom. See `STEPS.md`. |
 | D7–D22 | **KT-0603R** red LED (C2286), ×16 | 0603, ≈ 1.4 mA | `LED_SMD:LED_0603_1608Metric` | Front side. Step LEDs, one under each step button. |
-| D31–D36, D44, D45 | **KT-0603R** red LED (C2286), ×8 | as D7–D22 | same | Front side. Jack LEDs, one above each 3.5 mm jack, at the board edge; D44 below the USB host port, D45 on the TRANSPOSE button. See `STEPS.md`. |
+| D31–D36, D44, D45 | **KT-0603R** red LED (C2286), ×8 | as D7–D22 | same | Front side. Jack LEDs, one above each 3.5 mm jack, at the board edge; D44 below the USB host port, D45 on the TRANSPOSE_3 button (SW7). See `STEPS.md`. |
 | U11, U13 | Nexperia **74HC165D,653** (C5613) | as U2 | `Package_SO:SOIC-16_3.9x9.9mm_P1.27mm` | Back side. Step buttons 1–8 (U11) and 9–16 (U13), chained into U2. |
 | U12, U14 | Nexperia **74HC595D,118** (C5947) | 8-bit SIPO shift register, SO-16 | same | Back side. Step LEDs 1–8 (U12) and 9–16 (U14). |
-| U17 | Nexperia **74HC595D,118** (C5947) | as U12 | same | Back side. Jack, USB HOST and TRANSPOSE LEDs, last in the LED chain. |
+| U17 | Nexperia **74HC595D,118** (C5947) | as U12 | same | Back side. Jack, USB HOST and TRANSPOSE_3 LEDs, last in the LED chain. |
 | RN1, RN2, RN5, RN6 | UNI-ROYAL **4D03WGJ0103T5E** (C29718) | 4 × 10 kΩ array | `Resistor_SMD:R_Array_Convex_4x0603` | Back side. Step button pull-ups. |
 | RN3, RN4, RN7, RN8, RN15, RN16 | 4 × 1 kΩ array (C20197) | 1 kΩ | same | Back side. Step LED resistors; RN15 / RN16 for the LEDs on U17. |
 | R41, R42, R44 | Resistor | 10 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Back side. Pull-ups on the two button-chain inputs and on `LED_OE`. |
@@ -138,9 +142,10 @@ them. The other parts sit with their own circuit:
 | U22, R58, R59 | behind J14 (178.7, 49.7) and left of it (173, 47–48.5) | ESD clamp and CC resistors at the host port |
 | U20, U21, R60–R62, C48–C50 | right of J14 (181–189, 40–52) | USB switch and the host port's 5 V switch, between J5 and J14 |
 | U3, C5, C6, F1 | between U1 and J2 (126.9, 103–120) | Short `+3V3` to the module and to the bus fuse; far from the audio |
-| C8, C7, C4, R23 | above U1's pins 2 / 3 | Module decoupling and the EN delay |
-| D3, R24, SW9 (RST), SW10 (BOOT) | above U1, y = 88–96 | Close to the module; RST on the EN pin's side, BOOT on the GPIO0 pin's side |
-| D4, C9 | below U1's pin 31 (112.8, 122.8) | 3 mm from the `RGB_DIN` pin |
+| C8, C7, C4, R23 | above U1's pins 1–4 (99–106, 99–102) | Module decoupling and the EN delay |
+| D3, R24, SW9 (RST), SW10 (BOOT) | above U1, y = 86–96 | Close to the module; RST on the EN pin's side. BOOT is above the encoder's pins, its label beside it |
+| D4, C9 | below U1's pin 31 (112.8, 124.3) | 3 mm from the `RGB_DIN` pin |
+| R63–R66, C51, C52 | behind ENC1, below its pins (111.3 and 115.9, 95–100) | Pull-ups and filters at the encoder |
 | C1, C2, R1–R4 | beside J1's contacts | Card supply and pull-ups |
 | D1, R15–R17 / D2, R18–R20 | left of J2 / between J2 and J3 | ESD and pull-ups next to the bus pins, out of the cables' way |
 | R25, C18, R45, D37, D38 / R26, C19, R46, D39, D40 | both sides of J6 (155–173, 36–51) | The desktop output filter and DAC protection end the long trace at the jack |
@@ -160,7 +165,7 @@ them. The other parts sit with their own circuit:
 parts for the plugs, and place nothing taller than the SO-16 chips (1.75 mm) below that strip.
 
 > **⚠ Before routing: keep the ESP32 antenna area empty.** No tracks, vias, copper pour or parts, on
-> **either face**, from the left board edge to **x = 99.25**, between **y = 86.6 and 134.5**.
+> **either face**, from the left board edge to **x = 99.25**, between **y = 88.1 and 134.5**.
 >
 > - U1's antenna sits over the board there. Copper under it costs far more Wi-Fi / Bluetooth range than
 >   the board material does.
@@ -193,7 +198,10 @@ parts for the plugs, and place nothing taller than the SO-16 chips (1.75 mm) bel
   copper behind U5 and U18 (x = 170–185, y = 102–124) as solid GND as far as possible. Since 2026-12-23 the
   last matrix column (SW18, SW22, D14, D18) sits there: take its button and LED tracks out by the shortest way,
   and not across the DAC or op-amp outputs. The LED tracks carry the PWM dimming.
-- **SD card:** J1 → U1's right side through the free lane x = 119.5–123.
+- **SD card:** J1 → U1's right side through the free lane x = 119.5–123. Beside the encoder's
+  right tab (y = 99–102.5) it is narrower: x = 120.7–123.
+- **Encoder:** `ENC_B` runs from R66 to U1 pin 15, close by; `ENC_A` from R65 to pin 37, on U1's far side. Both are slow
+  signals; keep them out of the antenna area. If they cross badly, swap A and B: only the counting direction changes.
 - **GND:** one net, not split into analog and digital. Put copper and vias around
   U3's tab for heat.
 
@@ -261,6 +269,8 @@ a second `PWR_FLAG` marks U6's input (after the ferrite).
 | `CLOCK_IN` | 23 | 21 | Eurorack clock from J10 via Q1. **Active low**: interrupt on the falling edge |
 | `GATE_1` | 26 | 45 | Gate out J11 via U9. Strapping pin (VDD_SPI): R37 100 k pull-down keeps it 0 at reset |
 | `GATE_2` | 16 | 46 | Gate out J12 via U10. Strapping pin (boot mode): R38 100 k pull-down keeps it 0 at reset |
+| `ENC_A` | 37 | 43 | Encoder ENC1, counted by PCNT. Prints the boot log at reset; R65 1 kΩ protects it |
+| `ENC_B` | 15 | 3 | Encoder ENC1. Strapping pin for the JTAG source only, ignored by default |
 
 `SD_*` uses SPI2/FSPI. DET_A is tied to GND and DET_B has a 10 k pull-up, so a
 card reads low.
@@ -268,10 +278,11 @@ card reads low.
 Both I²C buses go through the GPIO matrix, so the pin choice is firmware
 routing, not hardware. The chosen pins avoid the strapping pins (0/3/45/46),
 USB (19/20), UART0 (43/44) and the SD set. The two gate outputs use 45/46 on purpose:
-an output with a pull-down is the one safe load for a pin that must be low at reset.
+an output with a pull-down is the one safe load for a pin that must be low at reset. The encoder uses 3 and 43
+because they were the last free ones.
 
-**Free GPIOs:** 3 (the last ADC1 pin, a strapping pin) and 43 (UART0 TX: prints the boot log).
-47/48 went to the USB host port; the encoder will use two PUSH8 inputs instead (user, 2026-12-23).
+**Free GPIOs:** none. The last two, 3 and 43, went to the encoder (user, 2026-12-23), so the firmware console must
+use USB-Serial/JTAG, not UART0. All eight PUSH8 inputs are used too.
 
 ## Audio
 
@@ -358,16 +369,16 @@ The `PUSH8` sub-sheet reads eight front-panel buttons through one **74HC165** (U
 | D1 | DOWN | SW2 | D-pad |
 | D2 | RIGHT | SW3 | D-pad |
 | D3 | LEFT | SW4 | D-pad |
-| D4 | DEC | SW5 | bottom left, between matrix rows 3 and 4 |
-| D5 | INC | SW6 | right of DEC |
-| D6 | SHIFT | SW7 | under the D-pad, level with matrix row 1 |
-| D7 | TRANSPOSE | SW8 | under SHIFT, level with matrix row 2; its LED is D45 |
+| D4 | TRANSPOSE_1 | SW5 | below the encoder, left, level with matrix row 3 |
+| D5 | TRANSPOSE_2 | SW6 | below the encoder, middle |
+| D6 | TRANSPOSE_3 | SW7 | below the encoder, right; its LED is D45 |
+| D7 | SHIFT | SW8 | under TRANSPOSE_2, level with matrix row 4 |
 
 - **The buttons:** Alps SKHMQLE010, the same SKHM family as the Teenage Engineering Pocket
   Operator, on the front side. The D-pad is centred on the display window's vertical centre;
   the whole left column is centred between the left case rail and the window.
 - **The signals:** 10 kΩ pull-ups, so **pressed = 0**. Latch with `SPI_CS` (GPIO4, low =
-  load), then read one byte in SPI mode 0, MSB first, ≤ 4 MHz: bit 7 = TRANSPOSE … bit 0 = UP.
+  load), then read one byte in SPI mode 0, MSB first, ≤ 4 MHz: bit 7 = SHIFT … bit 0 = UP.
 - **Assembly:** these and the step matrix are on the front, so JLCPCB needs Standard (double-sided)
   PCBA, or hand-soldering: 24 buttons and 24 LEDs, 168 joints. See `BOM.md`.
 
@@ -378,7 +389,7 @@ Research, footprint, placement and cost: `BUTTONS.md`.
 Four rows of 4 buttons with a red LED under each (SW11–SW26, D7–D22), below the display and as wide as
 its window. Button 1 is top left, 16 bottom right. The buttons chain
 into U2, so one 3-byte SPI transfer reads all 24 buttons and sends the 16 step LEDs and the eight
-jack, USB HOST and TRANSPOSE LEDs. PWM on
+jack, USB HOST and TRANSPOSE_3 LEDs. PWM on
 `LED_OE` sets the brightness of all of them. LED choice, byte order and cost: `STEPS.md`.
 
 ## Bus
@@ -518,6 +529,9 @@ one net per pin.
 - op-forums, Pocket Operator spare parts: https://op-forums.com/t/replacement-parts/3947
 - TI SN74HC165 datasheet: https://www.ti.com/lit/ds/symlink/sn74hc165.pdf
 - Research and cost: `BUTTONS.md`
+
+**Jog-style encoder (Alps EC12E24104A6)**
+- Datasheet page, compared parts and firmware: `ENCODERS.md`
 
 **Clock in / gate out (Eurorack)**
 - Doepfer A-100 technical details: https://doepfer.de/a100_man/a100t_e.htm

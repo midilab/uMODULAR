@@ -79,7 +79,7 @@ uone has three parts at its side edges (positions from the live board, 2026-12-2
 
 | Part | Where | What the rail does |
 |---|---|---|
-| U1 ESP32-S3-WROOM-1 (back) | The module ends **0.3 mm inside** the left edge (moved inwards by the user, 2026-12-22), so the whole 6 mm antenna is over the board, with no copper under it; y 101.6–119.6 | `uone_rail_left` has a **closed pocket**, open only towards the board: 22 mm long, 3 mm deep, 3.3 mm of air past the antenna and 2 mm at its sides. The antenna is covered outside (1 mm wall), above and below |
+| U1 ESP32-S3-WROOM-1 (back) | The module ends **0.3 mm inside** the left edge (moved inwards by the user, 2026-12-22), so the whole 6 mm antenna is over the board, with no copper under it; y 103.1–121.1 | `uone_rail_left` has a **closed pocket**, open only towards the board: 22 mm long, 3 mm deep, 3.3 mm of air past the antenna and 2 mm at its sides. The antenna is covered outside (1 mm wall), above and below |
 | J1 microSD (back) | The socket is 1.1 mm from the left edge; the card sticks out 3.7 mm; y 71.6–85.5 | **Opening through the left wall** only at the card: 17 × 8 mm inside, flared towards the outside for a finger, with a 1.2 mm floor. The card end sits 0.3 mm inside the outer face |
 | J4 OLED module (back, under the window) | The module PCB ends **1.94 mm** from the right edge, inside the 4 mm strip. **Accepted uone exception** (user, 2026-12-22): KO1 has a gap here | `uone_rail_right` has no **bottom lip** along the module (50 mm); the wall behind stays solid. The board is held by the lip before and after it |
 
@@ -88,7 +88,7 @@ the left **back** strip at the rail openings (local y −16…4 and 12…40). Th
 the OLED module on both faces (local y −32.5…17.5): J4's courtyard covers the module on both
 sides. The left front strip is full. Place nothing else in the gaps.
 
-**Fit check** (2026-12-23, all 216 footprints of the current board except J13, 7 mm rails; runs on every build):
+**Fit check** (2026-12-23, all 223 footprints of the current board except J13, 7 mm rails; runs on every build):
 
 | Rail | Parts touching it | Closest parts |
 |---|---|---|
@@ -98,7 +98,8 @@ sides. The left front strip is full. Place nothing else in the gaps.
 - The board itself touches the rails only at the slot floor and the crush ribs, as planned.
 - Lowest parts above the desk: J2 / J3 2.4 mm, OLED header pins 2.5 mm (assumed length: trim
   the real ones), jacks 2.9 mm. Keep loose metal off the desk under the board.
-- **Highest part on the front:** the USB host port J14, 10.5 mm above the board.
+- **Highest part on the front:** the encoder shaft, 20 mm above the board (`ENCODERS.md`; no knob in the model yet), then the USB host port J14,
+  10.5 mm.
 - **J13 (rack power header) is left out:** it is soldered on rack builds only. At about 9 mm it is taller than
   the 8 mm under the board, so don't fit it on a board that goes in these rails.
 - Mesh check: all four rails are closed meshes with 0 non-manifold edges.

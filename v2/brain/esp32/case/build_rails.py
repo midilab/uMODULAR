@@ -60,7 +60,7 @@ RIBS_UONE_RIGHT = [(-48, -40), (-30, -22), (36, 44)]
 
 # uone openings (y ranges in Blender coords; z relative to the board underside). The rails
 # stay solid everywhere else.
-ANT_Y = (-37.0, -15.0)      # ESP32 module y -35.1..-17.1: closed pocket, 2 mm side space
+ANT_Y = (-38.5, -16.5)      # ESP32 module y -36.6..-18.6: closed pocket, 2 mm side space
 ANT_DEPTH = 3.0             # pocket depth from the board edge (the antenna ends 0.3 inside it: 3.3 air)
 ANT_DOWN = 5.0              # pocket floor below the board (module is 3.2 mm high)
 SD_Y = (-2.5, 14.5)         # microSD socket y -1.0..12.9: opening through the wall

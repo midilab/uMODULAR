@@ -2030,66 +2030,6 @@
 		(uuid "1b8ecc76-d680-46ea-8fac-7e966f79b40a")
 	)
 	(label "BTN_UP"
-		(at 137.16 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9ed037a0-a2a5-4a3a-8d00-3142fc47794e")
-	)
-	(label "BTN_DOWN"
-		(at 152.4 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "42aedae6-e47f-483f-8239-dd0040621d95")
-	)
-	(label "BTN_RIGHT"
-		(at 167.64 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e698c160-1c10-4102-a773-542b8c933d9c")
-	)
-	(label "BTN_LEFT"
-		(at 182.88 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fa3b3a49-02e9-49dc-84ab-69aa2be4ed09")
-	)
-	(label "BTN_DEC"
-		(at 198.12 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b93493d6-0d09-4874-8c3e-46851c2c857c")
-	)
-	(label "BTN_INC"
-		(at 213.36 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "df974f0a-4870-42ce-b7e6-9802d7fe3d95")
-	)
-	(label "BTN_UP"
 		(at 127 114.3 0)
 		(effects
 			(font
@@ -2128,26 +2068,6 @@
 			(justify left bottom)
 		)
 		(uuid "c694304a-7034-498a-bb18-592959fd00f1")
-	)
-	(label "BTN_DEC"
-		(at 127 104.14 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fb398b17-180d-4707-84ce-a8337845f3f8")
-	)
-	(label "BTN_INC"
-		(at 127 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6aa6dec4-2531-4fae-a38e-501939c2b120")
 	)
 	(label "BTN_UP"
 		(at 172.72 116.84 180)
@@ -2189,47 +2109,107 @@
 		)
 		(uuid "1ef6e72d-b4c8-4e14-a422-12b034be0169")
 	)
-	(label "BTN_DEC"
-		(at 187.96 88.9 0)
+	(label "BTN_UP"
+		(at 137.16 63.5 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "88ba8668-2af1-40bf-9ac0-0a0b277baf98")
+		(uuid "fd21509e-a8db-4aec-a941-c63e7a2ecb05")
 	)
-	(label "BTN_INC"
-		(at 187.96 91.44 0)
+	(label "BTN_DOWN"
+		(at 152.4 63.5 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "10018922-34dc-4e17-bd84-c5bf8d86ef73")
+		(uuid "6c6bf178-2caf-4767-89e1-d9d622fc502d")
+	)
+	(label "BTN_RIGHT"
+		(at 167.64 63.5 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b0fcb3e8-92d1-4dee-b758-c3ed3bb9b141")
+	)
+	(label "BTN_LEFT"
+		(at 182.88 63.5 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "184e3212-f55e-4d51-a91c-ae882950d026")
+	)
+	(label "BTN_TRANSPOSE_1"
+		(at 198.12 63.5 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6f2f3c24-ea0f-4ca3-a5be-1f1d3a305169")
+	)
+	(label "BTN_TRANSPOSE_2"
+		(at 213.36 63.5 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f2fc9bc5-083b-48f5-9609-d00c0ff873a4")
+	)
+	(label "BTN_TRANSPOSE_3"
+		(at 228.6 63.5 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c0ec420d-a676-4bd2-ae55-a97f2ee04ae4")
 	)
 	(label "BTN_SHIFT"
-		(at 228.6 63.5 0)
+		(at 243.84 63.5 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9130d79d-01de-48df-818a-95694d70f998")
+	)
+	(label "BTN_TRANSPOSE_1"
+		(at 127 104.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "850300c3-abdc-4272-850e-87fa6c18be38")
+		(uuid "180bc756-8435-407a-857e-466875d5de01")
 	)
-	(label "BTN_TRANSPOSE"
-		(at 243.84 63.5 0)
+	(label "BTN_TRANSPOSE_2"
+		(at 127 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "44626039-bd1b-4813-b58d-dee96692cbb6")
+		(uuid "69583d01-7105-470b-b0a9-affafc43d69c")
 	)
-	(label "BTN_SHIFT"
+	(label "BTN_TRANSPOSE_3"
 		(at 127 99.06 0)
 		(effects
 			(font
@@ -2237,9 +2217,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "63ff2353-97d1-4de4-b643-e4162e8d8dc5")
+		(uuid "59be3a6c-fb2c-433b-87f4-4e4b05b9b342")
 	)
-	(label "BTN_TRANSPOSE"
+	(label "BTN_SHIFT"
 		(at 127 96.52 0)
 		(effects
 			(font
@@ -2247,9 +2227,29 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4d58ed86-fe78-41c0-90f1-cadb424593f3")
+		(uuid "f891ae05-0985-4d60-b284-b3cc1124cf3b")
 	)
-	(label "BTN_SHIFT"
+	(label "BTN_TRANSPOSE_1"
+		(at 187.96 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a80851ec-a5b6-4e50-b136-8ce725dae02c")
+	)
+	(label "BTN_TRANSPOSE_2"
+		(at 187.96 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9db3171c-f83b-4961-91b9-1746ab4a755f")
+	)
+	(label "BTN_TRANSPOSE_3"
 		(at 187.96 93.98 0)
 		(effects
 			(font
@@ -2257,9 +2257,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "190a7652-9a87-4c89-82ae-2ee81dccf7a6")
+		(uuid "95456407-c7e2-4c4e-9f10-61428c6b91fa")
 	)
-	(label "BTN_TRANSPOSE"
+	(label "BTN_SHIFT"
 		(at 187.96 96.52 0)
 		(effects
 			(font
@@ -2267,7 +2267,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "83624c90-fd2a-4c83-842c-79b23c3c6487")
+		(uuid "250459fb-8867-443f-b919-f8bec27a9e81")
 	)
 	(hierarchical_label "SPI_CLOCK"
 		(shape input)
@@ -2633,10 +2633,10 @@
 		(uuid "47ee01f0-09e7-47b1-80cc-80b2ba9e5e7f")
 	)
 	
-  (text "uone front-panel buttons (BUTTONS.md): 8x Alps SKHMQLE010 (Pocket Operator SKHM family, 1.57 N, 300k cycles) on F.Cu.\n74HC165 D0..D7 = UP, DOWN, RIGHT, LEFT, DEC, INC, SHIFT, TRANSPOSE. Pressed = 0 (10k arrays RN13 / RN14 to VCC = +3V3).\nPL = SPI_CS (GPIO4, latch: low loads, high shifts), CP = SPI_CLOCK (GPIO5), Q7 -> 2.2k -> SPI_MISO (GPIO7). CE tied low.\nQ7 shows D7 first: an MSB-first byte reads bit7 = TRANSPOSE ... bit0 = UP. DS takes the button chain of the step matrix (STEPS.md).\nSH = the switch's metal-frame ground terminal (Alps pin 5), tied to GND for ESD."
+  (text "uone front-panel buttons (BUTTONS.md): 8x Alps SKHMQLE010 (Pocket Operator SKHM family, 1.57 N, 300k cycles) on F.Cu.\n74HC165 D0..D7 = UP, DOWN, RIGHT, LEFT, TRANSPOSE_1, TRANSPOSE_2, TRANSPOSE_3, SHIFT. Pressed = 0 (10k arrays RN13 / RN14 to VCC = +3V3).\nPL = SPI_CS (GPIO4, latch: low loads, high shifts), CP = SPI_CLOCK (GPIO5), Q7 -> 2.2k -> SPI_MISO (GPIO7). CE tied low.\nQ7 shows D7 first: an MSB-first byte reads bit7 = SHIFT ... bit0 = UP. DS takes the button chain of the step matrix (STEPS.md).\nSH = the switch's metal-frame ground terminal (Alps pin 5), tied to GND for ESD."
     (at 25.4 35.56 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "ae209e1d-5358-4190-b568-ea7f543c2ee5")
+    (uuid "ff07b0d7-6aa3-4d02-bd79-a55fa0f71673")
   )(symbol
 		(lib_id "74xx:74HC165")
 		(at 104.14 101.6 180)
@@ -3432,7 +3432,7 @@
 				)
 			)
 		)
-		(property "Function" "DEC (D4)"
+		(property "Function" "TRANSPOSE_1 (D4)"
 			(at 198.12 55.88 0)
 			(hide yes)
 			(effects
@@ -3530,7 +3530,7 @@
 				)
 			)
 		)
-		(property "Function" "INC (D5)"
+		(property "Function" "TRANSPOSE_2 (D5)"
 			(at 213.36 55.88 0)
 			(hide yes)
 			(effects
@@ -3628,7 +3628,7 @@
 				)
 			)
 		)
-		(property "Function" "SHIFT (D6)"
+		(property "Function" "TRANSPOSE_3 (D6)"
 			(at 228.6 55.88 0)
 			(hide yes)
 			(effects
@@ -3726,7 +3726,7 @@
 				)
 			)
 		)
-		(property "Function" "TRANSPOSE (D7)"
+		(property "Function" "SHIFT (D7)"
 			(at 243.84 55.88 0)
 			(hide yes)
 			(effects

@@ -70,7 +70,7 @@ The data pair is `USB_MCU_D±` (U1 to U20), `USB_D±` (U20 to U4 and J5) and `US
   pads. KiCad's stock one has 0.35 mm pads, only 0.15 mm apart, under the board's 0.2 mm rule.
 - **DRC reports two errors on J14 itself:** its plastic peg's hole is 0.42 mm from its own two GND pads, and the
   board rule asks for 0.5 mm to any edge. Both come from the connector's own footprint, so moving it changes nothing.
-- **Desktop:** J14 stands 10.5 mm above the board, the tallest part on the front.
+- **Desktop:** J14 stands 10.5 mm above the board, the tallest part on the front after the encoder.
 - **Rack panel:** cut a slot of about 10 × 4.2 mm over J14. The plug's body stops 1.95 mm above the connector, so it
   doesn't have to go through the panel. Check it with the real panel height.
 

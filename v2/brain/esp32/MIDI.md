@@ -20,7 +20,7 @@ No, so one UART goes to MIDI.
 
 | UART | Pins | Use |
 |---|---|---|
-| UART0 | GPIO43 (TX) / GPIO44 (RX) | Not used as a UART. The ROM prints its boot log on GPIO43, so it is a bad pin for MIDI OUT. GPIO44 drives `LED_OE` (`STEPS.md`). |
+| UART0 | GPIO43 (TX) / GPIO44 (RX) | Not used as a UART. The ROM prints its boot log on GPIO43, so it is a bad pin for MIDI OUT; it reads the encoder (`ENCODERS.md`). GPIO44 drives `LED_OE` (`STEPS.md`). |
 | **UART1** | **GPIO17 (U1TXD) / GPIO18 (U1RXD)** | **MIDI.** These are UART1's IO-MUX pins: no GPIO matrix needed, no boot-time output. |
 | UART2 | any pins through the GPIO matrix | Free. |
 
