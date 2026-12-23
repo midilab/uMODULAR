@@ -88,16 +88,17 @@ the left **back** strip at the rail openings (local y −16…4 and 12…40). Th
 the OLED module on both faces (local y −32.5…17.5): J4's courtyard covers the module on both
 sides. The left front strip is full. Place nothing else in the gaps.
 
-**Fit check** (2026-12-23, all 204 footprints of the current board except J13, 7 mm rails; runs on every build):
+**Fit check** (2026-12-23, all 216 footprints of the current board except J13, 7 mm rails; runs on every build):
 
 | Rail | Parts touching it | Closest parts |
 |---|---|---|
 | `uone_rail_left` | none | J1 socket 1.54 mm, C43 / R55 / R56 1.74 mm, U1 1.86 mm, R38 2.06 mm, inserted microSD card 2.54 mm |
-| `uone_rail_right` | none | J4 OLED module 1.31 mm, U6 1.69 mm, D42 1.74 mm, FB1 / FB2 1.94 mm, C20 1.99 mm |
+| `uone_rail_right` | none | J4 OLED module 1.31 mm, C50 1.34 mm, U6 1.69 mm, U20 1.73 mm, D42 1.74 mm, C48 1.87 mm |
 
 - The board itself touches the rails only at the slot floor and the crush ribs, as planned.
 - Lowest parts above the desk: J2 / J3 2.4 mm, OLED header pins 2.5 mm (assumed length: trim
   the real ones), jacks 2.9 mm. Keep loose metal off the desk under the board.
+- **Highest part on the front:** the USB host port J14, 10.5 mm above the board.
 - **J13 (rack power header) is left out:** it is soldered on rack builds only. At about 9 mm it is taller than
   the 8 mm under the board, so don't fit it on a board that goes in these rails.
 - Mesh check: all four rails are closed meshes with 0 non-manifold edges.

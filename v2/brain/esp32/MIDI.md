@@ -26,6 +26,8 @@ No, so one UART goes to MIDI.
 
 Firmware: UART1, 31 250 baud, 8-N-1, `MIDI_TX` = GPIO17, `MIDI_RX` = GPIO18.
 
+USB keyboards and controllers plug into the front USB host port instead: `USB_HOST.md`.
+
 ## Connector: 3.5 mm TRS, Type A
 
 Eurorack and small desktop gear carry MIDI on 3.5 mm TRS jacks. The wiring is standard

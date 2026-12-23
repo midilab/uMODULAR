@@ -2026,10 +2026,11 @@
 		(uuid "d5045268-0213-4764-ace3-adb0e7a4b28d")
 	)
 	
-  (text "Jack, USB-C and TRANSPOSE LEDs (STEPS.md): one 74HC595 at the end of the step LED chain, same circuit as pushled8.kicad_sch.\nQA-QF = the six jacks, left to right on the front: GATE OUT 2, GATE OUT 1, CLOCK IN, MIDI OUT, MIDI IN, AUDIO. 1 = on, 1k = about 1.4 mA.\nQG = USB-C (below its label), QH = TRANSPOSE (on the button, SW8). All eight outputs are used.\nSPI_CS2 (GPIO42) shows the LEDs, LED_OE (active low, PWM on GPIO44) dims them with the step LEDs."
+  
+  (text "Jack, USB HOST and TRANSPOSE LEDs (STEPS.md): one 74HC595 at the end of the step LED chain, same circuit as pushled8.kicad_sch.\nQA-QF = the six jacks, left to right on the front: GATE OUT 2, GATE OUT 1, CLOCK IN, MIDI OUT, MIDI IN, AUDIO. 1 = on, 1k = about 1.4 mA.\nQG = USB HOST (net LED_USB_C, below the front port J14), QH = TRANSPOSE (on the button, SW8). All eight outputs are used.\nSPI_CS2 (GPIO42) shows the LEDs, LED_OE (active low, PWM on GPIO44) dims them with the step LEDs."
     (at 25.4 35.56 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "773fb594-25e4-457e-8842-e15d0e5b5fdb")
+    (uuid "7ce0156b-d1af-43ec-9e0e-4c6823262cbe")
   )(symbol
 		(lib_id "Device:R_Pack04")
 		(at 132.08 93.98 90)
@@ -3093,7 +3094,7 @@
 			)
 		)
 	
-		(property "Function" "USB-C"
+		(property "Function" "USB HOST"
 			(at 205.74 55.88 0)
 			(hide yes)
 			(effects

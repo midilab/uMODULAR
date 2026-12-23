@@ -37,6 +37,7 @@ the stereo part is sold in green: the black Thonkiconn is the mono one, without 
 - **Before ordering:** print the footprint at 1:1 and try both jacks. The Thonkiconn pins come from KiCad's
   `Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles`.
 - A metal panel joins all the jack sleeves; MIDI IN keeps working but loses its ground-loop isolation.
+- The panel also needs a slot of about 10 × 4.2 mm for the USB host port J14 at (178.68, 46.5) (`USB_HOST.md`).
 
 ## Earlier plan: two versions of uone (replaced)
 

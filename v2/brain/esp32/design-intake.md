@@ -8,17 +8,20 @@ State: given — Source: user, 2026-12-19 (replace plug-in DevKitC-1 with embedd
   buttons (PUSH8 sheet: 74HC165 + 8 Alps SKHMQLE010 — D-pad, DEC / INC, SHIFT / TRANSPOSE;
   user request 2026-12-21, `BUTTONS.md`); a 4 × 4 step matrix of 16 buttons + 16 red LEDs
   (`pushled8.kicad_sch` × 2; user request 2026-12-22, `STEPS.md`); eight LEDs on a third 74HC595: the six jacks,
-  USB-C and the TRANSPOSE button (`led8.kicad_sch`; user requests 2026-12-22 and 2026-12-23); 2.42" OLED (I²C B); stereo I²S audio DAC sub-sheet (`audio.kicad_sch`,
+  the USB host port and the TRANSPOSE button (`led8.kicad_sch`; user requests 2026-12-22 and 2026-12-23); 2.42" OLED (I²C B); stereo I²S audio DAC sub-sheet (`audio.kicad_sch`,
   PCM5100A, Plaits-derived; user request 2026-12-20); MIDI IN / OUT sub-sheet
   (`midi.kicad_sch`); Eurorack clock in + 2 gate outs sub-sheet (`gate.kicad_sch`;
   user request 2026-12-21).
-- Interfaces: USB-C (USB 2.0 FS device, 5 V sink), 2 × JST-PH 5-pin bus connectors,
+- Interfaces: USB-C J5 (USB 2.0 FS device, 5 V sink), front USB-C J14 (USB 2.0 FS host, 5 V source, 0.52 A; user
+  request 2026-12-23, `USB_HOST.md`; one of the two at a time), 2 × JST-PH 5-pin bus connectors,
   microSD, OLED 4-pin header, Wi-Fi/BLE via pre-certified module.
 
 ## rails
 - VBUS: 5 V from USB-C through Q2, or from the rack (J13 +12 V → U19 5.18 V → D43, ≈ 4.7 V; user request
   2026-12-23); source limit = host port (500 mA USB 2.0 default, more from
   chargers). State: given — Source: user (one USB-C, native USB).
+- VBUS_HOST: 5 V for J14, from VBUS through U21 (SY6280AAC, limit 6800 / 13 k = 0.52 A), off at boot. On top of the
+  board's own use: J5 needs a charger, not a computer port, when a controller is plugged in.
 - ±12 V: rack only (J13), for the audio op-amp U18 and U19. Not present on USB.
 - +3V3: 3.3 V; continuous + peak ≤ ~1 A total (ESP32 ~0.5 A Wi-Fi peaks + OLED +
   bus chain); source AMS1117-3.3 (1 A); feeds F1 (1 A polyfuse) → +3V3_BUS.
@@ -75,12 +78,12 @@ State: decided — Source: architecture choice (pre-certified WROOM module)
 ## assembly
 State: given — Source: user (JLCPCB); front side added by user request 2026-12-21
 - JLCPCB SMT. Back (B.Cu): everything except the front panel. Front (F.Cu): only the
-  buttons SW1–SW8 and SW11–SW26 and the LEDs D7–D22, D31–D36, D44 and D45. The shift registers and their small parts
+  buttons SW1–SW8 and SW11–SW26, the LEDs D7–D22, D31–D36, D44 and D45, and the USB host port J14. The shift registers and their small parts
   moved to the back, below J2 / J3 (user, 2026-12-23).
 - THT headers/connectors hand-soldered or JLCPCB manual assembly.
 - Open (user decision): two populated sides need JLCPCB **Standard** PCBA (+$57.83 per
   order over Economic, fee page 2026-10-22), or Economic for the back and the front parts
-  hand-soldered (168 joints). See `BOM.md`.
+  hand-soldered (188 joints; J14 needs paste and hot air). See `BOM.md`.
 
 ## test
 State: decided — Source: architecture
@@ -157,23 +160,28 @@ State: decided — Source: architecture
 | PCB / case rails | Dual jacks, op-amp stage and rack power placed, 2026-12-23 | update_pcb_from_schematic, flip_component, set_component_placements (live IPC), run_drc, `case/build_rails.py` | 202 footprints; no new DRC errors; no part touches a rail; J13 left out of the desktop model (rack only, too tall); rail STLs unchanged |
 | PCB / case rails | 4 × 4 step matrix, new left column, shift registers on the back, 2026-12-23 | flip_component, set_component_placements (live IPC), run_drc (live sync), `case/build_rails.py` | 69 parts moved, 29 of them flipped to the back; nets unchanged; no new DRC errors; no part touches a rail, same closest parts as before; rail STLs unchanged |
 | PUSH8 / LED8_JACKS sheets, PCB | Buttons FUNCTION_1 / FUNCTION_2 renamed SHIFT / TRANSPOSE (nets `BTN_SHIFT`, `BTN_TRANSPOSE`; older rows here use the new names); D44 (USB-C) and D45 (TRANSPOSE) added on U17 QG / QH, 2026-12-23 (user request) | run_erc, kicad-cli netlist comparison, update_pcb_from_schematic, set_component_placements, update_footprints_from_library (live IPC), run_drc, `case/build_rails.py` | ERC 0 errors, the 2 accepted `LED_CHAIN_3` warnings; only the renamed and the two new LED nets differ; 204 footprints, no existing part moved; SW1–SW8 refreshed from the library (courtyard notch for the LED, pads unchanged); DRC: same 26 errors as before; no part touches a rail, rail STLs unchanged |
+| esp32s3 / led8 sheets, PCB | Front USB host port added, 2026-12-23 (user request): J14, U20–U22, R58–R62, C48–C50; `USB_HOST_SEL` / `USB_HOST_EN` on GPIO47 / 48; D44 now marks J14 | run_erc, kicad-cli netlist comparison, update_pcb_from_schematic, flip_component, set_component_placements (live IPC), run_drc, `case/build_rails.py` | ERC: the 2 accepted `LED_CHAIN_3` warnings; 216 footprints; DRC: the 26 earlier errors + 2 inside J14's own footprint (peg hole to its GND pads 0.42 mm, rule 0.5 mm); no part touches a rail |
 
 ## sheet plans
 | Sheet | Page size | Block | Members | Nets in | Nets out | Power | Flow position |
 |---|---|---|---|---|---|---|---|
-| esp32s3.kicad_sch | A3 | MCU | WROOM-1, USB-C, USBLC6-2SC6, AMS1117, buttons, LEDs, passives | — | SD_*, SPI_MISO_MCU, VBUS (hier.); I2C_*, SPI_CS/CLOCK/MOSI, DAC_BCK/LRCK/DIN (global) | +3V3, GND (global) | USB → LDO → module left-to-right |
+| esp32s3.kicad_sch | A3 | MCU | WROOM-1, 2 × USB-C, 2 × USBLC6-2SC6, FSUSB42MUX, SY6280AAC, AMS1117, buttons, LEDs, passives | — | SD_*, SPI_MISO_MCU, VBUS (hier.); I2C_*, SPI_CS/CLOCK/MOSI, DAC_BCK/LRCK/DIN (global) | +3V3, GND (global) | USB → LDO → module left-to-right |
 | audio.kicad_sch | A4 | Audio DAC | PCM5100A, LD2981, FB1, 12 caps, 2 R | VBUS (hier.); DAC_BCK/LRCK/DIN (global) | AUDIO_OUT_L/R (hier.) | +3V3, GND (global); +3V3_A (local) | VBUS → LDO top-left; DAC centre; RC → outputs right |
 | eurorack.kicad_sch | A4 | Rack power + audio stage | J13, 3 × B5819W, TPS54202, TL072H, ferrite, 10 µH, 14 C, 10 R | DAC_OUTL/R (hier.) | VBUS, RACK_OUT_L/R (hier.); RACK_5V (global) | ±12 V (local), GND (global) | Power top, op-amp rows below, left to right |
 | midi.kicad_sch | A4 | MIDI IN / OUT | J8, J9 (PJ-313D), H11L1, 74LVC1G07, 1N4148W, 7 R, 3 C | MIDI_TX (global) | MIDI_RX (global) | +3V3, GND (global) | IN top: jack → R → opto → MIDI_RX right; OUT bottom: MIDI_TX left → buffer → R → jack right |
 | push8.kicad_sch | A4 | Front-panel buttons | 74HC165, 8 × SKHMQLE010, 2 × 4 × 10 k arrays, 10 k, 2.2 k, 100 nF | SPI_CS, SPI_CLOCK; sheet pin `SPI_MISO_OUT` = DS chain in (root net `SPI_MISO`, R7 pull-up) (hier.) | sheet pin `SPI_MISO` = Q7 via R5 (root net `SPI_MISO_MCU`, GPIO7) (hier.) | VCC = +3V3, GND (hier.) | Switch row top; 74HC165 left, pull-up arrays right |
 | gate.kicad_sch | A4 | Clock in / gate out | J10–J12 (PJ-313D), MMBT3904, 1N4148W, 2 × SN74LV1T34, 7 R, 2 C | VBUS (hier.); GATE_1, GATE_2 (global) | CLOCK_IN (global) | +3V3, GND (global) | CLOCK IN top: jack left → R → NPN → CLOCK_IN right; GATE OUT 1 / 2 below: GATE_x left → buffer → R → jack right |
 | pushled8.kicad_sch (× 2) | A4 | Step row | 74HC165D, 74HC595D, 8 × SKHMQLE010, 8 × KT-0603R, 4 arrays, 10 k, 2 × 100 nF | BTN_CHAIN_IN, LED_CHAIN_IN (hier.); SPI_CLOCK, SPI_CS, SPI_CS2, LED_OE (global) | BTN_CHAIN_OUT, LED_CHAIN_OUT (hier.) | +3V3, GND (global) | Switches and LEDs top; 74HC165 left, 74HC595 right |
-| led8.kicad_sch | A4 | Jack, USB-C and TRANSPOSE LEDs | 74HC595D, 8 × KT-0603R, 2 × 4 × 1 k arrays, 100 nF | LED_CHAIN_IN (hier.); SPI_CLOCK, SPI_CS2, LED_OE (global) | LED_CHAIN_OUT (hier.) | +3V3, GND (global) | LEDs top; 74HC595 left, arrays right |
+| led8.kicad_sch | A4 | Jack, USB HOST and TRANSPOSE LEDs | 74HC595D, 8 × KT-0603R, 2 × 4 × 1 k arrays, 100 nF | LED_CHAIN_IN (hier.); SPI_CLOCK, SPI_CS2, LED_OE (global) | LED_CHAIN_OUT (hier.) | +3V3, GND (global) | LEDs top; 74HC595 left, arrays right |
 
 ## board decisions
 
 ## placement checkpoint
-State: accepted by the user, 2026-12-23 (after review in KiCad and Blender).
+State: **reopened 2026-12-23** by the USB host port; waiting for the user's review. The layout before it was accepted
+the same day (after review in KiCad and Blender).
+- **USB host port, 2026-12-23 (user request):** J14 on the front directly below J5, D44 moved below it (178.68, 51.0), label
+  `USB HOST`. 11 new parts on the back, behind and right of J14. Moved to make room: D39, D40, R21, R22, R57, Q2.
+  U20 uses the datasheet's land pattern (0.30 mm pads) instead of KiCad's MSOP-10 (0.35 mm), to keep the 0.2 mm clearance.
 - **New front layout, 2026-12-23 (user request):** step buttons as a 4 × 4 matrix below the display, in equal cells as
   wide as its window; SHIFT / TRANSPOSE under the D-pad at matrix rows 1 / 2; DEC / INC between rows 3 and 4; the six shift
   registers with 23 small parts moved to the back, below J2 / J3 (user: "if the six chips dont fit nicely move to the

@@ -13,18 +13,19 @@ front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet), MIDI IN / OUT 
 | Path | What it is |
 |---|---|
 | `uone.kicad_pro` / `.kicad_sch` / `.kicad_pcb` | KiCad project, root schematic (A3) and board |
-| `esp32s3.kicad_sch` | `ESP32-S3` sub-sheet (A3): WROOM-1 module, USB-C, 3V3 LDO, BOOT/RST, power and RGB LEDs |
+| `esp32s3.kicad_sch` | `ESP32-S3` sub-sheet (A3): WROOM-1 module, USB-C, front USB host port, 3V3 LDO, BOOT/RST, power and RGB LEDs |
 | `audio.kicad_sch` | `Audio` sub-sheet (A4): PCM5100A stereo DAC with its own analog 3.3 V LDO, the DAC section of Mutable Instruments Plaits |
 | `eurorack.kicad_sch` | `Eurorack` sub-sheet (A4): rack power input (±12 V, 12 V → 5 V converter) and the Plaits op-amp output stage, used only with the Eurorack audio jack |
 | `midi.kicad_sch` | `MIDI` sub-sheet (A4): MIDI IN (H11L1 opto) and MIDI OUT (74LVC1G07 buffer) on TRS Type A jacks, CA-033 3.3 V values |
 | `gate.kicad_sch` | `Gate` sub-sheet (A4): Eurorack CLOCK IN (NPN level shifter, Mutable Marbles circuit) and two 0 / +5 V GATE OUTs (SN74LV1T34 buffer + 1 kΩ) |
 | `push8.kicad_sch` | `PUSH8` sub-sheet (A4): 74HC165 reading the 8 front-panel buttons (D-pad, DEC / INC, SHIFT / TRANSPOSE), Alps SKHMQLE010 |
 | `pushled8.kicad_sch` | 8 buttons + 8 LEDs (A4), used twice: `PUSHLED8_ROW1` (matrix rows 1–2), `_ROW2` (rows 3–4) |
-| `led8.kicad_sch` | `LED8_JACKS` sub-sheet (A4): 74HC595 at the end of the LED chain, LEDs of the six jacks, the USB-C port and the TRANSPOSE button |
+| `led8.kicad_sch` | `LED8_JACKS` sub-sheet (A4): 74HC595 at the end of the LED chain, LEDs of the six jacks, the USB host port and the TRANSPOSE button |
 | `ESP32S3_EMBED.md` | Research and JLCPCB cost for embedding the ESP32-S3 (replaces the plug-in DevKitC-1) |
 | `AUDIO_DAC.md` | Research on I²S DACs / codecs, the chosen Plaits-derived design and its JLCPCB cost |
 | `MIDI.md` | MIDI research: UART choice, TRS Type A, receiver comparison, circuit values and JLCPCB cost |
 | `GATE.md` | Eurorack clock in / gate out research: Doepfer levels, five praised modules compared, chosen circuits, pins and JLCPCB cost |
+| `USB_HOST.md` | The front USB-C host port for MIDI keyboards and controllers: circuit, firmware steps, power, placement, limits |
 | `JACKS.md` | The dual jack footprint (solder a desktop PJ-313D or a Eurorack Thonkiconn) and the output jack research |
 | `BUTTONS.md` | Front-panel button research (Pocket Operator Alps SKHM), the push8 circuit, button map, placement and JLCPCB cost |
 | `STEPS.md` | Step matrix: Pocket Operator LED research, circuit, chain order, firmware, placement and JLCPCB cost |
@@ -34,7 +35,7 @@ front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet), MIDI IN / OUT 
 | `BOM.md` | Full parts list with prices, PCB and JLCPCB assembly costs, and the total per board for 5, 10 and 50 boards |
 | `design-intake.md` | Design requirements record (rails, fab, assembly…) |
 | `components.kicad_sym` | The project's symbol library (nicknames `Espressif` and `uMODULAR` in `sym-lib-table`, same file): vendored Espressif `ESP32-S3-DevKitC` symbol (CC-BY-SA 4.0) and `CaseRail_KeepOut` (KO1, the case-rail keep-out marker) |
-| `components.3dshapes/` | 3D models (STEP) for the parts KiCad's library has none for: OLED module, PJ-313D, stereo Thonkiconn, SKHM, TS-1187A, JST PH SMD, USB-C, 1812 polyfuse, WS2812B-2020. Simple shapes for fit checks and renders, made by `make_models.py` (the command is in the file). If you run *Update Footprints from Library* with 3D models on J2, J3, J5, F1, D4, SW9 or SW10, KiCad puts its own missing path back |
+| `components.3dshapes/` | 3D models (STEP) for the parts KiCad's library has none for: OLED module, PJ-313D, stereo Thonkiconn, SKHM, TS-1187A, JST PH SMD, USB-C (J5 and the vertical J14), 1812 polyfuse, WS2812B-2020. Simple shapes for fit checks and renders, made by `make_models.py` (the command is in the file). If you run *Update Footprints from Library* with 3D models on J2, J3, J5, J14, F1, D4, SW9 or SW10, KiCad puts its own missing path back |
 | `components.pretty/` | The project's footprint library (nickname `uMODULAR` in `fp-lib-table`): `ESP32-S3-DevKitC` (Espressif, CC-BY-SA 4.0), `OLED_2.42in_SSD1309_128x64_Window_TopHeader` (used) and `OLED_2.42in_SSD1309_128x64_Window` (dual header, kept for later), `Jack_3.5mm_ShouHan_PJ-313D_Horizontal` (J6, J8–J12, drawn from the Shou Han datasheet), `SW_Alps_SKHM_6.2x6.5mm` (SW1–SW8, SW11–SW26, from the Alps catalog drawing), `CaseRail_KeepOut_4mm_100x100` (any v2 board) and `CaseRail_KeepOut_4mm_100x100_uone` (KO1, with the SD / antenna gaps), and copies of the `lib/uMODULAR.pretty` parts (`PY32F003_TSSOP-20`, `SW_Cherry_MX_tact_Dual`, `LED_3mm_0805_Dual`) |
 | `sym-lib-table` / `fp-lib-table` | Project library tables, all paths `${KIPRJMOD}/…` so the folder is self-contained |
 
@@ -43,8 +44,8 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 ## Board layout
 
 - Outline 100 x 100 mm.
-- The **front** has only the display (J4), the 24 buttons (SW1–SW8, SW11–SW26) and the 24 LEDs (D7–D22,
-  D31–D36, D44, D45). Everything else sits on the **back** (B.Cu), the shift registers included (since 2026-12-23).
+- The **front** has only the display (J4), the 24 buttons (SW1–SW8, SW11–SW26), the 24 LEDs (D7–D22,
+  D31–D36, D44, D45) and the USB host port (J14). Everything else sits on the **back** (B.Cu), the shift registers included (since 2026-12-23).
 - The front is the panel face. Left column, top to bottom: D-pad, SHIFT, TRANSPOSE, DEC / INC
   (`BUTTONS.md`). On the right: the display window, with the 4 × 4 step matrix below it, exactly as
   wide as the window (`STEPS.md`).
@@ -62,6 +63,11 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 | U1 | Espressif **ESP32-S3-WROOM-1-N16R8** (LCSC C2913202) | 16 MB flash, 8 MB octal PSRAM | `RF_Module:ESP32-S3-WROOM-1` | On the `ESP32-S3` sub-sheet. GPIO35–37 (PSRAM) left unconnected. Antenna must sit at a board edge with Espressif's keep-out. |
 | J5 | HRO **TYPE-C-31-M-12** (C165948) | USB-C 16P, USB 2.0 | `Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12` | Power and native USB (GPIO19/20, USB-Serial/JTAG). R21/R22 5.1 kΩ on CC1/CC2 (sink). |
 | U4 | **USBLC6-2SC6** (C2827654) | 2-line USB ESD | `Package_TO_SOT_SMD:SOT-23-6` | On D+/D−, rail pin on VBUS. |
+| J14 | G-Switch **GT-USB-7051A** (C2843970) | USB-C 16P, vertical, 10.5 mm high | `Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7051x` | Front side. USB **host** port for keyboards and controllers. See `USB_HOST.md`. |
+| U20 | onsemi **FSUSB42MUX** (C11355) | USB 2.0 switch, MSOP-10 | `uMODULAR:MSOP-10_3x3mm_P0.5mm_onsemi_846AP` | Back side. Connects the S3's USB pair to J5 (default) or J14. C50 100 nF. |
+| U21 | Silergy **SY6280AAC** (C55136) | 5 V switch, 0.52 A limit | `Package_TO_SOT_SMD:SOT-23-5` | Back side. J14's 5 V, off at boot. R60 13 kΩ sets the limit; C48 10 µF in, C49 22 µF out. |
+| U22 | **USBLC6-2SC6** (C2827654) | as U4 | same as U4 | Back side. ESD protection for J14. |
+| R58, R59 / R61, R62 | Resistor | 56 kΩ / 100 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Back side. J14's CC pull-ups / pull-downs that keep the host port off at boot. |
 | U3 | **AMS1117-3.3** (C6186) | 1 A LDO, SOT-223 | `Package_TO_SOT_SMD:SOT-223-3_TabPin2` | VBUS → `+3V3`. C5 10 µF in, C6 22 µF out. |
 | SW9, SW10 | XKB **TS-1187A-B-A-B** (C318884) | 5.1 x 5.1 mm tact | `Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A` | SW9 = RST (EN to GND), SW10 = BOOT (GPIO0 to GND). EN has R23 10 kΩ + C4 1 µF. |
 | D3 | **KT-0603R** red LED (C2286) | 0603 | `LED_SMD:LED_0603_1608Metric` | Power LED on `+3V3` through R24 1 kΩ. |
@@ -98,10 +104,10 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 | R5 | Resistor | 2.2 kΩ, 0603 | same | Back side. In series with U2's Q7, on the button data line. |
 | SW11–SW26 | Alps **SKHMQLE010** (C139767), ×16 | as SW1–SW8 | `uMODULAR:SW_Alps_SKHM_6.2x6.5mm` | Front side. Step buttons 1–16, left to right, top to bottom. See `STEPS.md`. |
 | D7–D22 | **KT-0603R** red LED (C2286), ×16 | 0603, ≈ 1.4 mA | `LED_SMD:LED_0603_1608Metric` | Front side. Step LEDs, one under each step button. |
-| D31–D36, D44, D45 | **KT-0603R** red LED (C2286), ×8 | as D7–D22 | same | Front side. Jack LEDs, one above each 3.5 mm jack, at the board edge; D44 below the `USB-C` label, D45 on the TRANSPOSE button. See `STEPS.md`. |
+| D31–D36, D44, D45 | **KT-0603R** red LED (C2286), ×8 | as D7–D22 | same | Front side. Jack LEDs, one above each 3.5 mm jack, at the board edge; D44 below the USB host port, D45 on the TRANSPOSE button. See `STEPS.md`. |
 | U11, U13 | Nexperia **74HC165D,653** (C5613) | as U2 | `Package_SO:SOIC-16_3.9x9.9mm_P1.27mm` | Back side. Step buttons 1–8 (U11) and 9–16 (U13), chained into U2. |
 | U12, U14 | Nexperia **74HC595D,118** (C5947) | 8-bit SIPO shift register, SO-16 | same | Back side. Step LEDs 1–8 (U12) and 9–16 (U14). |
-| U17 | Nexperia **74HC595D,118** (C5947) | as U12 | same | Back side. Jack, USB-C and TRANSPOSE LEDs, last in the LED chain. |
+| U17 | Nexperia **74HC595D,118** (C5947) | as U12 | same | Back side. Jack, USB HOST and TRANSPOSE LEDs, last in the LED chain. |
 | RN1, RN2, RN5, RN6 | UNI-ROYAL **4D03WGJ0103T5E** (C29718) | 4 × 10 kΩ array | `Resistor_SMD:R_Array_Convex_4x0603` | Back side. Step button pull-ups. |
 | RN3, RN4, RN7, RN8, RN15, RN16 | 4 × 1 kΩ array (C20197) | 1 kΩ | same | Back side. Step LED resistors; RN15 / RN16 for the LEDs on U17. |
 | R41, R42, R44 | Resistor | 10 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Back side. Pull-ups on the two button-chain inputs and on `LED_OE`. |
@@ -115,7 +121,8 @@ OUT 1 (117.68), J12 GATE OUT 2 (105.68), 12 mm apart. Each has a front-silkscree
 filled triangle pointing at the edge: `USB-C`, `AUDIO`, `MIDI IN`, `MIDI OUT`,
 `CLOCK IN`, `GATE OUT 1`, `GATE OUT 2`. The 3.5 mm jacks' labels sit just below
 the Thonkiconn holes (text centre y = 53.0), so they stay readable with either jack; their triangle is inside
-the drawn barrel circle (y = 44.0–44.9). `USB-C` keeps its text at y = 40.3.
+the drawn barrel circle (y = 44.0–44.9). `USB-C` keeps its text at y = 40.3. Below J5, on the front itself, is the USB host port
+J14 (178.68, 46.5), labelled `USB HOST` at y = 53.0.
 
 The bus pull-ups sit **on the brain only**; modules never add their own
 (`../../ARCHITECTURE.md`).
@@ -127,15 +134,17 @@ them. The other parts sit with their own circuit:
 
 | Group | Where (x, y in mm) | Why |
 |---|---|---|
-| U4, R21, R22 | right behind J5 (178.7, 45) | ESD clamp and CC resistors at the USB connector |
+| U4, R21, R22 | right behind J5 (174–184, 45) | ESD clamp and CC resistors at the USB connector |
+| U22, R58, R59 | behind J14 (178.7, 49.7) and left of it (173, 47–48.5) | ESD clamp and CC resistors at the host port |
+| U20, U21, R60–R62, C48–C50 | right of J14 (181–189, 40–52) | USB switch and the host port's 5 V switch, between J5 and J14 |
 | U3, C5, C6, F1 | between U1 and J2 (126.9, 103–120) | Short `+3V3` to the module and to the bus fuse; far from the audio |
 | C8, C7, C4, R23 | above U1's pins 2 / 3 | Module decoupling and the EN delay |
 | D3, R24, SW9 (RST), SW10 (BOOT) | above U1, y = 88–96 | Close to the module; RST on the EN pin's side, BOOT on the GPIO0 pin's side |
 | D4, C9 | below U1's pin 31 (112.8, 122.8) | 3 mm from the `RGB_DIN` pin |
 | C1, C2, R1–R4 | beside J1's contacts | Card supply and pull-ups |
 | D1, R15–R17 / D2, R18–R20 | left of J2 / between J2 and J3 | ESD and pull-ups next to the bus pins, out of the cables' way |
-| R25, C18, R45, D37, D38 / R26, C19, R46, D39, D40 | both sides of J6's Thonkiconn pins (155–176, 46–51) | The desktop output filter and DAC protection end the long trace at the jack |
-| Q2, R57 | behind U4 (178.7, 49.6) | USB / rack switch next to the USB connector |
+| R25, C18, R45, D37, D38 / R26, C19, R46, D39, D40 | both sides of J6 (155–173, 36–51) | The desktop output filter and DAC protection end the long trace at the jack |
+| Q2, R57 | right of J5 (186.5, 36.6) and left of J14 (174, 50.5) | USB / rack switch next to the USB connector |
 | J13 | below J12 / J11 (97–118, 52–62) | Rack power cable, away from the audio. It is about 9 mm tall: not for boards in the desktop rails |
 | D41 | between J12 and J11 (108.3, 48.8) | Polarity diode, close to J13's +12 V pins |
 | U19, L1, C40–C45, R55, R56 | between J13 and J1 (97–112, 62–70) | Compact 5 V converter, far from the DAC and 16 mm above the antenna area |
@@ -178,7 +187,8 @@ parts for the plugs, and place nothing taller than the SO-16 chips (1.75 mm) bel
   free strip between J2 / J3 and the chips (back, y = 112.0–115.8, x = 130–170), or the front between
   matrix rows 2 and 3. Keep the lines away from the audio outputs.
 - **Keep away from the audio outputs:** the SPI clock and `LED_OE` (PWM dimming).
-- **USB D+ / D−:** as a pair, U4 → U1 pins 13 / 14.
+- **USB D+ / D−:** as pairs, U4 → U20 and J14 → U22 → U20, both short, then U20 → U1 pins 13 / 14.
+- **Host port 5 V:** wide tracks for `VBUS` → U21 and `VBUS_HOST` → J14 (0.5 A).
 - **2 layers (final, user, 2026-12-22):** GND pour on both faces, stitched with vias. Keep the front
   copper behind U5 and U18 (x = 170–185, y = 102–124) as solid GND as far as possible. Since 2026-12-23 the
   last matrix column (SW18, SW22, D14, D18) sits there: take its button and LED tracks out by the shortest way,
@@ -208,6 +218,9 @@ so ~4–6 strips fit before the chain needs its own regulator.
 - **Q2 (AO3401A)** joins USB power (`VBUS_USB`) to `VBUS`. It is on with USB only, and `RACK_5V` turns it off, so
   the rack never feeds the USB port. Both can be plugged in at once.
 
+**USB host port:** U21 passes `VBUS` to J14 (`VBUS_HOST`) only when the firmware asks for it, up to 0.52 A. That comes
+on top of uone's own use, so power J5 from a charger, not a computer, when a controller is plugged in (`USB_HOST.md`).
+
 The audio DAC's analog side (AVDD, CPVDD) has its **own rail, `+3V3_A`**: VBUS → FB1 →
 U6 LD2981 (100 mA low-noise LDO), as in Plaits. Its digital side (DVDD, mode pins) is on
 `+3V3`. `VBUS` reaches the `Audio` sheet through a sheet pin from the `ESP32-S3` sheet;
@@ -234,7 +247,9 @@ a second `PWR_FLAG` marks U6's input (after the ferrite).
 | `SPI_MISO_MCU` | 7 | 7 | button data: U2 Q7 via R5 2.2 kΩ (step matrix chained behind U2) |
 | `SPI_CS2` | 35 | 42 | LED latch: RCLK of U12, U14, U17 |
 | `LED_OE` | 36 | 44 | LED enable, active low; PWM dims all step LEDs. R44 10 k pull-up keeps them dark at boot |
-| `USB_D-` / `USB_D+` | 13 / 14 | 19 / 20 | native USB (USB-Serial/JTAG) on J5 |
+| `USB_D-` / `USB_D+` | 13 / 14 | 19 / 20 | native USB (USB-Serial/JTAG), through U20 to J5 or J14. At the module the nets are `USB_MCU_D-` / `USB_MCU_D+` |
+| `USB_HOST_SEL` | 24 | 47 | High = USB pair to the front host port J14. R61 100 k pull-down: J5 at boot |
+| `USB_HOST_EN` | 25 | 48 | High = 5 V on J14 (U21). R62 100 k pull-down: off at boot |
 | `BOOT` | 27 | 0 | SW10 to GND (download mode) |
 | `EN` | 3 | — | SW9 to GND, 10 k / 1 µF RC |
 | `RGB_DIN` | 31 | 38 | WS2812B-2020 status LED (D4) |
@@ -255,8 +270,8 @@ routing, not hardware. The chosen pins avoid the strapping pins (0/3/45/46),
 USB (19/20), UART0 (43/44) and the SD set. The two gate outputs use 45/46 on purpose:
 an output with a pull-down is the one safe load for a pin that must be low at reset.
 
-**Free GPIOs:** 3 (the last ADC1 pin), 47, 48 (clean) and 43 (UART0 TX: prints the boot log).
-47/48 are planned for the encoder.
+**Free GPIOs:** 3 (the last ADC1 pin, a strapping pin) and 43 (UART0 TX: prints the boot log).
+47/48 went to the USB host port; the encoder will use two PUSH8 inputs instead (user, 2026-12-23).
 
 ## Audio
 
@@ -363,7 +378,7 @@ Research, footprint, placement and cost: `BUTTONS.md`.
 Four rows of 4 buttons with a red LED under each (SW11–SW26, D7–D22), below the display and as wide as
 its window. Button 1 is top left, 16 bottom right. The buttons chain
 into U2, so one 3-byte SPI transfer reads all 24 buttons and sends the 16 step LEDs and the eight
-jack, USB-C and TRANSPOSE LEDs. PWM on
+jack, USB HOST and TRANSPOSE LEDs. PWM on
 `LED_OE` sets the brightness of all of them. LED choice, byte order and cost: `STEPS.md`.
 
 ## Bus
@@ -481,6 +496,9 @@ one net per pin.
 - Reference design (DevKitC-1 v1.1 schematic): https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20220413.pdf
 - Hardware design guidelines: https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/
 - Research and cost: `ESP32S3_EMBED.md`
+
+**USB host port (FSUSB42MUX, SY6280AAC, GT-USB-7051A)**
+- Datasheets, firmware and cost: `USB_HOST.md`
 
 **Audio DAC (PCM5100A, Plaits-derived)**
 - PCM5100A datasheet: https://www.ti.com/lit/ds/symlink/pcm5100a.pdf

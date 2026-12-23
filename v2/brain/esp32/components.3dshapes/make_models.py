@@ -86,6 +86,27 @@ save("USB_C_Receptacle_HRO_TYPE-C-31-M-12",
      (slot_y(8.94, 3.26, 1.63, -3.65, 3.65).cut(slot_y(8.34, 2.66, 1.63, -4, 2.6)), METAL),
      (box(-3.3, 3.3, -3.0, 2.7, 1.28, 1.98), BLACK))
 
+# G-Switch GT-USB-7051A (datasheet drawing), vertical USB-C, 10.5 mm: shell 8.94 x 3.16, base 8.3 x 3.8,
+# four shell pins 1.2 mm long at +-2.4 / +-2.15. A mated plug's body stops 1.95 mm above the mouth
+def slot_z(w, h, z0, z1):               # stadium section along Z
+    return cq.Workplane("XY").slot2D(w, h).extrude(z1 - z0).translate((0, 0, z0))
+
+
+shell = slot_z(8.94, 3.16, 0.6, 10.5).cut(slot_z(8.34, 2.56, 5.8, 11))
+for x in (-2.4, 2.4):
+    for s in (-1, 1):
+        shell = (shell.union(box(x - 0.25, x + 0.25, *sorted((s * 1.4, s * 2.3)), 0.7, 1.0))
+                 .union(box(x - 0.25, x + 0.25, *sorted((s * 2.0, s * 2.3)), -1.2, 1.0)))
+base = box(-4.15, 4.15, -1.9, 1.9, 0.05, 2.0).cut(box(-3.3, 3.3, -2, 2, 0, 1.2))
+base = base.union(cyl(-3.75, 0, 0.275, -0.65, 0.1)).union(cyl(3.75, 0, 0.275, -0.65, 0.1))
+leads = None
+for i in range(8):
+    for s in (-1, 1):
+        lead = box(-2.89 + 0.79 * i, -2.64 + 0.79 * i, *sorted((s * 0.4, s * 1.09)), 0, 0.6)
+        leads = lead if leads is None else leads.union(lead)
+save("USB_C_Receptacle_G-Switch_GT-USB-7051A_Vertical",
+     (shell.cut(base), METAL), (base.union(box(-3.345, 3.345, -0.35, 0.35, 5.8, 10.3)), BLACK), (leads, GOLD))
+
 # 1812 polyfuse: part not chosen, 1.2 mm height assumed
 save("Fuse_1812_4532Metric", (box(-1.75, 1.75, -1.6, 1.6, 0, 1.2), BLACK),
      (box(-2.25, -1.75, -1.6, 1.6, 0, 1.2).union(box(1.75, 2.25, -1.6, 1.6, 0, 1.2)), METAL))

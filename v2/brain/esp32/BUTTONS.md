@@ -223,7 +223,7 @@ stencil $16.42), so **+$57.83 per order** (JLCPCB fee page, 2026-10-22). The opt
 
 - **Or keep Economic** and hand-solder the front. Since the shift registers moved to the back (2026-12-23), that
   is only the switches and LEDs: 40 joints for these eight buttons, 112 for the step matrix and 16 for the
-  jack, USB-C and TRANSPOSE LEDs, 168 in all. Costs of both ways for the whole board: `BOM.md`.
+  jack, USB HOST and TRANSPOSE LEDs, 168 in all, plus 20 for the USB host port J14. Costs of both ways for the whole board: `BOM.md`.
 
 ## Smaller buttons (research, 2026-12-21)
 
