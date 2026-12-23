@@ -44,6 +44,21 @@ def save(name, *parts):
 save("Jack_3.5mm_ShouHan_PJ-313D_Horizontal",
      (box(0, 11.5, -3, 3, 0, 5).union(cyl_x(2.5, 2.5, -2.5, 0.1)).cut(cyl_x(2.5, 1.8, -3, 10)), BLACK))
 
+# Stereo Thonkiconn, QingPu WQP419GR / PJ366ST (Thonk's drawing), the rack option of the dual jack
+# footprints: on the front of a 1.6 mm board while the footprint is on the back, so Z is negative.
+# Housing 10 x 10.5 x 9, step 1 mm, bushing 6 mm x 4.5, bore 3.6 mm; axis 9.72 mm from the board edge.
+# Drawn black (user, 2026-12-23); the real stereo part is sold in green, only the mono one is black
+AX, SEAT = 9.72, -1.6
+house = (box(AX - 6, AX + 4.5, -5, 5, SEAT - 9, SEAT)
+         .union(box(AX - 4.3, AX + 3.5, -4.1, 4.1, SEAT - 10, SEAT - 9))
+         .cut(cyl(AX, 0, 1.8, SEAT - 11, SEAT - 0.5)))
+bush = cyl(AX, 0, 3, SEAT - 14.5, SEAT - 10).cut(cyl(AX, 0, 1.8, SEAT - 15, SEAT - 9))
+lugs = box(4.65, 4.95, -0.5, 0.5, SEAT, SEAT + 3.5).union(box(12.95, 13.25, -0.5, 0.5, SEAT, SEAT + 3.5))
+sleeve = (cq.Workplane("XZ").polyline([(14.2, SEAT - 8.5), (15.3, SEAT - 8.5), (16.35, SEAT), (16.35, SEAT + 3.5),
+                                       (16.05, SEAT + 3.5), (16.05, SEAT), (15.0, SEAT - 8.2), (14.2, SEAT - 8.2)])
+          .close().extrude(0.4, both=True))
+save("Jack_3.5mm_QingPu_WQP419GR_Vertical_OppositeSide", (house, BLACK), (bush, METAL), (lugs.union(sleeve), METAL))
+
 # Alps SKHM: 6.2 x 6.5, body 2.6, stem 3 mm to 3.1
 legs = [box(*sorted((s * 3.0, s * 4.6)), y - 0.35, y + 0.35, 0, 0.2) for s in (-1, 1) for y in (-2.25, 2.25)]
 body = box(-3.1, 3.1, -3.25, 3.25, 0.05, 2.6)

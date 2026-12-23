@@ -134,13 +134,13 @@ free of copper (`README.md`, routing notes).
 | File | What it is |
 |---|---|
 | `build_rails.py` | The parametric build; all sizes at the top |
-| `uone_board.py` | Loads the current board with all its 3D models from `../uone.kicad_pcb` (read only, through `kicad-cli`), leaves out rack-only parts (`NOT_FITTED`: J13), adds an inserted microSD card and runs the fit check |
-| `uone_case.blend` | Scene: the four rails (collection `print`), the complete uone board, one object per part (`uone board (not printed)`), desk, camera and lights (`preview`) |
+| `uone_board.py` | Loads the current board with all its 3D models from `../uone.kicad_pcb` (read only, through `kicad-cli`), leaves out the rack power header (`NOT_FITTED`: J13), puts the Eurorack jacks in their own collection, adds an inserted microSD card and runs the fit check |
+| `uone_case.blend` | Scene: the four rails (collection `print`), the complete uone board, one object per part (`uone board (not printed)`), the six front jacks (`Eurorack jacks (rack build)`: hide it to see the desktop build), desk, camera and lights (`preview`) |
 | `uone_rail_left.stl` | uone left rail: antenna pocket and SD opening |
 | `uone_rail_right.stl` | uone right rail: bottom lip relieved at the OLED |
 | `rail_right.stl` | Right rail, generic (other v2 boards; hidden in the scene) |
 | `rail_left.stl` | Left rail, generic (other v2 boards; hidden in the scene) |
-| `preview_*.png` | Renders: three-quarter, front, back with the jacks, underside, left rail, and both uone rails from the inside |
+| `preview_*.png` | Renders of the desktop build: three-quarter, front, back with the jacks, underside, left rail, and both uone rails from the inside |
 
 Rebuild after changing a parameter **or moving parts on the board** (save it in KiCad first;
 a separate Blender process, it doesn't touch an open

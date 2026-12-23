@@ -22239,6 +22239,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/components.3dshapes/Jack_3.5mm_QingPu_WQP419GR_Vertical_OppositeSide.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
@@ -28755,6 +28766,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/components.3dshapes/Jack_3.5mm_QingPu_WQP419GR_Vertical_OppositeSide.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "B.Cu")
@@ -30780,6 +30802,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/components.3dshapes/Jack_3.5mm_ShouHan_PJ-313D_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/components.3dshapes/Jack_3.5mm_QingPu_WQP419GR_Vertical_OppositeSide.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -41793,7 +41826,7 @@
 			(end 14.22 4.5)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "89d97513-e518-4a4a-9217-faa2445961da")
@@ -41803,7 +41836,7 @@
 			(end 3.72 0.9)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "ae1b8104-a2ba-40bb-a0db-810b7ef4dc9c")
@@ -41813,7 +41846,7 @@
 			(end 14.22 0.9)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "5191136c-1420-417b-a2e8-5925f27db10a")
@@ -41823,7 +41856,7 @@
 			(end 3.72 -4.5)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "3f89890e-ec44-4665-a6c1-c48150f08eb4")
@@ -41833,7 +41866,7 @@
 			(end 14.22 -4.5)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "2e3bec18-428c-44e4-bbed-187961a0aeba")
@@ -41843,7 +41876,7 @@
 			(end 14.22 -4.5)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "22b15f61-680a-4f28-bdba-44637c8cb6a1")
@@ -41853,7 +41886,7 @@
 			(end 11.87 0)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.SilkS")
@@ -41864,7 +41897,7 @@
 			(end 0.79 3.11)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "B.SilkS")
 			(uuid "a8e3dc8f-b926-4ee7-a9e9-899fbea28e7e")
@@ -41874,7 +41907,7 @@
 			(end 3.99 3.11)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "B.SilkS")
 			(uuid "28be2b10-86b3-46fd-afbd-186136fb268b")
@@ -41884,7 +41917,7 @@
 			(end 7.49 3.11)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "B.SilkS")
 			(uuid "d0c7773e-ca26-45fc-9470-4d6116c397a9")
@@ -41894,7 +41927,7 @@
 			(end 11.61 3.11)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "B.SilkS")
 			(uuid "e9118cc0-46bb-49fa-bc25-078dbae32bf8")
@@ -41904,7 +41937,7 @@
 			(end 11.61 -3.11)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "B.SilkS")
 			(uuid "1f8260e6-07f7-4027-a6c0-abcaf19107c5")
@@ -41914,7 +41947,7 @@
 			(end 0.79 -3.11)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "B.SilkS")
 			(uuid "93010944-8d89-428d-aacb-7a8fce3c0d1d")
@@ -41924,7 +41957,7 @@
 			(end 3.99 -3.11)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "B.SilkS")
 			(uuid "c92506f0-eb76-4e18-852d-ae59cf9cd2c8")
@@ -41934,7 +41967,7 @@
 			(end 7.49 -3.11)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "B.SilkS")
 			(uuid "634e8a58-612b-48b1-af87-bbb4fb1ba3f5")
@@ -41944,7 +41977,7 @@
 			(end 11.61 -3.11)
 			(stroke
 				(width 0.12)
-				(type default)
+				(type solid)
 			)
 			(layer "B.SilkS")
 			(uuid "16e16f5d-e21c-43a2-a08f-b309efdb616f")
@@ -41956,7 +41989,7 @@
 			)
 			(stroke
 				(width 0.05)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "B.CrtYd")
@@ -41967,7 +42000,7 @@
 			(end 17.62 -5)
 			(stroke
 				(width 0.05)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
@@ -41978,7 +42011,7 @@
 			(end 11.5 -3)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "B.Fab")
@@ -41989,7 +42022,7 @@
 			(end 0 -2.5)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "B.Fab")
@@ -42000,7 +42033,7 @@
 			(end 14.17 -4.5)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
@@ -42011,7 +42044,7 @@
 			(end 11.52 0)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
@@ -42022,7 +42055,7 @@
 			(end 12.72 0)
 			(stroke
 				(width 0.1)
-				(type default)
+				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
@@ -42139,6 +42172,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/components.3dshapes/Jack_3.5mm_ShouHan_PJ-313D_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/components.3dshapes/Jack_3.5mm_QingPu_WQP419GR_Vertical_OppositeSide.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -43981,6 +44025,17 @@
 				(xyz 0 0 0)
 			)
 		)
+		(model "${KIPRJMOD}/components.3dshapes/Jack_3.5mm_QingPu_WQP419GR_Vertical_OppositeSide.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "B.Cu")
@@ -44558,6 +44613,17 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/components.3dshapes/Jack_3.5mm_ShouHan_PJ-313D_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/components.3dshapes/Jack_3.5mm_QingPu_WQP419GR_Vertical_OppositeSide.step"
 			(offset
 				(xyz 0 0 0)
 			)

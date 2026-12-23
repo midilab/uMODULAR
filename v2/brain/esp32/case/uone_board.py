@@ -22,6 +22,7 @@ from mathutils.bvhtree import BVHTree
 CX, CY = 142.94272, 84.49632        # board centre in KiCad
 T = 1.6
 B = 0.08                            # KiCad draws back parts this far below the board face
+RACK = " Eurorack jack"             # name suffix of the front jacks, kept in their own collection
 NOT_FITTED = {"J13"}                # rack power header: soldered on rack builds only, too tall for the case
 
 
@@ -89,8 +90,12 @@ def draw_card(fps, z0, coll):
     p.box(-5.93, 5.07, -13.72, 1.28, 0.7, 1.4, mat("card black", (0.02, 0.02, 0.022), 0.45))
 
 
-def load(pcb, z0, coll):
-    """Import the board so its underside is at z0. Returns its objects."""
+def load(pcb, z0, coll, rack_coll):
+    """Import the board so its underside is at z0. Returns its objects.
+
+    Dual jack footprints carry two models, only one is ever soldered: the desktop jack goes to
+    coll with the board, the Eurorack jack to rack_coll.
+    """
     with tempfile.TemporaryDirectory() as tmp:
         glb = os.path.join(tmp, "uone.glb")
         r = subprocess.run(["kicad-cli", "pcb", "export", "glb", "-f", "--subst-models",
@@ -109,17 +114,28 @@ def load(pcb, z0, coll):
     k = 1000 if max(xs) - min(xs) < 1 else 1
     to_mm = Matrix.Translation((0, 0, z0)) @ Matrix.Scale(k, 4)
 
-    def ref_of(o):                       # nearest named ancestor: "U1", else the board
+    def model_of(o):                     # nearest named ancestor: "U1" (2nd model "U1.001"), else the board
         while o:
-            if re.fullmatch(r"[A-Z]+\d+", o.name):
-                return o.name
+            m = re.fullmatch(r"([A-Z]+\d+)(\.\d+)?", o.name)
+            if m:
+                return m.group(1), o.name
             o = o.parent
-        return "board"
+        return "board", "board"
 
-    groups = {}
+    def top(items):
+        return max((mw @ v.co).z for o, mw in items for v in o.data.vertices)
+
+    models = {}
     for o in new:
         if o.type == "MESH":
-            groups.setdefault(ref_of(o), []).append((o, to_mm @ o.matrix_world))
+            ref, node = model_of(o)
+            models.setdefault(ref, {}).setdefault(node, []).append((o, to_mm @ o.matrix_world))
+    groups = {}
+    for ref, nodes in models.items():
+        first, *second = sorted(nodes.values(), key=top) if len(nodes) > 1 else nodes.values()
+        groups[ref] = first
+        if second:                       # the taller one stands on the front
+            groups[ref + RACK] = second[0]
     out = []
     for ref in NOT_FITTED & set(groups):
         del groups[ref]
@@ -143,6 +159,9 @@ def load(pcb, z0, coll):
             obs = obs[:1]
         for ob in obs:
             ob.name = ref if ref != "board" else "board layer"
+            if ref.endswith(RACK):
+                coll.objects.unlink(ob)
+                rack_coll.objects.link(ob)
     fps = footprints(pcb)
     draw_card(fps, z0, coll)
     bpy.data.orphans_purge(do_recursive=True)
@@ -154,7 +173,8 @@ def load(pcb, z0, coll):
     missing = sorted(set(fps) - have - {"KO1"} - NOT_FITTED)
     print(f"board: {len(fps)} footprints; model file not found: {no_model or 'none'};"
           f" not in the scene: {missing or 'none'};"
-          f" left out (rack only): {sorted(NOT_FITTED & set(fps)) or 'none'}")
+          f" left out (rack only): {sorted(NOT_FITTED & set(fps)) or 'none'};"
+          f" Eurorack jacks: {sorted(o.name.split()[0] for o in rack_coll.objects) or 'none'}")
     return list(coll.objects)
 
 

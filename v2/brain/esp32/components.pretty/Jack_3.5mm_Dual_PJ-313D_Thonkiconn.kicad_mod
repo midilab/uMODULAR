@@ -268,4 +268,15 @@
       (xyz 0 0 0)
     )
   )
+  (model "${KIPRJMOD}/components.3dshapes/Jack_3.5mm_QingPu_WQP419GR_Vertical_OppositeSide.step"
+    (offset
+      (xyz 0 0 0)
+    )
+    (scale
+      (xyz 1 1 1)
+    )
+    (rotate
+      (xyz 0 0 0)
+    )
+  )
 )

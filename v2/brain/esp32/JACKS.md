@@ -20,7 +20,9 @@ Every 3.5 mm jack position is a **dual footprint**. Solder **one** of the two ja
 | Side | Back, at the top board edge | Front, barrel up through the panel (Ø6 mm hole) |
 | Pins from the board edge | S 1.8, R 5.0, T 8.5 mm, ±3.625 mm off centre; pegs at 2.5 and 8.5 mm | T 4.8, R 13.1, S 16.2 mm, on the centre line; barrel axis at 9.72 mm |
 
-Both can never be fitted together: the Thonkiconn's pins come out where the PJ-313D's body sits.
+Both can never be fitted together: the Thonkiconn's pins come out where the PJ-313D's body sits. The 3D view and
+the case model show both, so either build can be checked. The front jacks are drawn black (user, 2026-12-23), but
+the stereo part is sold in green: the black Thonkiconn is the mono one, without a ring contact.
 
 | Footprint (`uMODULAR`) | Used by | Pads |
 |---|---|---|

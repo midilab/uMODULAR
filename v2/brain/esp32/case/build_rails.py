@@ -222,6 +222,8 @@ def main():
     ref_c = bpy.data.collections.new("uone board (not printed)")
     sc.collection.children.link(print_c)
     sc.collection.children.link(ref_c)
+    rack_c = bpy.data.collections.new("Eurorack jacks (rack build)")
+    sc.collection.children.link(rack_c)
 
     m_rail = material("rail PLA", (0.95, 0.45, 0.10, 1))
 
@@ -240,7 +242,7 @@ def main():
         r.hide_render = True
 
     # the current uone board, straight from the KiCad file
-    uone_board.load(os.path.join(OUT_DIR, "..", "uone.kicad_pcb"), H_UNDER, ref_c)
+    uone_board.load(os.path.join(OUT_DIR, "..", "uone.kicad_pcb"), H_UNDER, ref_c, rack_c)
     hits = [h for r in rails[:2] for h in uone_board.fit_report(r, ref_c)]
     uone_board.desk_report(ref_c)
     if hits:
@@ -337,8 +339,10 @@ def main():
     # "--views a,b" renders only those; "--no-render" none
     pick = sys.argv[sys.argv.index("--views") + 1].split(",") if "--views" in sys.argv else list(views)
     if bpy.app.background and "--no-render" not in sys.argv:
+        rack_c.hide_render = True        # the previews show the desktop build
         for v in pick:
             views[v]()
+        rack_c.hide_render = False
 
     if bpy.app.background:
         bpy.context.preferences.filepaths.save_version = 0   # no .blend1 backups
