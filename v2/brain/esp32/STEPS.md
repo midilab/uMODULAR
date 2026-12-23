@@ -28,7 +28,7 @@ current does the same job for much less.
   current means little heat and slow ageing.
 - **Brightness, estimated:** up to about 20 mcd at 1.4 mA, scaling linearly from 20 mA. This
   is not a datasheet figure: check it on the first board.
-- **Dimming:** PWM on `LED_OE` dims all LEDs together, the jack LEDs included. A 15–25 % duty should land near
+- **Dimming:** PWM on `LED_OE` dims all LEDs together, the ones on U17 included. A 15–25 % duty should land near
   the PO's level. Start there.
 - **Without PWM:** fit 4.7 kΩ arrays (C1980, Basic) in place of the 1 kΩ ones, about 0.3 mA.
 
@@ -48,7 +48,7 @@ current does the same job for much less.
 - SO-16 costs about $0.10 per chip, solders with an iron, and both types are free of JLCPCB
   feeder fees (Preferred / Basic). A first version with three rows needed QFN chips between
   the buttons; it was dropped for cost (2026-12-22).
-- Eight LEDs draw about 11 mA, all sixteen about 22 mA; the six jack LEDs add about 8 mA.
+- Eight LEDs draw about 11 mA, all sixteen about 22 mA; the eight on U17 (jacks, USB-C, TRANSPOSE) add about 11 mA.
 - `LED_OE` has one 10 kΩ pull-up (R44, root sheet): the LEDs are dark until firmware runs.
 
 | Sheet | Buttons | LEDs | 74HC165 | 74HC595 | Arrays | R | C |
@@ -88,7 +88,7 @@ SPI mode 0, MSB first, ≤ 4 MHz. One 3-byte transfer reads the buttons and send
 3. Pulse `SPI_CS2` high.
 
 In every step byte, bit 0 is the first button or LED (1 or 9) and bit 7 the last (8 or 16). In the jacks byte, bit 0
-is the left jack; the bits are listed under [Jack LEDs](#jack-leds).
+is the left jack; the bits are listed under [Jack, USB-C and TRANSPOSE LEDs](#jack-usb-c-and-transpose-leds).
 
 - **At start-up** send zeros once and pulse `SPI_CS2` *before* driving `LED_OE` low: a
   74HC595 powers up with random outputs.
@@ -141,27 +141,30 @@ and in the way of the ESP32's tracks.
 - U2's own small parts are listed in `BUTTONS.md`.
 - **Cables:** the J2 / J3 cables run over the chips (1.75 mm high). The first part is 3.9 mm below the connectors.
 
-## Jack LEDs
+## Jack, USB-C and TRANSPOSE LEDs
 
 One more 74HC595 at the end of the LED chain (`led8.kicad_sch`, sheet `LED8_JACKS`), with one
-red LED for each 3.5 mm jack. Same circuit, parts and current as the step LEDs.
+red LED for each 3.5 mm jack, one for the USB-C port and one on the TRANSPOSE button. Same circuit, parts and current as the step LEDs.
 
-| Bit | 74HC595 | LED | Jack | x (mm) |
+| Bit | 74HC595 | LED | Shows | Position (mm) |
 |---|---|---|---|---|
-| 0 | QA | D31 | GATE OUT 2 | 105.68 |
-| 1 | QB | D32 | GATE OUT 1 | 117.68 |
-| 2 | QC | D33 | CLOCK IN | 129.68 |
-| 3 | QD | D34 | MIDI OUT | 141.68 |
-| 4 | QE | D35 | MIDI IN | 153.68 |
-| 5 | QF | D36 | AUDIO | 165.68 |
-| 6, 7 | QG, QH | none yet | spare | |
+| 0 | QA | D31 | GATE OUT 2 | (105.68, 35.5) |
+| 1 | QB | D32 | GATE OUT 1 | (117.68, 35.5) |
+| 2 | QC | D33 | CLOCK IN | (129.68, 35.5) |
+| 3 | QD | D34 | MIDI OUT | (141.68, 35.5) |
+| 4 | QE | D35 | MIDI IN | (153.68, 35.5) |
+| 5 | QF | D36 | AUDIO | (165.68, 35.5) |
+| 6 | QG | D44 | USB-C | (178.68, 42.6) |
+| 7 | QH | D45 | TRANSPOSE (SW8) | (113.6, 110.7) |
 
-- **Spare outputs:** RN16 already has their 1 kΩ resistors, on pins 7 (QG) and 8 (QH). Each
-  needs only an LED to GND.
-- **The LEDs** are at y = 35.5, centred above each jack at the board edge (moved 2026-12-23): the Thonkiconn's
-  body covers the old place at y = 45.0. They are turned 180° (cathode on the right, unlike the step LEDs).
+- **D44 and D45** were added on 2026-12-23 (user request). U17 has no free output left.
+  D44 is centred below the `USB-C` label; D45 is 4.45 mm below SW8, like the step LEDs.
+- **The jack LEDs** are at y = 35.5, centred above each jack at the board edge (moved 2026-12-23): the Thonkiconn's
+  body covers the old place at y = 45.0. All eight LEDs on U17 are turned
+  180° (cathode on the right, unlike the step LEDs).
 - **The chip**, U17, is on the back with the other shift registers; RN15 / RN16 and C33 are beside it (positions above).
-- **They show what the firmware sends:** the LEDs are not wired to the jack signals.
+- **They show what the firmware sends:** the LEDs are not wired to the jack signals, the USB
+  power or the TRANSPOSE button.
 - **Reference numbers** skip U15, U16, C31, C32 and D23–D30: the dropped third row still
   reserves them inside `pushled8.kicad_sch`.
 
@@ -176,7 +179,7 @@ red LED for each 3.5 mm jack. Same circuit, parts and current as the step LEDs.
 | Arrays, resistors, capacitors | 15 | $0.09 |
 | **Total** | | **≈ $2.52** (≈ $1.88 with 50+ buttons) |
 
-The jack LEDs add about $0.16 of parts (74HC595D, 6 LEDs, 2 arrays, 1 capacitor).
+The LEDs on U17 add about $0.18 of parts (74HC595D, 8 LEDs, 2 arrays, 1 capacitor).
 
 - Placement: 254 joints × $0.0016 ≈ $0.41 per board.
 - No new Extended part types, so no extra feeder fee.

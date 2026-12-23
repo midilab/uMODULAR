@@ -5,10 +5,10 @@ State: given — Source: user, 2026-12-19 (replace plug-in DevKitC-1 with embedd
 - Functional blocks: ESP32-S3-WROOM-1-N16R8 MCU sub-sheet (`esp32s3.kicad_sch`), USB-C
   power/programming (native USB, no USB-UART bridge), 3V3 LDO, BOOT/RST buttons,
   power LED, WS2812B-2020 RGB status LED; microSD; two I²C module buses; front-panel
-  buttons (PUSH8 sheet: 74HC165 + 8 Alps SKHMQLE010 — D-pad, DEC / INC, FUNCTION_1 / 2;
+  buttons (PUSH8 sheet: 74HC165 + 8 Alps SKHMQLE010 — D-pad, DEC / INC, SHIFT / TRANSPOSE;
   user request 2026-12-21, `BUTTONS.md`); a 4 × 4 step matrix of 16 buttons + 16 red LEDs
-  (`pushled8.kicad_sch` × 2; user request 2026-12-22, `STEPS.md`); six jack LEDs on a third 74HC595
-  (`led8.kicad_sch`; user request 2026-12-22, two outputs left free); 2.42" OLED (I²C B); stereo I²S audio DAC sub-sheet (`audio.kicad_sch`,
+  (`pushled8.kicad_sch` × 2; user request 2026-12-22, `STEPS.md`); eight LEDs on a third 74HC595: the six jacks,
+  USB-C and the TRANSPOSE button (`led8.kicad_sch`; user requests 2026-12-22 and 2026-12-23); 2.42" OLED (I²C B); stereo I²S audio DAC sub-sheet (`audio.kicad_sch`,
   PCM5100A, Plaits-derived; user request 2026-12-20); MIDI IN / OUT sub-sheet
   (`midi.kicad_sch`); Eurorack clock in + 2 gate outs sub-sheet (`gate.kicad_sch`;
   user request 2026-12-21).
@@ -75,12 +75,12 @@ State: decided — Source: architecture choice (pre-certified WROOM module)
 ## assembly
 State: given — Source: user (JLCPCB); front side added by user request 2026-12-21
 - JLCPCB SMT. Back (B.Cu): everything except the front panel. Front (F.Cu): only the
-  buttons SW1–SW8 and SW11–SW26 and the LEDs D7–D22 and D31–D36. The shift registers and their small parts
+  buttons SW1–SW8 and SW11–SW26 and the LEDs D7–D22, D31–D36, D44 and D45. The shift registers and their small parts
   moved to the back, below J2 / J3 (user, 2026-12-23).
 - THT headers/connectors hand-soldered or JLCPCB manual assembly.
 - Open (user decision): two populated sides need JLCPCB **Standard** PCBA (+$57.83 per
   order over Economic, fee page 2026-10-22), or Economic for the back and the front parts
-  hand-soldered (164 joints). See `BOM.md`.
+  hand-soldered (168 joints). See `BOM.md`.
 
 ## test
 State: decided — Source: architecture
@@ -97,7 +97,7 @@ State: decided — Source: architecture
 | MIDI IN / OUT | MIDI 1.0 Electrical Specification Update CA-033 (2014), 3.3 V sender and receiver figures; Electro-Smith Daisy Patch Rev4 schematic (MIDI section) | DIN-5 replaced by 3.5 mm TRS Type A (MMA RP-054) jacks J8 (IN) / J9 (OUT), PJ-313D like J6; RA 33 Ω 0.5 W built from 3 × 100 Ω 1206 in parallel (33.3 Ω, 0.75 W); receiver H11L1 (PC900V not stocked at JLCPCB); Daisy's direct UART drive replaced by a 74LVC1G07 open-drain buffer (CA-033's assumed driver) with a 10 kΩ input pull-up; Daisy's Type B jumper pads omitted | User asked for Eurorack-style TRS MIDI with 3.3 V logic, 1 IN + 1 OUT beside the audio jacks; Basic parts for RA; see MIDI.md |
 | Clock in / gate out | Clock in: Mutable Instruments Marbles v70 schematic p.3 "Inputs" (T/X clock inputs: 100 k series, 100 k base pull-down, 1N4148 clamp, MMBT3904, 10 k pull-up to 3.3 V). Gate out: Mutable Instruments Grids v02 schematic (74HC595 at 5 V → 1.0 k → jack) | Clock in: Marbles' normalization-probe resistor (R76 to the jack switch) omitted, the PJ-313D has no switch. Gate out: Grids' 5 V shift register replaced by a 3.3 → 5 V SN74LV1T34 buffer on VBUS per output, with a 100 k pull-down on its input (the GPIOs are the strapping pins 45/46); PJ-313D jacks used mono (ring not connected) instead of Thonkiconns | uone has only 5 V and 3.3 V (no ±12 V for Marbles' op-amp outputs); 3.3 V ESP32 GPIOs; GPIO45/46 must be 0 at reset (ESP32-S3 datasheet v2.2, §3); see GATE.md |
 
-| Front-panel buttons | Local `lib/push8.kicad_sch` (v1 ctrl16 74HC165 key reader: D0–D7 10 k pull-ups, CE to GND, Q7 → 2.2 k → MISO, DS chain-in pull-up) | Switch row rebuilt: 8 × Alps SKHMQLE010 on `Switch:SW_Push_Shielded`, with the frame terminal `SH` tied to GND (ESD path on a front panel); D-lines named `BTN_UP` … `BTN_FUNCTION_2` with local labels instead of long wires; /Q7 no-connect kept. Values unchanged | User request 2026-12-21 (D0–D3 = UP, DOWN, RIGHT, LEFT; D4 / D5 = DEC / INC; D6 / D7 = FUNCTION_1 / 2); Alps catalog drawing No. 1 (ground terminal); `BUTTONS.md` |
+| Front-panel buttons | Local `lib/push8.kicad_sch` (v1 ctrl16 74HC165 key reader: D0–D7 10 k pull-ups, CE to GND, Q7 → 2.2 k → MISO, DS chain-in pull-up) | Switch row rebuilt: 8 × Alps SKHMQLE010 on `Switch:SW_Push_Shielded`, with the frame terminal `SH` tied to GND (ESD path on a front panel); D-lines named `BTN_UP` … `BTN_TRANSPOSE` with local labels instead of long wires; /Q7 no-connect kept. Values unchanged | User request 2026-12-21 (D0–D3 = UP, DOWN, RIGHT, LEFT; D4 / D5 = DEC / INC; D6 / D7 = SHIFT / TRANSPOSE); Alps catalog drawing No. 1 (ground terminal); `BUTTONS.md` |
 
 ## calculations
 | Ref | Quantity | Formula | Inputs and sources | Result | Chosen value | Margin |
@@ -116,7 +116,7 @@ State: decided — Source: architecture
 | D6 (CLOCK IN) | Base voltage at −12 V in | without D6: −12 · R35 / (R34 + R35); with D6: −Vf | MMBT3904 VEBO 6 V | −6 V without (at the limit); −0.7 V with, 113 µA in D6 | 1N4148W | 8.6× below VEBO |
 | R39 / R40 (GATE OUT) | Clamp current when patched into ±12 V | I = (12 − 5 − 0.5) / 1 k and (12 − 0.5) / 1 k | SN74LV1T34 IOK ±20 mA (TI datasheet); Grids 1.0 k | 6.5 mA (+12 V), 11.5 mA (−12 V); 5 mA into a short | 1 kΩ | 1.7× at −12 V |
 | U9 / U10 (GATE OUT) | Input high level | VIH(min) at VCC 4.5–5.5 V vs GPIO VOH | SN74LV1T34: VIH 2.03 V; ESP32-S3 VOH ≥ 0.8 · 3.3 V = 2.64 V | 0.61 V margin | SN74LV1T34 | works at any VBUS 1.6–5.5 V |
-| RN3/4, RN7/8, RN15/16 (step and jack LEDs) | LED current | I = (3.3 − Vf) / R | KT-0603R Vf 1.8–2.4 V | 0.9–1.5 mA, ≈ 1.4 mA typ.; 22 mA for the 16 step LEDs, 8 mA for the 6 jack LEDs | 1 kΩ | 13× below the 20 mA test current; ≈ 11 mA per 74HC595 |
+| RN3/4, RN7/8, RN15/16 (step and jack LEDs) | LED current | I = (3.3 − Vf) / R | KT-0603R Vf 1.8–2.4 V | 0.9–1.5 mA, ≈ 1.4 mA typ.; 22 mA for the 16 step LEDs, 11 mA for the 8 LEDs on U17 | 1 kΩ | 13× below the 20 mA test current; ≈ 11 mA per 74HC595 |
 
 ## electrical checks
 | Block | Check | Inputs and sources | Result |
@@ -142,7 +142,7 @@ State: decided — Source: architecture
 
 | Board | User shift of the top-edge jack row, 2026-12-21 (after commit d10e08e) | get_component_list (live) | J5 178.68, J6 165.68, J8 153.68, J9 141.68, J10 129.68, J11 117.68, J12 105.68 (−2.32 mm in x); their small parts and front labels moved with them. Docs updated to these positions |
 | PUSH8 sheet | Rebuild, 2026-12-21: stale v1 symbols (refs "SW?/R?/U?" from `umodular_libs`) re-annotated and deleted, 20 symbols re-placed (U2, C3, R5–R14, SW1–SW8); GND hierarchical labels on SW pins 2 / SH, `BTN_*` labels on SW pin 1 and on U2 D0–D7; /Q7 no-connect; LCSC / MPN / Manufacturer / Function fields | find_orphan_items, check_schematic_overlaps, run_erc (root) | none / none; ERC 0 errors, 1 warning SPI_MOSI (accepted, now reserved for led8) |
-| PUSH8 sheet | Net check, 2026-12-21 | kicad-cli netlist export | `BTN_UP` = SW1-1, R8, U2-11; `BTN_DOWN` = SW2-1, R9, U2-12; `BTN_RIGHT` = SW3-1, R10, U2-13; `BTN_LEFT` = SW4-1, R11, U2-14; `BTN_DEC` = SW5-1, R12, U2-3; `BTN_INC` = SW6-1, R13, U2-4; `BTN_FUNCTION_1` = SW7-1, R14, U2-5; `BTN_FUNCTION_2` = SW8-1, R6, U2-6; SW1–8 pins 2 and SH, U2-8, U2-15, C3-1 on GND; pull-ups, R7, U2-16, C3-2 on `+3V3`; `SPI_CS` = U1-4 / U2-1; `SPI_CLOCK` = U1-5 / U2-2; Q7 → R5 → `SPI_MISO_MCU` = U1-7; DS = R7 (`SPI_MISO`) |
+| PUSH8 sheet | Net check, 2026-12-21 | kicad-cli netlist export | `BTN_UP` = SW1-1, R8, U2-11; `BTN_DOWN` = SW2-1, R9, U2-12; `BTN_RIGHT` = SW3-1, R10, U2-13; `BTN_LEFT` = SW4-1, R11, U2-14; `BTN_DEC` = SW5-1, R12, U2-3; `BTN_INC` = SW6-1, R13, U2-4; `BTN_SHIFT` = SW7-1, R14, U2-5; `BTN_TRANSPOSE` = SW8-1, R6, U2-6; SW1–8 pins 2 and SH, U2-8, U2-15, C3-1 on GND; pull-ups, R7, U2-16, C3-2 on `+3V3`; `SPI_CS` = U1-4 / U2-1; `SPI_CLOCK` = U1-5 / U2-2; Q7 → R5 → `SPI_MISO_MCU` = U1-7; DS = R7 (`SPI_MISO`) |
 | PCB | Update from schematic + placement, 2026-12-21 | live KiCad IPC, get_component_pads, run_drc (saved board) | 20 footprints added, all on F.Cu: D-pad SW1–SW4 around (107.5, 74.35), pitch 8 mm; SW5 / SW6 (103.5 / 111.5, 95); SW7 / SW8 (136.435 / 165.185, 95); U2 (124.5, 109) r180 with R / C columns at x = 118.6 / 130.4. DRC: 3 new errors `courtyards_overlap` J4 ↔ SW3 / SW7 / SW8 (J4's front courtyard covers the whole module; shrinking it awaits user approval), new silk warnings (0603 reference texts in the U2 cluster; one "REF**" text per switch from Konnect's legacy `fp_text`). No clearance or electrical errors from push8 |
 | Root sheet / PCB | Case-rail keep-out KO1, 2026-12-21: symbol `uMODULAR:CaseRail_KeepOut` placed on the root sheet, Update PCB (only KO1 added), KO1 centred at (142.94272, 84.49632), DRC with live sync | update_pcb_from_schematic, set_component_placements, run_drc | KO1 ↔ J4 courtyard overlaps (2: front and back), the expected OLED conflict; no overlap with U1 or J1 (gaps); 1 new parity warning, KO1 "Exclude from BOM" differs between footprint and symbol. No other new items |
 | Case rails | Fit check against the full current board, 2026-12-22 | `case/build_rails.py` + `case/uone_board.py` (kicad-cli 10.0.9 GLB, Blender 5.3.1 BVH) | No part touches a rail; closest: J4 OLED module 1.31 mm (right), J1 1.54 / U1 1.90 mm (left); J2 / J3 9.9 mm above the desk with 16 mm rails |
@@ -151,11 +151,12 @@ State: decided — Source: architecture
 | PUSH8 sheet / PCB | Same arrangement as the step rows (user request), 2026-12-22: R6, R8–R14 replaced by arrays RN13 / RN14 (C29718); U2, C3, R5, R7 moved between SW7 and SW8 | run_erc, find_orphan_items, kicad-cli netlist export, run_drc (live sync) | ERC 0 errors, 1 warning (`LED_CHAIN_2`, accepted); every `BTN_*` net = switch pin 1 + array pin + U2 input; no clearance or edge errors; 12 J4 front-courtyard overlaps (was 18), 12 U1 drill sizes as before |
 | Case rails | Model rebuilt with the step rows and the new PUSH8 layout, 2026-12-22 | `case/build_rails.py` | All 152 footprints in the scene, none missing a 3D model; no part touches a rail; same closest parts (J4 1.31 mm, J1 1.54 mm, U1 1.90 mm); rail STLs unchanged |
 | Jack LEDs | New `led8.kicad_sch` (U17, RN15, RN16, C33, D31–D36) at the end of the LED chain, 2026-12-22: ERC, orphans, overlaps, Update PCB, placement, DRC | run_erc, find_orphan_items, check_schematic_overlaps, update_pcb_from_schematic (live IPC), run_drc (saved board) | ERC 0 errors, 2 warnings, both the free chain end `LED_CHAIN_3` (accepted); 10 footprints added on F.Cu, no existing part changed; 4 new J4 front-courtyard overlaps (16 in all; the module is on the back), 12 U1 drill sizes as before; no clearance errors |
-| PCB | PUSH8 group (U2, RN13, RN14, C3, R5, R7) and jack-LED group (U17, RN15, RN16, C33) swapped (user request, routing), 2026-12-22 | set_component_placements (live IPC), run_drc (saved board) | PUSH8 now between INC and FUNCTION_1, jack LEDs between FUNCTION_1 and FUNCTION_2; nets unchanged; still 16 J4 courtyard overlaps and 12 U1 drill sizes, no other errors |
+| PCB | PUSH8 group (U2, RN13, RN14, C3, R5, R7) and jack-LED group (U17, RN15, RN16, C33) swapped (user request, routing), 2026-12-22 | set_component_placements (live IPC), run_drc (saved board) | PUSH8 now between INC and SHIFT, jack LEDs between SHIFT and TRANSPOSE; nets unchanged; still 16 J4 courtyard overlaps and 12 U1 drill sizes, no other errors |
 | PCB / case rails | U1 moved 4 mm by the user; C4, C7–C9, R23, D4, U3, C5, C6, F1, D1, D2, R15–R20, J2, J3 moved +4 mm in x to follow it; both rails 7 mm, 2026-12-22 | set_component_placements (live IPC), run_drc (live sync), `case/build_rails.py` | No clearance errors; 14 courtyard overlaps: 13 J4 as before, 1 new KO1 ↔ U1 (U1's courtyard includes its antenna clear area; no body conflict); 12 U1 drill sizes as before; no part touches a rail, U1 0.95 mm |
 | PCB / case rails | U1 and its nearby parts moved a further +2.36 mm by the user; U3, C5, C6, F1, D1, D2, R15–R20, J2, J3 moved +2.36 mm in x to restore the 3.8 mm lane beside U1; RST / BOOT labels redrawn above SW9 / SW10; antenna note added on `Cmts.User`, 2026-12-22 | set_component_placements (live IPC), run_drc (live sync), `case/build_rails.py` | No clearance errors; same 14 courtyard overlaps and 12 U1 drill sizes; no part touches a rail, J1 1.54 mm, U1 1.86 mm |
 | PCB / case rails | Dual jacks, op-amp stage and rack power placed, 2026-12-23 | update_pcb_from_schematic, flip_component, set_component_placements (live IPC), run_drc, `case/build_rails.py` | 202 footprints; no new DRC errors; no part touches a rail; J13 left out of the desktop model (rack only, too tall); rail STLs unchanged |
 | PCB / case rails | 4 × 4 step matrix, new left column, shift registers on the back, 2026-12-23 | flip_component, set_component_placements (live IPC), run_drc (live sync), `case/build_rails.py` | 69 parts moved, 29 of them flipped to the back; nets unchanged; no new DRC errors; no part touches a rail, same closest parts as before; rail STLs unchanged |
+| PUSH8 / LED8_JACKS sheets, PCB | Buttons FUNCTION_1 / FUNCTION_2 renamed SHIFT / TRANSPOSE (nets `BTN_SHIFT`, `BTN_TRANSPOSE`; older rows here use the new names); D44 (USB-C) and D45 (TRANSPOSE) added on U17 QG / QH, 2026-12-23 (user request) | run_erc, kicad-cli netlist comparison, update_pcb_from_schematic, set_component_placements, update_footprints_from_library (live IPC), run_drc, `case/build_rails.py` | ERC 0 errors, the 2 accepted `LED_CHAIN_3` warnings; only the renamed and the two new LED nets differ; 204 footprints, no existing part moved; SW1–SW8 refreshed from the library (courtyard notch for the LED, pads unchanged); DRC: same 26 errors as before; no part touches a rail, rail STLs unchanged |
 
 ## sheet plans
 | Sheet | Page size | Block | Members | Nets in | Nets out | Power | Flow position |
@@ -167,14 +168,14 @@ State: decided — Source: architecture
 | push8.kicad_sch | A4 | Front-panel buttons | 74HC165, 8 × SKHMQLE010, 2 × 4 × 10 k arrays, 10 k, 2.2 k, 100 nF | SPI_CS, SPI_CLOCK; sheet pin `SPI_MISO_OUT` = DS chain in (root net `SPI_MISO`, R7 pull-up) (hier.) | sheet pin `SPI_MISO` = Q7 via R5 (root net `SPI_MISO_MCU`, GPIO7) (hier.) | VCC = +3V3, GND (hier.) | Switch row top; 74HC165 left, pull-up arrays right |
 | gate.kicad_sch | A4 | Clock in / gate out | J10–J12 (PJ-313D), MMBT3904, 1N4148W, 2 × SN74LV1T34, 7 R, 2 C | VBUS (hier.); GATE_1, GATE_2 (global) | CLOCK_IN (global) | +3V3, GND (global) | CLOCK IN top: jack left → R → NPN → CLOCK_IN right; GATE OUT 1 / 2 below: GATE_x left → buffer → R → jack right |
 | pushled8.kicad_sch (× 2) | A4 | Step row | 74HC165D, 74HC595D, 8 × SKHMQLE010, 8 × KT-0603R, 4 arrays, 10 k, 2 × 100 nF | BTN_CHAIN_IN, LED_CHAIN_IN (hier.); SPI_CLOCK, SPI_CS, SPI_CS2, LED_OE (global) | BTN_CHAIN_OUT, LED_CHAIN_OUT (hier.) | +3V3, GND (global) | Switches and LEDs top; 74HC165 left, 74HC595 right |
-| led8.kicad_sch | A4 | Jack LEDs | 74HC595D, 6 × KT-0603R, 2 × 4 × 1 k arrays, 100 nF | LED_CHAIN_IN (hier.); SPI_CLOCK, SPI_CS2, LED_OE (global) | LED_CHAIN_OUT (hier.) | +3V3, GND (global) | LEDs top; 74HC595 left, arrays right |
+| led8.kicad_sch | A4 | Jack, USB-C and TRANSPOSE LEDs | 74HC595D, 8 × KT-0603R, 2 × 4 × 1 k arrays, 100 nF | LED_CHAIN_IN (hier.); SPI_CLOCK, SPI_CS2, LED_OE (global) | LED_CHAIN_OUT (hier.) | +3V3, GND (global) | LEDs top; 74HC595 left, arrays right |
 
 ## board decisions
 
 ## placement checkpoint
 State: accepted by the user, 2026-12-23 (after review in KiCad and Blender).
 - **New front layout, 2026-12-23 (user request):** step buttons as a 4 × 4 matrix below the display, in equal cells as
-  wide as its window; FUNCTION_1 / 2 under the D-pad at matrix rows 1 / 2; DEC / INC between rows 3 and 4; the six shift
+  wide as its window; SHIFT / TRANSPOSE under the D-pad at matrix rows 1 / 2; DEC / INC between rows 3 and 4; the six shift
   registers with 23 small parts moved to the back, below J2 / J3 (user: "if the six chips dont fit nicely move to the
   back"). The left column is at x = 113.6, so that no button pad touches U1's GND holes. 69 parts moved, no net
   changed. DRC: same 26 errors as before (13 J4, 1 KO1 ↔ U1, 12 U1 drills). Positions: `STEPS.md`, `BUTTONS.md`.

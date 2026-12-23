@@ -2089,26 +2089,6 @@
 		)
 		(uuid "df974f0a-4870-42ce-b7e6-9802d7fe3d95")
 	)
-	(label "BTN_FUNCTION_1"
-		(at 228.6 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "490d0085-d5fc-4787-af76-5e6c74cc2fea")
-	)
-	(label "BTN_FUNCTION_2"
-		(at 243.84 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2d2a437e-ddc9-4329-83e4-0ea71aecd834")
-	)
 	(label "BTN_UP"
 		(at 127 114.3 0)
 		(effects
@@ -2168,26 +2148,6 @@
 			(justify left bottom)
 		)
 		(uuid "6aa6dec4-2531-4fae-a38e-501939c2b120")
-	)
-	(label "BTN_FUNCTION_1"
-		(at 127 99.06 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "da15894c-7c04-4f8d-b33e-2cc3e2a86399")
-	)
-	(label "BTN_FUNCTION_2"
-		(at 127 96.52 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4f3b097d-93a6-476a-a663-bfe3f2070ce5")
 	)
 	(label "BTN_UP"
 		(at 172.72 116.84 180)
@@ -2249,7 +2209,47 @@
 		)
 		(uuid "10018922-34dc-4e17-bd84-c5bf8d86ef73")
 	)
-	(label "BTN_FUNCTION_1"
+	(label "BTN_SHIFT"
+		(at 228.6 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "850300c3-abdc-4272-850e-87fa6c18be38")
+	)
+	(label "BTN_TRANSPOSE"
+		(at 243.84 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "44626039-bd1b-4813-b58d-dee96692cbb6")
+	)
+	(label "BTN_SHIFT"
+		(at 127 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "63ff2353-97d1-4de4-b643-e4162e8d8dc5")
+	)
+	(label "BTN_TRANSPOSE"
+		(at 127 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4d58ed86-fe78-41c0-90f1-cadb424593f3")
+	)
+	(label "BTN_SHIFT"
 		(at 187.96 93.98 0)
 		(effects
 			(font
@@ -2257,9 +2257,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a66020ea-c88f-40ac-8bde-a81a87177d70")
+		(uuid "190a7652-9a87-4c89-82ae-2ee81dccf7a6")
 	)
-	(label "BTN_FUNCTION_2"
+	(label "BTN_TRANSPOSE"
 		(at 187.96 96.52 0)
 		(effects
 			(font
@@ -2267,7 +2267,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fb87656f-2e2b-4206-9152-621d10b43150")
+		(uuid "83624c90-fd2a-4c83-842c-79b23c3c6487")
 	)
 	(hierarchical_label "SPI_CLOCK"
 		(shape input)
@@ -2633,10 +2633,10 @@
 		(uuid "47ee01f0-09e7-47b1-80cc-80b2ba9e5e7f")
 	)
 	
-  (text "uone front-panel buttons (BUTTONS.md): 8x Alps SKHMQLE010 (Pocket Operator SKHM family, 1.57 N, 300k cycles) on F.Cu.\n74HC165 D0..D7 = UP, DOWN, RIGHT, LEFT, DEC, INC, FUNCTION_1, FUNCTION_2. Pressed = 0 (10k arrays RN13 / RN14 to VCC = +3V3).\nPL = SPI_CS (GPIO4, latch: low loads, high shifts), CP = SPI_CLOCK (GPIO5), Q7 -> 2.2k -> SPI_MISO (GPIO7). CE tied low.\nQ7 shows D7 first: an MSB-first byte reads bit7 = FUNCTION_2 ... bit0 = UP. DS takes the button chain of the step rows (STEPS.md).\nSH = the switch's metal-frame ground terminal (Alps pin 5), tied to GND for ESD."
+  (text "uone front-panel buttons (BUTTONS.md): 8x Alps SKHMQLE010 (Pocket Operator SKHM family, 1.57 N, 300k cycles) on F.Cu.\n74HC165 D0..D7 = UP, DOWN, RIGHT, LEFT, DEC, INC, SHIFT, TRANSPOSE. Pressed = 0 (10k arrays RN13 / RN14 to VCC = +3V3).\nPL = SPI_CS (GPIO4, latch: low loads, high shifts), CP = SPI_CLOCK (GPIO5), Q7 -> 2.2k -> SPI_MISO (GPIO7). CE tied low.\nQ7 shows D7 first: an MSB-first byte reads bit7 = TRANSPOSE ... bit0 = UP. DS takes the button chain of the step matrix (STEPS.md).\nSH = the switch's metal-frame ground terminal (Alps pin 5), tied to GND for ESD."
     (at 25.4 35.56 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "aa385ab5-1191-4e3c-8279-e22c817159c5")
+    (uuid "ae209e1d-5358-4190-b568-ea7f543c2ee5")
   )(symbol
 		(lib_id "74xx:74HC165")
 		(at 104.14 101.6 180)
@@ -3628,7 +3628,7 @@
 				)
 			)
 		)
-		(property "Function" "FUNCTION_1 (D6)"
+		(property "Function" "SHIFT (D6)"
 			(at 228.6 55.88 0)
 			(hide yes)
 			(effects
@@ -3726,7 +3726,7 @@
 				)
 			)
 		)
-		(property "Function" "FUNCTION_2 (D7)"
+		(property "Function" "TRANSPOSE (D7)"
 			(at 243.84 55.88 0)
 			(hide yes)
 			(effects

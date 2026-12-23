@@ -4,7 +4,7 @@ Eight front-panel buttons read through one 74HC165 shift register (the `PUSH8` s
 `push8.kicad_sch`):
 
 - a 4-button D-pad (UP, DOWN, RIGHT, LEFT), left of the display;
-- FUNCTION_1 and FUNCTION_2 below it, one above the other, for page-dependent actions shown on screen;
+- SHIFT and TRANSPOSE below it, one above the other; TRANSPOSE has its own LED (D45, `STEPS.md`);
 - DEC and INC side by side at the bottom left.
 
 This is the simple first version. The directional / encoder parts in `DIRECTIONAL.md` can
@@ -103,7 +103,7 @@ site, but they are still in stock at LCSC, and cheaper.
 - The cheap clones (XKB, DEALON) are a fallback. They are not proven on a PO-style panel.
 
 Fields on SW1–SW8: `LCSC` = C139767, `MPN` = SKHMQLE010, `Manufacturer` = Alps Alpine,
-`Function` = UP (D0) … FUNCTION_2 (D7).
+`Function` = UP (D0) … TRANSPOSE (D7).
 
 ## Footprint
 
@@ -141,8 +141,8 @@ into the frame goes to ground, not into a `BTN_*` line.
 | D3 | 14 | `BTN_LEFT` | LEFT | SW4 |
 | D4 | 3 | `BTN_DEC` | DEC | SW5 |
 | D5 | 4 | `BTN_INC` | INC | SW6 |
-| D6 | 5 | `BTN_FUNCTION_1` | FUNCTION_1 | SW7 |
-| D7 | 6 | `BTN_FUNCTION_2` | FUNCTION_2 | SW8 |
+| D6 | 5 | `BTN_SHIFT` | SHIFT | SW7 |
+| D7 | 6 | `BTN_TRANSPOSE` | TRANSPOSE | SW8 |
 
 ## Pins and firmware notes
 
@@ -156,7 +156,7 @@ into the frame goes to ground, not into a `BTN_*` line.
   eight buttons, then high to shift. The step LEDs (74HC595) have their own latch, as on the
   v1 ctrl16: `SPI_CS2` on GPIO42.
 - **Read with SPI mode 0, MSB first.** After the load, Q7 already shows **D7**, so one byte
-  reads bit 7 = FUNCTION_2 … bit 0 = UP. Invert it so pressed = 1.
+  reads bit 7 = TRANSPOSE … bit 0 = UP. Invert it so pressed = 1.
 - **Clock ≤ 4 MHz.** That is below the 74HC165's guaranteed maximum even at a 2 V supply
   (TI: 5 MHz at 2 V, 25 MHz at 4.5 V, −40 to 85 °C), and 3.3 V sits between the two. R5
   with the pin capacitance (≈ 20 ns) costs nothing at that speed.
@@ -173,8 +173,8 @@ on a PO. The 74HC165 and its small parts moved to the back on 2026-12-23 (user r
 | SW2 | DOWN | (113.6, 82.35) | 90° | front |
 | SW3 | RIGHT | (121.6, 74.35) | 90° | front |
 | SW4 | LEFT | (105.6, 74.35) | 90° | front |
-| SW7 | FUNCTION_1 | (113.6, 95.25) | 90° | front |
-| SW8 | FUNCTION_2 | (113.6, 106.25) | 90° | front |
+| SW7 | SHIFT | (113.6, 95.25) | 90° | front |
+| SW8 | TRANSPOSE | (113.6, 106.25) | 90° | front |
 | SW5 | DEC | (109.6, 122.75) | 90° | front |
 | SW6 | INC | (117.6, 122.75) | 90° | front |
 | U2 | 74HC165 | (135.6, 121.2) | 270° | back |
@@ -187,9 +187,9 @@ on a PO. The 74HC165 and its small parts moved to the back on 2026-12-23 (user r
 - **The left column** is centred on x = 113.6, halfway between the left case rail and the display window.
 - **D-pad:** centred on y = 74.35, the window's vertical centre. The pitch is 8 mm, a 1 mm
   courtyard gap between neighbours.
-- **FUNCTION_1 / FUNCTION_2** are level with rows 1 and 2 of the step matrix (`STEPS.md`).
+- **SHIFT / TRANSPOSE** are level with rows 1 and 2 of the step matrix (`STEPS.md`).
 - **DEC / INC** are 8 mm apart, halfway between matrix rows 3 and 4.
-- **Do not move FUNCTION_2 left:** U1's GND holes come through the front at x = 106.8–110.2,
+- **Do not move TRANSPOSE left:** U1's GND holes come through the front at x = 106.8–110.2,
   y = 107.4–110.8. Its signal pad is 0.49 mm from them; 0.6 mm further left would short it to GND.
 - **74HC165 group:** in the shift-register grid below J2 / J3 (`STEPS.md`).
 
@@ -222,8 +222,8 @@ stencil $16.42), so **+$57.83 per order** (JLCPCB fee page, 2026-10-22). The opt
 | 50 | 50 × $0.89 + $3.07 + $57.83 = $105.15 | ≈ $2.10 |
 
 - **Or keep Economic** and hand-solder the front. Since the shift registers moved to the back (2026-12-23), that
-  is only the switches and LEDs: 40 joints for these eight buttons, 112 for the step matrix and 12 for the
-  jack LEDs, 164 in all. Costs of both ways for the whole board: `BOM.md`.
+  is only the switches and LEDs: 40 joints for these eight buttons, 112 for the step matrix and 16 for the
+  jack, USB-C and TRANSPOSE LEDs, 168 in all. Costs of both ways for the whole board: `BOM.md`.
 
 ## Smaller buttons (research, 2026-12-21)
 

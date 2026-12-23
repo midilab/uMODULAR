@@ -1465,6 +1465,48 @@
 		)
 		(uuid "15b1325a-8b2e-4d8e-a87e-51d9b3204da1")
 	)
+	(wire
+		(pts
+			(xy 205.74 52.07)
+			(xy 205.74 49.53)
+		)
+		(uuid "d3e612e2-302d-4f71-806b-fbb91724a061")
+	)
+	(wire
+		(pts
+			(xy 205.74 59.69)
+			(xy 205.74 62.23)
+		)
+		(uuid "65e30d58-597c-461a-8e32-aef02d30eecc")
+	)
+	(wire
+		(pts
+			(xy 233.68 52.07)
+			(xy 233.68 49.53)
+		)
+		(uuid "f8db4829-522a-47e2-8a83-557d0ab7c4aa")
+	)
+	(wire
+		(pts
+			(xy 233.68 59.69)
+			(xy 233.68 62.23)
+		)
+		(uuid "2b1ea50e-ead3-47ff-a938-fcb716d63cfd")
+	)
+	(wire
+		(pts
+			(xy 127 124.46)
+			(xy 124.46 124.46)
+		)
+		(uuid "d807f463-c76b-4fec-b51b-c2050202bccd")
+	)
+	(wire
+		(pts
+			(xy 127 127)
+			(xy 124.46 127)
+		)
+		(uuid "10eb1ae1-4f39-4fce-b468-91b6e8e8e593")
+	)
 	(label "LEDQ_1"
 		(at 93.98 93.98 0)
 		(effects
@@ -1745,6 +1787,46 @@
 		)
 		(uuid "190a8d0a-77b8-43bc-9aa5-07da930c9c6a")
 	)
+	(label "LED_USB_C"
+		(at 205.74 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7314ec7f-d95f-4330-9a4c-d47936b08598")
+	)
+	(label "LED_TRANSPOSE"
+		(at 233.68 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d4317265-f9fb-4122-8ece-18ea120beb88")
+	)
+	(label "LED_USB_C"
+		(at 124.46 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "10335b3f-b96c-4e32-bb57-eb73dd79a506")
+	)
+	(label "LED_TRANSPOSE"
+		(at 124.46 127 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "01e57d03-a974-43a8-aa73-c71e4e612881")
+	)
 	(global_label "+3V3"
 		(shape input)
 		(at 81.28 86.36 0)
@@ -1899,6 +1981,28 @@
 		)
 		(uuid "2fdc25d5-1c4c-4cab-9833-a89fcc820b14")
 	)
+	(global_label "GND"
+		(shape input)
+		(at 205.74 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b3fadd80-3ab7-4bce-8cf3-bfaed97187fa")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 233.68 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b7e23919-a1cc-4e70-8cce-f555af257a54")
+	)
 	(hierarchical_label "LED_CHAIN_IN"
 		(shape input)
 		(at 68.58 93.98 180)
@@ -1922,18 +2026,10 @@
 		(uuid "d5045268-0213-4764-ace3-adb0e7a4b28d")
 	)
 	
-  (no_connect
-    (at 127 124.46)
-    (uuid "9e2485fc-5fc2-4931-85eb-a62f5dcbf177")
-  )
-  (no_connect
-    (at 127 127)
-    (uuid "3e60e249-f785-42dc-a857-2c25ab992671")
-  )
-  (text "Jack LEDs (STEPS.md): one 74HC595 at the end of the step LED chain, same circuit as pushled8.kicad_sch.\nQA-QF = the six jacks, left to right on the front: GATE OUT 2, GATE OUT 1, CLOCK IN, MIDI OUT, MIDI IN, AUDIO. 1 = on, 1k = about 1.4 mA.\nQG and QH are spare: their 1k resistors are fitted (RN16 pins 7 and 8), only the two LEDs are missing.\nSPI_CS2 (GPIO42) shows the LEDs, LED_OE (active low, PWM on GPIO44) dims them with the step LEDs."
+  (text "Jack, USB-C and TRANSPOSE LEDs (STEPS.md): one 74HC595 at the end of the step LED chain, same circuit as pushled8.kicad_sch.\nQA-QF = the six jacks, left to right on the front: GATE OUT 2, GATE OUT 1, CLOCK IN, MIDI OUT, MIDI IN, AUDIO. 1 = on, 1k = about 1.4 mA.\nQG = USB-C (below its label), QH = TRANSPOSE (on the button, SW8). All eight outputs are used.\nSPI_CS2 (GPIO42) shows the LEDs, LED_OE (active low, PWM on GPIO44) dims them with the step LEDs."
     (at 25.4 35.56 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "37daf2e5-5f73-4370-ab2b-02abd9c906b4")
+    (uuid "773fb594-25e4-457e-8842-e15d0e5b5fdb")
   )(symbol
 		(lib_id "Device:R_Pack04")
 		(at 132.08 93.98 90)
@@ -2926,4 +3022,218 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 205.74 55.88 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8f1452d8-5096-41eb-a86d-43bd98ce27f6")
+		(property "Reference" "D44"
+			(at 203.2 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RED"
+			(at 208.28 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 205.74 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 205.74 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 205.74 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/a68a9f56-2c77-44ce-8b4c-a4525e623d75"
+					(reference "D44")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "Function" "USB-C"
+			(at 205.74 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2286"
+			(at 205.74 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KT-0603R"
+			(at 205.74 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Hubei KENTO"
+			(at 205.74 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Device:LED")
+		(at 233.68 55.88 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b3ed7211-5e7a-405d-b855-0fc1245ce24a")
+		(property "Reference" "D45"
+			(at 231.14 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RED"
+			(at 236.22 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 233.68 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 233.68 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 233.68 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/a68a9f56-2c77-44ce-8b4c-a4525e623d75"
+					(reference "D45")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "Function" "TRANSPOSE"
+			(at 233.68 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2286"
+			(at 233.68 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KT-0603R"
+			(at 233.68 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Hubei KENTO"
+			(at 233.68 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 )

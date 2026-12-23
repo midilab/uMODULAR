@@ -5,7 +5,7 @@ the schematic, with the DAC protection, the rack op-amp stage and the rack power
 
 | Per board | 5 boards | 10 boards | 50 boards |
 |---|---|---|---|
-| **Both sides assembled by JLCPCB** | **$53.48** | **$34.33** | **$19.39** |
+| **Both sides assembled by JLCPCB** | **$53.50** | **$34.35** | **$19.42** |
 | With the display (~$15) | ~$68 | ~$49 | ~$34 |
 | Back assembled, front hand-soldered | ~$31 | ~$23 | ~$17 |
 | With the display (~$15) | ~$46 | ~$38 | ~$32 |
@@ -15,7 +15,7 @@ Not included: shipping, taxes, the printed case and the other items under
 
 ## Parts
 
-199 parts of 51 types, plus the display. The jacks are priced as the desktop version (PJ-313D). "Each" is the price at 5 boards; the three totals are per board,
+201 parts of 51 types, plus the display. The jacks are priced as the desktop version (PJ-313D). "Each" is the price at 5 boards; the three totals are per board,
 at the price break for that many boards. Stock is from 2026-12-19.
 
 | # | Part | MPN | LCSC | Library | Refs | Qty | Each | ×5 | ×10 | ×50 | Stock |
@@ -36,7 +36,7 @@ at the price break for that many boards. Stock is from 2026-12-19.
 | 14 | 3.3 V regulator, 1 A | AMS1117-3.3 | [C6186](https://jlcpcb.com/partdetail/C6186) | Basic | U3 | 1 | 0.200 | 0.200 | 0.200 | 0.155 | 705,553 |
 | 15 | 22 µF 0805 | CL21A226MAQNNNE | [C45783](https://jlcpcb.com/partdetail/C45783) | Basic | C6, C20, C44, C45 | 4 | 0.050 | 0.200 | 0.200 | 0.164 | 4,325,510 |
 | 16 | USB-C connector | TYPE-C-31-M-12 | [C165948](https://jlcpcb.com/partdetail/C165948) | Extended | J5 | 1 | 0.186 | 0.186 | 0.186 | 0.147 | 239,744 |
-| 17 | Red LED 0603 | KT-0603R | [C2286](https://jlcpcb.com/partdetail/C2286) | Basic | D3, D7–D22, D31–D36 | 23 | 0.008 | 0.184 | 0.184 | 0.184 | 9,524,226 |
+| 17 | Red LED 0603 | KT-0603R | [C2286](https://jlcpcb.com/partdetail/C2286) | Basic | D3, D7–D22, D31–D36, D44, D45 | 25 | 0.008 | 0.200 | 0.200 | 0.200 | 9,524,226 |
 | 18 | 10 µF 0805 | CL21A106KAYNNNE | [C15850](https://jlcpcb.com/partdetail/C15850) | Basic | C5, C7, C10, C14, C21, C40, C46, C47 | 8 | 0.022 | 0.176 | 0.176 | 0.136 | 6,830,280 |
 | 19 | Rack 12 V → 5 V converter | TPS54202DDCR | [C191884](https://jlcpcb.com/partdetail/C191884) | Extended | U19 | 1 | 0.169 | 0.169 | 0.169 | 0.132 | 46,930 |
 | 20 | RGB status LED | WS2812B-2020-V6 | [C52917434](https://jlcpcb.com/partdetail/C52917434) | Extended | D4 | 1 | 0.091 | 0.091 | 0.091 | 0.073 | 931,372 |
@@ -71,7 +71,7 @@ at the price break for that many boards. Stock is from 2026-12-19.
 | 49 | 220 Ω 0603 | 0603WAF2200T5E | [C22962](https://jlcpcb.com/partdetail/C22962) | Basic | R27 | 1 | 0.002 | 0.002 | 0.002 | 0.002 | 2,867,556 |
 | 50 | 270 Ω 0603 | 0603WAF2700T5E | [C22966](https://jlcpcb.com/partdetail/C22966) | Basic | R28 | 1 | 0.002 | 0.002 | 0.002 | 0.002 | 587,530 |
 | 51 | 13 kΩ 0603 | 0603WAF1302T5E | [C22797](https://jlcpcb.com/partdetail/C22797) | Basic | R56 | 1 | 0.002 | 0.002 | 0.002 | 0.002 | 513,907 |
-| | **Parts total per board** | | | | | **199** | | **16.85** | **15.28** | **13.54** | |
+| | **Parts total per board** | | | | | **201** | | **16.87** | **15.30** | **13.56** | |
 | 52 | 2.42" OLED, SSD1309, 128 × 64, I²C, 4-pin | generic module | – | – | J4 | 1 | ~15 | ~15 | ~15 | ~15 | – |
 
 - **Desktop or rack jacks:** every jack position takes a PJ-313D or a Thonkiconn (`JACKS.md`). Leaving the
@@ -114,7 +114,7 @@ them before ordering**, then add the numbers to the schematic.
 
 ## Assembly
 
-793 solder joints per board: 164 on the front (buttons and LEDs), 629 on the back
+797 solder joints per board: 168 on the front (buttons and LEDs), 629 on the back
 (the display header, J13 and the Thonkiconn holes are not counted).
 Economic PCBA does one side only, so assembling both sides needs Standard PCBA.
 
@@ -134,12 +134,12 @@ Economic PCBA does one side only, so assembling both sides needs Standard PCBA.
 
 | Per board | 5 boards | 10 boards | 50 boards |
 |---|---|---|---|
-| Parts | $16.85 | $15.28 | $13.54 |
+| Parts | $16.87 | $15.30 | $13.56 |
 | PCB | $0.80 | $0.50 | $0.96 |
-| Soldering, 793 joints × $0.0016 | $1.27 | $1.27 | $1.27 |
+| Soldering, 797 joints × $0.0016 | $1.28 | $1.28 | $1.28 |
 | Share of the fees | $34.56 | $17.28 | $3.62 |
-| **Total per board** | **$53.48** | **$34.33** | **$19.39** |
-| **Total order** | **$267** | **$343** | **$969** |
+| **Total per board** | **$53.50** | **$34.35** | **$19.42** |
+| **Total order** | **$268** | **$344** | **$971** |
 
 ### Option B: Economic PCBA on the back, front soldered by hand
 
@@ -152,13 +152,13 @@ Economic PCBA does one side only, so assembling both sides needs Standard PCBA.
 
 | Per board | 5 boards | 10 boards | 50 boards |
 |---|---|---|---|
-| Parts, front ones included | $16.85 | $15.28 | $13.54 |
+| Parts, front ones included | $16.87 | $15.30 | $13.56 |
 | PCB | $0.80 | $0.50 | $0.96 |
 | Soldering the back, 629 joints × $0.0016 | $1.01 | $1.01 | $1.01 |
 | Share of the fees | $12.38 | $6.19 | $1.24 |
-| **Total per board** | **$31.04** | **$22.98** | **$16.75** |
+| **Total per board** | **$31.05** | **$22.99** | **$16.76** |
 
-- You solder 164 joints per board: the 24 buttons and 22 LEDs. The shift registers and arrays moved to the back on 2026-12-23.
+- You solder 168 joints per board: the 24 buttons and 24 LEDs. The shift registers and arrays moved to the back on 2026-12-23.
 - The front parts are a separate order, with their own shipping.
 - Not checked: whether every back part is accepted for Economic PCBA.
 
