@@ -130,7 +130,7 @@ JLCPCB Economic PCBA: 45 joints × $0.0016 = $0.07 per board. Two new Extended p
 ## Board placement
 
 - **B.Cu (bottom)**, like everything on uone except the front panel (OLED window, the
-  push8 buttons, `BUTTONS.md`, and the step rows, `STEPS.md`).
+  push8 buttons, `BUTTONS.md`, and the step matrix, `STEPS.md`).
 - **J8 (IN) and J9 (OUT):** on the **top board edge**: J8 x = 153.68, J9 x = 141.68
   (y = 34.5, rotation −90°), 12 mm apart. Jack order from the USB side: USB-C J5 (178.68),
   audio J6 (165.68), **MIDI IN J8 (153.68), MIDI OUT J9 (141.68)**, then the clock / gate

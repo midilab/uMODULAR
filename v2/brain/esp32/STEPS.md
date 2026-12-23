@@ -1,8 +1,9 @@
-# Step rows: 2 × (8 buttons + 8 LEDs)
+# Step matrix: 4 × 4 buttons + 16 LEDs
 
-Two rows of eight buttons, each with a red LED centred between its two lower solder
+Four rows of four buttons below the display, each with a red LED centred between its two lower solder
 joints, as on a Pocket Operator. Uses: step sequencer, track / mute / pattern strips.
-One sheet, `pushled8.kicad_sch`, is used twice on the root: `PUSHLED8_ROW1` and `_ROW2`. It extends the `PUSH8` button chain (`BUTTONS.md`).
+One sheet of 8 buttons + 8 LEDs, `pushled8.kicad_sch`, is used twice on the root: `PUSHLED8_ROW1` (buttons 1–8,
+matrix rows 1–2) and `PUSHLED8_ROW2` (9–16, rows 3–4). The names come from the first layout, two rows of eight. It extends the `PUSH8` button chain (`BUTTONS.md`).
 
 - Researched: 2026-12-22. Prices: USD, JLCPCB catalog snapshot of 2026-12-19 (Konnect
   database). Re-check stock before ordering.
@@ -31,7 +32,7 @@ current does the same job for much less.
   the PO's level. Start there.
 - **Without PWM:** fit 4.7 kΩ arrays (C1980, Basic) in place of the 1 kΩ ones, about 0.3 mA.
 
-## Circuit (one row)
+## Circuit (one sheet, 8 buttons)
 
 | Part | LCSC | Role |
 |---|---|---|
@@ -47,19 +48,19 @@ current does the same job for much less.
 - SO-16 costs about $0.10 per chip, solders with an iron, and both types are free of JLCPCB
   feeder fees (Preferred / Basic). A first version with three rows needed QFN chips between
   the buttons; it was dropped for cost (2026-12-22).
-- One LED row draws about 11 mA, both about 22 mA; the six jack LEDs add about 8 mA.
+- Eight LEDs draw about 11 mA, all sixteen about 22 mA; the six jack LEDs add about 8 mA.
 - `LED_OE` has one 10 kΩ pull-up (R44, root sheet): the LEDs are dark until firmware runs.
 
-| Row | Buttons | LEDs | 74HC165 | 74HC595 | Arrays | R | C |
+| Sheet | Buttons | LEDs | 74HC165 | 74HC595 | Arrays | R | C |
 |---|---|---|---|---|---|---|---|
-| 1 | SW11–SW18 | D7–D14 | U11 | U12 | RN1–RN4 | R41 | C27, C28 |
-| 2 | SW19–SW26 | D15–D22 | U13 | U14 | RN5–RN8 | R42 | C29, C30 |
+| `_ROW1` (1–8) | SW11–SW18 | D7–D14 | U11 | U12 | RN1–RN4 | R41 | C27, C28 |
+| `_ROW2` (9–16) | SW19–SW26 | D15–D22 | U13 | U14 | RN5–RN8 | R42 | C29, C30 |
 
 ## Chains and pins
 
 ```
-buttons:  SPI_MISO → U13 (row 2) → U11 (row 1) → U2 (PUSH8) → R5 → GPIO7
-LEDs:     GPIO6 SPI_MOSI → U12 (row 1) → U14 (row 2) → U17 (jacks) → LED_CHAIN_3
+buttons:  SPI_MISO → U13 (9–16) → U11 (1–8) → U2 (PUSH8) → R5 → GPIO7
+LEDs:     GPIO6 SPI_MOSI → U12 (1–8) → U14 (9–16) → U17 (jacks) → LED_CHAIN_3
 ```
 
 `SPI_MISO` and `LED_CHAIN_3` are the free ends, ready for more.
@@ -82,11 +83,11 @@ SPI mode 0, MSB first, ≤ 4 MHz. One 3-byte transfer reads the buttons and send
 
 1. Pulse `SPI_CS` low, then high.
 2. Transfer 3 bytes.
-   - Send: jacks, row 2, row 1 (LEDs, 1 = on).
-   - Receive: PUSH8, row 1, row 2 (buttons, 0 = pressed).
+   - Send: jacks, LEDs 9–16, LEDs 1–8 (1 = on).
+   - Receive: PUSH8, buttons 1–8, buttons 9–16 (0 = pressed).
 3. Pulse `SPI_CS2` high.
 
-In every row byte, bit 0 is the left column and bit 7 the right one. In the jacks byte, bit 0
+In every step byte, bit 0 is the first button or LED (1 or 9) and bit 7 the last (8 or 16). In the jacks byte, bit 0
 is the left jack; the bits are listed under [Jack LEDs](#jack-leds).
 
 - **At start-up** send zeros once and pulse `SPI_CS2` *before* driving `LED_OE` low: a
@@ -95,35 +96,55 @@ is the left jack; the bits are listed under [Jack LEDs](#jack-leds).
 
 ## Placement
 
-All parts are on the front (F.Cu). Positions in mm.
+Layout of 2026-12-23 (user request). Buttons and LEDs are on the front, all other parts on the back.
+Positions in mm.
 
-| | Buttons y | LEDs y |
-|---|---|---|
-| FUNCTION_1 / 2 (existing) | 95.0 | — |
-| Row 1 | 108.2 | 112.65 |
-| Row 2 | 121.4 | 125.85 |
-| Shift registers, arrays | 126.8 – 134.2 | |
+| Matrix row | Buttons | Button y | LED y |
+|---|---|---|---|
+| 1 | 1–4: SW11–SW14, D7–D10 | 95.25 | 99.7 |
+| 2 | 5–8: SW15–SW18, D11–D14 | 106.25 | 110.7 |
+| 3 | 9–12: SW19–SW22, D15–D18 | 117.25 | 121.7 |
+| 4 | 13–16: SW23–SW26, D19–D22 | 128.25 | 132.7 |
 
-- **Columns:** x = 104.69 + 10.973 · n (n = 0…7). The first button is under LEFT (SW4) and
-  the last one's right edge is on the display window's right edge (x = 184.75).
+- **Columns:** x = 134.4375, 148.8125, 163.1875, 177.5625. The display window (x = 127.25–184.75) is split into four
+  equal cells of 14.375 mm, with each button in the middle of its cell.
+- **Rows:** pitch 11 mm, with the same gap (≈ 1.2 mm) above the first row's lands and below the last row's.
+- **Button caps, later:** each cell is 14.375 × 11 mm, so four caps side by side fill the window's width. Make them a
+  little smaller, for example 13.9 × 10.5 mm. The LED sits 4.45 mm below the switch centre, under the
+  cap: it needs a small window or translucent plastic.
+- **Labels:** only ≈ 1 mm is left between rows. Without caps there are ≈ 7.9 mm between the switches of a row.
 - Buttons at 90°, LEDs at 0° (cathode beside the button's GND pad).
-- **Shift registers** in one line below row 2, along the bottom edge, at 90°, y = 130.5
-  (user request, 2026-12-22; before, they were between the controls and row 1):
-  U12 (114.595), U14 (133.595), U11 (152.595), U13 (171.595). LED chain on the
-  left, button chain on the right. Each has its two arrays at ± 7 mm and its capacitor beside
-  the VCC pin. The lowest pads are 0.5 mm from the board edge.
-- **Label space:** 3.2 mm clear between the solder lands above every button, over the full
-  width: y = 100.0–103.2 for row 1 and y = 113.2–116.4 for row 2.
-- **Row pitch** 13.2 mm.
 - **Pad 1 = GND, pad 2 = signal** on these buttons, the opposite of SW1–SW8 (the switch works
-  either way round). No button land lies on U1's thermal vias any more.
-- The step rows no longer overlap J4's front courtyard in DRC.
+  either way round).
 - The SKHM footprint's courtyard has a notch between the lower lands for the LED.
+
+**Shift registers, on the back below J2 / J3:** a 3 × 2 grid with the arrays between the chips and the capacitors and
+resistors in the gap between the two rows. They were tried in the free lower left corner of the front first: too tight,
+and in the way of the ESP32's tracks.
+
+| y | x = 135.6 | x = 149.6 | x = 163.6 |
+|---|---|---|---|
+| 121.2 | U2 (270°) | U12 (270°) | U11 (90°) |
+| 130.4 | U17 (90°) | U14 (90°) | U13 (90°) |
+
+| Part | Position | Rotation | Part | Position | Rotation |
+|---|---|---|---|---|---|
+| RN1 | (156.6, 119.34) | 0° | RN15 | (128.4, 126.6) | 0° |
+| RN2 | (156.6, 123.06) | 180° | RN16 | (128.4, 131.2) | 180° |
+| RN3 | (142.6, 123.06) | 0° | C27 | (167.3, 116.6) | 180° |
+| RN4 | (142.6, 119.34) | 180° | C28 | (145.9, 125.8) | 0° |
+| RN5 | (142.6, 128.54) | 0° | C29 | (167.3, 125.8) | 180° |
+| RN6 | (156.6, 132.26) | 180° | C30 | (153.3, 125.8) | 180° |
+| RN7 | (156.6, 128.54) | 180° | C33 | (139.3, 125.8) | 180° |
+| RN8 | (142.6, 132.26) | 180° | R41 / R42 / R44 | (160.0 / 163.1 / 149.4, 125.8) | 180° / 180° / 0° |
+
+- U2's own small parts are listed in `BUTTONS.md`.
+- **Cables:** the J2 / J3 cables run over the chips (1.75 mm high). The first part is 3.9 mm below the connectors.
 
 ## Jack LEDs
 
 One more 74HC595 at the end of the LED chain (`led8.kicad_sch`, sheet `LED8_JACKS`), with one
-red LED for each 3.5 mm jack. Same circuit, parts and current as a step row, without the buttons.
+red LED for each 3.5 mm jack. Same circuit, parts and current as the step LEDs.
 
 | Bit | 74HC595 | LED | Jack | x (mm) |
 |---|---|---|---|---|
@@ -139,8 +160,7 @@ red LED for each 3.5 mm jack. Same circuit, parts and current as a step row, wit
   needs only an LED to GND.
 - **The LEDs** are at y = 35.5, centred above each jack at the board edge (moved 2026-12-23): the Thonkiconn's
   body covers the old place at y = 45.0. They are turned 180° (cathode on the right, unlike the step LEDs).
-- **The chip** is between FUNCTION_1 (SW7) and FUNCTION_2 (SW8), arranged like U2: U17 (156.0, 95.0)
-  at 90°, RN15 / RN16 at ± 7 mm, y = 96.8, C33 above RN15.
+- **The chip**, U17, is on the back with the other shift registers; RN15 / RN16 and C33 are beside it (positions above).
 - **They show what the firmware sends:** the LEDs are not wired to the jack signals.
 - **Reference numbers** skip U15, U16, C31, C32 and D23–D30: the dropped third row still
   reserves them inside `pushled8.kicad_sch`.

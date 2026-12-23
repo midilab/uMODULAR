@@ -4,8 +4,8 @@ The v2 brain: the board that sits at the start of the I²C module chain. It carr
 MCU (ESP32-S3-WROOM-1-N16R8 module, embedded on the `ESP32-S3` sub-sheet), the SD card, the two module buses, a 2.42" OLED
 front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet), MIDI IN / OUT on
 3.5 mm TRS jacks (`MIDI` sub-sheet), a Eurorack clock input and two gate outputs
-(`Gate` sub-sheet), eight front-panel buttons on a 74HC165 (`PUSH8` sub-sheet), and two
-rows of 8 buttons + 8 LEDs for steps, tracks and mutes (`PUSHLED8_ROW1`, `_ROW2`), and an LED for each 3.5 mm jack
+(`Gate` sub-sheet), eight front-panel buttons on a 74HC165 (`PUSH8` sub-sheet), and a
+4 × 4 matrix of 16 buttons + 16 LEDs for steps, tracks and mutes (`PUSHLED8_ROW1`, `_ROW2`), and an LED for each 3.5 mm jack
 (`LED8_JACKS`). 100 x 100 mm.
 
 ## Files
@@ -19,7 +19,7 @@ rows of 8 buttons + 8 LEDs for steps, tracks and mutes (`PUSHLED8_ROW1`, `_ROW2`
 | `midi.kicad_sch` | `MIDI` sub-sheet (A4): MIDI IN (H11L1 opto) and MIDI OUT (74LVC1G07 buffer) on TRS Type A jacks, CA-033 3.3 V values |
 | `gate.kicad_sch` | `Gate` sub-sheet (A4): Eurorack CLOCK IN (NPN level shifter, Mutable Marbles circuit) and two 0 / +5 V GATE OUTs (SN74LV1T34 buffer + 1 kΩ) |
 | `push8.kicad_sch` | `PUSH8` sub-sheet (A4): 74HC165 reading the 8 front-panel buttons (D-pad, DEC / INC, FUNCTION_1 / 2), Alps SKHMQLE010 |
-| `pushled8.kicad_sch` | One row of 8 buttons + 8 LEDs (A4), used twice: `PUSHLED8_ROW1`, `_ROW2` |
+| `pushled8.kicad_sch` | 8 buttons + 8 LEDs (A4), used twice: `PUSHLED8_ROW1` (matrix rows 1–2), `_ROW2` (rows 3–4) |
 | `led8.kicad_sch` | `LED8_JACKS` sub-sheet (A4): 74HC595 at the end of the LED chain, six jack LEDs, two spare outputs |
 | `ESP32S3_EMBED.md` | Research and JLCPCB cost for embedding the ESP32-S3 (replaces the plug-in DevKitC-1) |
 | `AUDIO_DAC.md` | Research on I²S DACs / codecs, the chosen Plaits-derived design and its JLCPCB cost |
@@ -27,7 +27,7 @@ rows of 8 buttons + 8 LEDs for steps, tracks and mutes (`PUSHLED8_ROW1`, `_ROW2`
 | `GATE.md` | Eurorack clock in / gate out research: Doepfer levels, five praised modules compared, chosen circuits, pins and JLCPCB cost |
 | `JACKS.md` | The dual jack footprint (solder a desktop PJ-313D or a Eurorack Thonkiconn) and the output jack research |
 | `BUTTONS.md` | Front-panel button research (Pocket Operator Alps SKHM), the push8 circuit, button map, placement and JLCPCB cost |
-| `STEPS.md` | Step rows: Pocket Operator LED research, circuit, chain order, firmware, placement and JLCPCB cost |
+| `STEPS.md` | Step matrix: Pocket Operator LED research, circuit, chain order, firmware, placement and JLCPCB cost |
 | `DIRECTIONAL.md` | Research on directional / joystick + encoder parts (a later upgrade of the D-pad) |
 | `CASE.md` | Desktop case research and design: 3D-printed side rails, the 4 mm left / right keep-out rule for every v2 board, uone's SD opening, antenna pocket and OLED relief, printing |
 | `case/` | Blender files for the case: `build_rails.py` (parametric build), `uone_board.py` (loads the current uone board and checks the fit), `uone_case.blend`, STLs `uone_rail_left` / `uone_rail_right` (uone) and `rail_left` / `rail_right` (generic), preview renders |
@@ -43,10 +43,11 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 ## Board layout
 
 - Outline 100 x 100 mm.
-- All components sit on the **back** (B.Cu) apart from the OLED footprint (J4) and the
-  `PUSH8` parts (SW1–SW8, U2, R5, R7, RN13, RN14, C3) and the step rows (`STEPS.md`). The front is the panel face: the display window,
-  the D-pad left of it, DEC / INC / FUNCTION_1 / FUNCTION_2 below (`BUTTONS.md`), then the
-  two step rows.
+- The **front** has only the display (J4), the 24 buttons (SW1–SW8, SW11–SW26) and the 22 LEDs (D7–D22,
+  D31–D36). Everything else sits on the **back** (B.Cu), the shift registers included (since 2026-12-23).
+- The front is the panel face. Left column, top to bottom: D-pad, FUNCTION_1, FUNCTION_2, DEC / INC
+  (`BUTTONS.md`). On the right: the display window, with the 4 × 4 step matrix below it, exactly as
+  wide as the window (`STEPS.md`).
 - The OLED window is cut in the board itself (Edge.Cuts inside J4's footprint).
 - No screws or holes: the board is held by two 3D-printed side rails (`CASE.md`). Keep the
   left and right 4 mm free of parts on both faces. KO1 (`CaseRail_KeepOut_4mm_100x100_uone`,
@@ -91,16 +92,16 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 | C23 | Capacitor | 100 nF, 0603 | `Capacitor_SMD:C_0603_1608Metric` | MIDI IN sleeve to GND (RF only; no DC path, per CA-033). |
 | J10, J11, J12 | Shou Han **PJ-313D** (C668608), ×3 | 3.5 mm jack used mono; PJ-313D or Thonkiconn, same signals | `uMODULAR:Jack_3.5mm_Dual_PJ-313D_Thonkiconn` | **J10 = CLOCK IN, J11 = GATE OUT 1, J12 = GATE OUT 2** (tip = signal, sleeve = GND, ring not connected). On the `Gate` sheet. Bottom side, top board edge (J12 x = 105.68, J11 x = 117.68, J10 x = 129.68). See [Clock and gates](#clock-and-gates). |
 | SW1–SW8 | Alps **SKHMQLE010** (C139767), ×8 | 6.2 x 6.5 x 3.1 mm tact, 1.57 N, 300 000 cycles, ground terminal | `uMODULAR:SW_Alps_SKHM_6.2x6.5mm` | Front side. SW1–SW4 = UP / DOWN / RIGHT / LEFT, SW5 / SW6 = DEC / INC, SW7 / SW8 = FUNCTION_1 / 2. The Pocket Operator's SKHM family. `SH` (frame) to GND. See [Buttons](#buttons). |
-| U2 | Nexperia **74HC165D,653** (C5613) | 8-bit PISO shift register, SO-16 | `Package_SO:SOIC-16_3.9x9.9mm_P1.27mm` | Front side. On the `PUSH8` sheet: PL = `SPI_CS`, CP = `SPI_CLOCK`, Q7 → R5 2.2 kΩ → `SPI_MISO_MCU`, CE to GND, C3 100 nF. |
-| RN13, RN14 | UNI-ROYAL **4D03WGJ0103T5E** (C29718), ×2 | 4 × 10 kΩ array | `Resistor_SMD:R_Array_Convex_4x0603` | Front side. SW1–SW8 pull-ups to `+3V3` (pressed = 0), same part as the step rows. |
-| R7 | Resistor | 10 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Front side. Pull-up on U2's chain-in DS. |
-| R5 | Resistor | 2.2 kΩ, 0603 | same | Front side. In series with U2's Q7, on the button data line. |
-| SW11–SW26 | Alps **SKHMQLE010** (C139767), ×16 | as SW1–SW8 | `uMODULAR:SW_Alps_SKHM_6.2x6.5mm` | Front side. Step buttons: row 1 = SW11–SW18, row 2 = SW19–SW26. See `STEPS.md`. |
+| U2 | Nexperia **74HC165D,653** (C5613) | 8-bit PISO shift register, SO-16 | `Package_SO:SOIC-16_3.9x9.9mm_P1.27mm` | Back side. On the `PUSH8` sheet: PL = `SPI_CS`, CP = `SPI_CLOCK`, Q7 → R5 2.2 kΩ → `SPI_MISO_MCU`, CE to GND, C3 100 nF. |
+| RN13, RN14 | UNI-ROYAL **4D03WGJ0103T5E** (C29718), ×2 | 4 × 10 kΩ array | `Resistor_SMD:R_Array_Convex_4x0603` | Back side. SW1–SW8 pull-ups to `+3V3` (pressed = 0), same part as the step matrix. |
+| R7 | Resistor | 10 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Back side. Pull-up on U2's chain-in DS. |
+| R5 | Resistor | 2.2 kΩ, 0603 | same | Back side. In series with U2's Q7, on the button data line. |
+| SW11–SW26 | Alps **SKHMQLE010** (C139767), ×16 | as SW1–SW8 | `uMODULAR:SW_Alps_SKHM_6.2x6.5mm` | Front side. Step buttons 1–16, left to right, top to bottom. See `STEPS.md`. |
 | D7–D22 | **KT-0603R** red LED (C2286), ×16 | 0603, ≈ 1.4 mA | `LED_SMD:LED_0603_1608Metric` | Front side. Step LEDs, one under each step button. |
 | D31–D36 | **KT-0603R** red LED (C2286), ×6 | as D7–D22 | same | Front side. Jack LEDs, one above each 3.5 mm jack, at the board edge. See `STEPS.md`. |
-| U11, U13 | Nexperia **74HC165D,653** (C5613) | as U2 | `Package_SO:SOIC-16_3.9x9.9mm_P1.27mm` | Front side. Step buttons, rows 1 and 2, chained into U2. |
-| U12, U14 | Nexperia **74HC595D,118** (C5947) | 8-bit SIPO shift register, SO-16 | same | Front side. Step LEDs, rows 1 and 2. |
-| U17 | Nexperia **74HC595D,118** (C5947) | as U12 | same | Front side, between FUNCTION_1 and FUNCTION_2. Jack LEDs, last in the LED chain. QG / QH spare. |
+| U11, U13 | Nexperia **74HC165D,653** (C5613) | as U2 | `Package_SO:SOIC-16_3.9x9.9mm_P1.27mm` | Back side. Step buttons 1–8 (U11) and 9–16 (U13), chained into U2. |
+| U12, U14 | Nexperia **74HC595D,118** (C5947) | 8-bit SIPO shift register, SO-16 | same | Back side. Step LEDs 1–8 (U12) and 9–16 (U14). |
+| U17 | Nexperia **74HC595D,118** (C5947) | as U12 | same | Back side. Jack LEDs, last in the LED chain. QG / QH spare. |
 | RN1, RN2, RN5, RN6 | UNI-ROYAL **4D03WGJ0103T5E** (C29718) | 4 × 10 kΩ array | `Resistor_SMD:R_Array_Convex_4x0603` | Front side. Step button pull-ups. |
 | RN3, RN4, RN7, RN8, RN15, RN16 | 4 × 1 kΩ array (C20197) | 1 kΩ | same | Front side. Step LED resistors; RN15 / RN16 for the jack LEDs. |
 | R41, R42, R44 | Resistor | 10 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Front side. Pull-ups on the two button-chain inputs and on `LED_OE`. |
@@ -143,10 +144,11 @@ them. The other parts sit with their own circuit:
 | D5 | between J8 and J6 (159.7, 41.5) | At MIDI IN's tip pad |
 | U18, R47–R54, C34–C39, C46, C47 | above U5 (170–185, 102–112) | Op-amp stage at the DAC outputs; left channel on the left, right channel on the right |
 | D42, FB2 | above FB1 (187, 102–108) | ±12 V entry to the op-amp |
+| U2, U11–U14, U17, RN1–RN8, RN13–RN16, C3, C27–C30, C33, R5, R7, R41, R42, R44 | below J2 / J3 (123–169, 116–134) | Shift registers right behind the step matrix, as a 3 × 2 grid with their arrays between them (user, 2026-12-23) |
 | U5, U6, FB1 and their capacitors | lower right corner (170–189, 107–128) | At least 65 mm from the Wi-Fi antenna and from the USB connector |
 
-**Keep x = 134–170, y = 112–134.5 free on the back:** the J2 / J3 cables leave there. No
-part is in it.
+**J2 / J3 cables:** they leave downwards, over the shift registers. Keep y = 112.0–115.8 (x = 130–170) free of
+parts for the plugs, and place nothing taller than the SO-16 chips (1.75 mm) below that strip.
 
 > **⚠ Before routing: keep the ESP32 antenna area empty.** No tracks, vias, copper pour or parts, on
 > **either face**, from the left board edge to **x = 99.25**, between **y = 86.6 and 134.5**.
@@ -172,12 +174,15 @@ part is in it.
 - **5 V converter:** keep the `BUCK_SW` copper small, on the back only, with solid GND in front of it.
 - **Under the Thonkiconn barrels:** no front copper within 1.8 mm of (jack x, 44.2).
 - **`VBUS` for the audio regulator:** its own branch from J5 down the right side to FB1.
-- **I²S (BCK, LRCK, DIN):** on the back at about y = 122–126 from U1 to U5's lower pins, above the shift
-  registers' SPI lines (front, y = 127–134) and away from the audio outputs.
+- **I²S (BCK, LRCK, DIN):** the old path on the back (y = 122–126) is now taken by the shift registers. Use the
+  free strip between J2 / J3 and the chips (back, y = 112.0–115.8, x = 130–170), or the front between
+  matrix rows 2 and 3. Keep the lines away from the audio outputs.
 - **Keep away from the audio outputs:** the SPI clock and `LED_OE` (PWM dimming).
 - **USB D+ / D−:** as a pair, U4 → U1 pins 13 / 14.
 - **2 layers (final, user, 2026-12-22):** GND pour on both faces, stitched with vias. Keep the front
-  copper behind U5 (x = 173.5–178.5, between SW17 and SW18) as solid GND, with no tracks through it.
+  copper behind U5 and U18 (x = 170–185, y = 102–124) as solid GND as far as possible. Since 2026-12-23 the
+  last matrix column (SW18, SW22, D14, D18) sits there: take its button and LED tracks out by the shortest way,
+  and not across the DAC or op-amp outputs. The LED tracks carry the PWM dimming.
 - **SD card:** J1 → U1's right side through the free lane x = 119.5–123.
 - **GND:** one net, not split into analog and digital. Put copper and vias around
   U3's tab for heat.
@@ -225,8 +230,8 @@ a second `PWR_FLAG` marks U6's input (after the ferrite).
 | `I2C_B_IRQ` | 9 | 16 | bulk bus, shared IRQ |
 | `SPI_CS` | 4 | 4 | button latch: PL of U2, U11, U13 (plain GPIO; low = load the buttons) |
 | `SPI_CLOCK` | 5 | 5 | clock of all the button and LED shift registers |
-| `SPI_MOSI` | 6 | 6 | LED data: U12 (row 1), then U14 (row 2) |
-| `SPI_MISO_MCU` | 7 | 7 | button data: U2 Q7 via R5 2.2 kΩ (step rows chained behind U2) |
+| `SPI_MOSI` | 6 | 6 | LED data: U12 (LEDs 1–8), then U14 (9–16) |
+| `SPI_MISO_MCU` | 7 | 7 | button data: U2 Q7 via R5 2.2 kΩ (step matrix chained behind U2) |
 | `SPI_CS2` | 35 | 42 | LED latch: RCLK of U12, U14, U17 |
 | `LED_OE` | 36 | 44 | LED enable, active low; PWM dims all step LEDs. R44 10 k pull-up keeps them dark at boot |
 | `USB_D-` / `USB_D+` | 13 / 14 | 19 / 20 | native USB (USB-Serial/JTAG) on J5 |
@@ -338,24 +343,25 @@ The `PUSH8` sub-sheet reads eight front-panel buttons through one **74HC165** (U
 | D1 | DOWN | SW2 | D-pad |
 | D2 | RIGHT | SW3 | D-pad |
 | D3 | LEFT | SW4 | D-pad |
-| D4 | DEC | SW5 | under the D-pad |
-| D5 | INC | SW6 | under the D-pad |
-| D6 | FUNCTION_1 | SW7 | under the display, left half |
-| D7 | FUNCTION_2 | SW8 | under the display, right half |
+| D4 | DEC | SW5 | bottom left, between matrix rows 3 and 4 |
+| D5 | INC | SW6 | right of DEC |
+| D6 | FUNCTION_1 | SW7 | under the D-pad, level with matrix row 1 |
+| D7 | FUNCTION_2 | SW8 | under FUNCTION_1, level with matrix row 2 |
 
 - **The buttons:** Alps SKHMQLE010, the same SKHM family as the Teenage Engineering Pocket
   Operator, on the front side. The D-pad is centred on the display window's vertical centre;
-  FUNCTION_1 / 2 sit under the centres of the window's two halves, for on-screen labels.
+  the whole left column is centred between the left case rail and the window.
 - **The signals:** 10 kΩ pull-ups, so **pressed = 0**. Latch with `SPI_CS` (GPIO4, low =
   load), then read one byte in SPI mode 0, MSB first, ≤ 4 MHz: bit 7 = FUNCTION_2 … bit 0 = UP.
-- **Assembly:** these and the step rows are on the front, so JLCPCB needs Standard (double-sided)
-  PCBA, about +$58 per order, or hand-soldering. See `BUTTONS.md`.
+- **Assembly:** these and the step matrix are on the front, so JLCPCB needs Standard (double-sided)
+  PCBA, or hand-soldering: 24 buttons and 22 LEDs, 164 joints. See `BOM.md`.
 
 Research, footprint, placement and cost: `BUTTONS.md`.
 
-### Step rows
+### Step matrix
 
-Two rows of 8 buttons with a red LED under each (SW11–SW26, D7–D22). The buttons chain
+Four rows of 4 buttons with a red LED under each (SW11–SW26, D7–D22), below the display and as wide as
+its window. Button 1 is top left, 16 bottom right. The buttons chain
 into U2, so one 3-byte SPI transfer reads all 24 buttons and sends the 16 step LEDs and six jack LEDs. PWM on
 `LED_OE` sets the brightness of all of them. LED choice, byte order and cost: `STEPS.md`.
 

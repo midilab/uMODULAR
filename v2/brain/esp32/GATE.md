@@ -179,7 +179,7 @@ One new Extended part type (SN74LV1T34) = $3.07 per order.
 ## Board placement
 
 - **B.Cu (bottom)**, like everything on uone except the front panel (OLED window, the
-  push8 buttons, `BUTTONS.md`, and the step rows, `STEPS.md`).
+  push8 buttons, `BUTTONS.md`, and the step matrix, `STEPS.md`).
 - **Jack order on the top board edge**, from the USB side, matching the front labels:
   USB-C J5 (x = 178.68), audio J6 (165.68), MIDI IN J8 (153.68), MIDI OUT J9 (141.68),
   **CLOCK IN J10 (129.68), GATE OUT 1 J11 (117.68), GATE OUT 2 J12 (105.68)**. All at

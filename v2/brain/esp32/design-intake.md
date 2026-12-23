@@ -6,7 +6,7 @@ State: given — Source: user, 2026-12-19 (replace plug-in DevKitC-1 with embedd
   power/programming (native USB, no USB-UART bridge), 3V3 LDO, BOOT/RST buttons,
   power LED, WS2812B-2020 RGB status LED; microSD; two I²C module buses; front-panel
   buttons (PUSH8 sheet: 74HC165 + 8 Alps SKHMQLE010 — D-pad, DEC / INC, FUNCTION_1 / 2;
-  user request 2026-12-21, `BUTTONS.md`); two step rows of 8 buttons + 8 red LEDs
+  user request 2026-12-21, `BUTTONS.md`); a 4 × 4 step matrix of 16 buttons + 16 red LEDs
   (`pushled8.kicad_sch` × 2; user request 2026-12-22, `STEPS.md`); six jack LEDs on a third 74HC595
   (`led8.kicad_sch`; user request 2026-12-22, two outputs left free); 2.42" OLED (I²C B); stereo I²S audio DAC sub-sheet (`audio.kicad_sch`,
   PCM5100A, Plaits-derived; user request 2026-12-20); MIDI IN / OUT sub-sheet
@@ -74,13 +74,13 @@ State: decided — Source: architecture choice (pre-certified WROOM module)
 
 ## assembly
 State: given — Source: user (JLCPCB); front side added by user request 2026-12-21
-- JLCPCB SMT. Back (B.Cu): everything except the front panel. Front (F.Cu): the push8
-  buttons SW1–SW8 and, "for now" (user, 2026-12-21), the 74HC165 U2 with R5, R7, RN13, RN14 and C3;
-  the two step rows (SW11–SW26, D7–D22, U11–U14, RN1–RN8, R41, R42, R44, C27–C30; 2026-12-22).
+- JLCPCB SMT. Back (B.Cu): everything except the front panel. Front (F.Cu): only the
+  buttons SW1–SW8 and SW11–SW26 and the LEDs D7–D22 and D31–D36. The shift registers and their small parts
+  moved to the back, below J2 / J3 (user, 2026-12-23).
 - THT headers/connectors hand-soldered or JLCPCB manual assembly.
 - Open (user decision): two populated sides need JLCPCB **Standard** PCBA (+$57.83 per
   order over Economic, fee page 2026-10-22), or Economic for the back and the front parts
-  hand-soldered (78 joints for push8, 254 for the step rows). See `BUTTONS.md`.
+  hand-soldered (164 joints). See `BOM.md`.
 
 ## test
 State: decided — Source: architecture
@@ -155,6 +155,7 @@ State: decided — Source: architecture
 | PCB / case rails | U1 moved 4 mm by the user; C4, C7–C9, R23, D4, U3, C5, C6, F1, D1, D2, R15–R20, J2, J3 moved +4 mm in x to follow it; both rails 7 mm, 2026-12-22 | set_component_placements (live IPC), run_drc (live sync), `case/build_rails.py` | No clearance errors; 14 courtyard overlaps: 13 J4 as before, 1 new KO1 ↔ U1 (U1's courtyard includes its antenna clear area; no body conflict); 12 U1 drill sizes as before; no part touches a rail, U1 0.95 mm |
 | PCB / case rails | U1 and its nearby parts moved a further +2.36 mm by the user; U3, C5, C6, F1, D1, D2, R15–R20, J2, J3 moved +2.36 mm in x to restore the 3.8 mm lane beside U1; RST / BOOT labels redrawn above SW9 / SW10; antenna note added on `Cmts.User`, 2026-12-22 | set_component_placements (live IPC), run_drc (live sync), `case/build_rails.py` | No clearance errors; same 14 courtyard overlaps and 12 U1 drill sizes; no part touches a rail, J1 1.54 mm, U1 1.86 mm |
 | PCB / case rails | Dual jacks, op-amp stage and rack power placed, 2026-12-23 | update_pcb_from_schematic, flip_component, set_component_placements (live IPC), run_drc, `case/build_rails.py` | 202 footprints; no new DRC errors; no part touches a rail; J13 left out of the desktop model (rack only, too tall); rail STLs unchanged |
+| PCB / case rails | 4 × 4 step matrix, new left column, shift registers on the back, 2026-12-23 | flip_component, set_component_placements (live IPC), run_drc (live sync), `case/build_rails.py` | 69 parts moved, 29 of them flipped to the back; nets unchanged; no new DRC errors; no part touches a rail, same closest parts as before; rail STLs unchanged |
 
 ## sheet plans
 | Sheet | Page size | Block | Members | Nets in | Nets out | Power | Flow position |
@@ -172,6 +173,13 @@ State: decided — Source: architecture
 
 ## placement checkpoint
 State: accepted by the user, 2026-12-23 (after review in KiCad and Blender).
+- **New front layout, 2026-12-23 (user request):** step buttons as a 4 × 4 matrix below the display, in equal cells as
+  wide as its window; FUNCTION_1 / 2 under the D-pad at matrix rows 1 / 2; DEC / INC between rows 3 and 4; the six shift
+  registers with 23 small parts moved to the back, below J2 / J3 (user: "if the six chips dont fit nicely move to the
+  back"). The left column is at x = 113.6, so that no button pad touches U1's GND holes. 69 parts moved, no net
+  changed. DRC: same 26 errors as before (13 J4, 1 KO1 ↔ U1, 12 U1 drills). Positions: `STEPS.md`, `BUTTONS.md`.
+- **Accepted trade-offs:** the J2 / J3 cables run over the chips; the last matrix column is in front of U5 / U18, so the GND
+  copper there is no longer unbroken (routing note in `README.md`).
 - **Dual jacks and rack parts, 2026-12-23 (user request):** 40 parts added, all on the back; J6 replaced and J8–J12
   changed to the dual footprints at the same positions. 35 parts moved: D31–D36, U7, C22, R28, D5 and the small
   parts behind the jacks. Six jack labels moved to y = 53.0. DRC: same 26 errors as before (13 J4 and

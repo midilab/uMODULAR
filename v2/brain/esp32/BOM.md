@@ -7,8 +7,8 @@ the schematic, with the DAC protection, the rack op-amp stage and the rack power
 |---|---|---|---|
 | **Both sides assembled by JLCPCB** | **$53.48** | **$34.33** | **$19.39** |
 | With the display (~$15) | ~$68 | ~$49 | ~$34 |
-| Back assembled, front hand-soldered | ~$31 | ~$23 | ~$16 |
-| With the display (~$15) | ~$46 | ~$38 | ~$31 |
+| Back assembled, front hand-soldered | ~$31 | ~$23 | ~$17 |
+| With the display (~$15) | ~$46 | ~$38 | ~$32 |
 
 Not included: shipping, taxes, the printed case and the other items under
 [What could change these numbers](#what-could-change-these-numbers).
@@ -114,7 +114,7 @@ them before ordering**, then add the numbers to the schematic.
 
 ## Assembly
 
-793 solder joints per board: 378 on the front, 415 on the back, assuming the new parts all go on the back
+793 solder joints per board: 164 on the front (buttons and LEDs), 629 on the back
 (the display header, J13 and the Thonkiconn holes are not counted).
 Economic PCBA does one side only, so assembling both sides needs Standard PCBA.
 
@@ -154,11 +154,11 @@ Economic PCBA does one side only, so assembling both sides needs Standard PCBA.
 |---|---|---|---|
 | Parts, front ones included | $16.85 | $15.28 | $13.54 |
 | PCB | $0.80 | $0.50 | $0.96 |
-| Soldering the back, 415 joints × $0.0016 | $0.66 | $0.66 | $0.66 |
+| Soldering the back, 629 joints × $0.0016 | $1.01 | $1.01 | $1.01 |
 | Share of the fees | $12.38 | $6.19 | $1.24 |
-| **Total per board** | **$30.69** | **$22.63** | **$16.40** |
+| **Total per board** | **$31.04** | **$22.98** | **$16.75** |
 
-- You solder 378 joints per board: the buttons, LEDs, shift registers and arrays.
+- You solder 164 joints per board: the 24 buttons and 22 LEDs. The shift registers and arrays moved to the back on 2026-12-23.
 - The front parts are a separate order, with their own shipping.
 - Not checked: whether every back part is accepted for Economic PCBA.
 

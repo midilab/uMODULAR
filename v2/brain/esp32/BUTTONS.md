@@ -4,8 +4,8 @@ Eight front-panel buttons read through one 74HC165 shift register (the `PUSH8` s
 `push8.kicad_sch`):
 
 - a 4-button D-pad (UP, DOWN, RIGHT, LEFT), left of the display;
-- DEC and INC under the D-pad;
-- FUNCTION_1 and FUNCTION_2 under the display, for page-dependent actions shown on screen.
+- FUNCTION_1 and FUNCTION_2 below it, one above the other, for page-dependent actions shown on screen;
+- DEC and INC side by side at the bottom left.
 
 This is the simple first version. The directional / encoder parts in `DIRECTIONAL.md` can
 take over UP / DOWN / RIGHT / LEFT / DEC / INC later on the same shift-register inputs.
@@ -124,12 +124,12 @@ into the frame goes to ground, not into a `BTN_*` line.
 
 - **U2 Nexperia 74HC165D,653** (C5613, SO-16, JLCPCB "Preferred": no feeder fee, $0.096).
   Alternatives: 74HC165PW (C80696, TSSOP-16), SN74HC165DR (C61060).
-- Each input has a 10 kΩ pull-up to `+3V3`, in two 4 × 10 kΩ arrays as on the step rows (RN13 =
+- Each input has a 10 kΩ pull-up to `+3V3`, in two 4 × 10 kΩ arrays as on the step matrix (RN13 =
   D0–D3, RN14 = D4–D7, C29718); the button shorts it to GND. **Pressed = 0.**
 - No RC per button: debounce in firmware (scan every 1–5 ms, accept a change after 2–3 equal
   reads).
 - **CE** (pin 15) is tied to GND. **DS** (pin 10, chain in, 10 kΩ pull-up R7) takes the step
-  rows' button chain, root net `BTN_CHAIN_1` (`STEPS.md`).
+  matrix's button chain, root net `BTN_CHAIN_1` (`STEPS.md`).
 - **Q7** (pin 9) → R5 2.2 kΩ → `SPI_MISO_MCU`. /Q7 (pin 7) is not connected.
 - C3 100 nF on VCC.
 
@@ -164,35 +164,34 @@ into the frame goes to ground, not into a `BTN_*` line.
 
 ## Board placement
 
-All push8 parts are on the **front (F.Cu)**. The rest of uone is on the back. The front is
-the panel face, and the switch stems are pressed directly, as on a PO.
+Only the switches are on the **front (F.Cu)**: it is the panel face, and the stems are pressed directly, as
+on a PO. The 74HC165 and its small parts moved to the back on 2026-12-23 (user request).
 
-| Ref | Function | Position (mm) | Rotation |
-|---|---|---|---|
-| SW1 | UP | (112.69, 66.35) | 90° |
-| SW2 | DOWN | (112.69, 82.35) | 90° |
-| SW3 | RIGHT | (120.69, 74.35) | 90° |
-| SW4 | LEFT | (104.69, 74.35) | 90° |
-| SW5 | DEC | (108.69, 95.0) | 90° |
-| SW6 | INC | (116.69, 95.0) | 90° |
-| SW7 | FUNCTION_1 | (141.625, 95.0) | 90° |
-| SW8 | FUNCTION_2 | (170.375, 95.0) | 90° |
-| U2 | 74HC165 | (129.16, 95.0) | 90° |
-| RN13 | Pull-ups D0–D3 | (122.16, 96.8) | 0° |
-| RN14 | Pull-ups D4–D7 | (136.16, 96.8) | 0° |
-| C3 | U2 decoupling | (122.16, 94.1) | 0° |
-| R7 | DS pull-up | (136.16, 94.1) | 0° |
-| R5 | Q7 series | (136.16, 92.5) | 0° |
+| Ref | Function | Position (mm) | Rotation | Side |
+|---|---|---|---|---|
+| SW1 | UP | (113.6, 66.35) | 90° | front |
+| SW2 | DOWN | (113.6, 82.35) | 90° | front |
+| SW3 | RIGHT | (121.6, 74.35) | 90° | front |
+| SW4 | LEFT | (105.6, 74.35) | 90° | front |
+| SW7 | FUNCTION_1 | (113.6, 95.25) | 90° | front |
+| SW8 | FUNCTION_2 | (113.6, 106.25) | 90° | front |
+| SW5 | DEC | (109.6, 122.75) | 90° | front |
+| SW6 | INC | (117.6, 122.75) | 90° | front |
+| U2 | 74HC165 | (135.6, 121.2) | 270° | back |
+| RN13 | Pull-ups D0–D3 | (125.0, 122.0) | 0° | back |
+| RN14 | Pull-ups D4–D7 | (128.4, 122.0) | 180° | back |
+| C3 | U2 decoupling | (131.9, 125.8) | 180° | back |
+| R7 | DS pull-up | (160.0, 116.6) | 0° | back, at U11's Q7 |
+| R5 | Q7 series | (142.4, 125.8) | 0° | back |
 
+- **The left column** is centred on x = 113.6, halfway between the left case rail and the display window.
 - **D-pad:** centred on y = 74.35, the window's vertical centre. The pitch is 8 mm, a 1 mm
   courtyard gap between neighbours.
-- **DEC / INC** sit under the D-pad, centred on it. **FUNCTION_1 / FUNCTION_2** sit under the
-  window, so on-screen labels can sit right above them. All four share one row, y = 95.0: the
-  pads start 1.95 mm below the window edge (y = 89.05).
-- **74HC165 group:** centred between INC and FUNCTION_1 (swapped with the jack-LED group
-  on 2026-12-22 to ease routing), in the same arrangement as the
-  step-row chips (`STEPS.md`): an array on each side of the chip, C3 at the VCC end, R7 and R5
-  at the DS / Q7 end.
+- **FUNCTION_1 / FUNCTION_2** are level with rows 1 and 2 of the step matrix (`STEPS.md`).
+- **DEC / INC** are 8 mm apart, halfway between matrix rows 3 and 4.
+- **Do not move FUNCTION_2 left:** U1's GND holes come through the front at x = 106.8–110.2,
+  y = 107.4–110.8. Its signal pad is 0.49 mm from them; 0.6 mm further left would short it to GND.
+- **74HC165 group:** in the shift-register grid below J2 / J3 (`STEPS.md`).
 
 ## Assembly and cost
 
@@ -212,7 +211,7 @@ Parts per board:
 - One new Extended part type (SKHMQLE010) = $3.07 feeder fee per order. The 74HC165 is
   "Preferred" and the passives are Basic.
 
-**The catch: these parts and the step rows are on the front.** JLCPCB **Economic** PCBA places one
+**The catch: the buttons and the step matrix are on the front.** JLCPCB **Economic** PCBA places one
 side only (setup $8.18, stencil $1.53). Both sides need **Standard** PCBA (setup $51.12,
 stencil $16.42), so **+$57.83 per order** (JLCPCB fee page, 2026-10-22). The options:
 
@@ -222,10 +221,9 @@ stencil $16.42), so **+$57.83 per order** (JLCPCB fee page, 2026-10-22). The opt
 | 10 | 10 × $0.89 + $3.07 + $57.83 = $69.75 | ≈ $6.98 |
 | 50 | 50 × $0.89 + $3.07 + $57.83 = $105.15 | ≈ $2.10 |
 
-- **Or keep Economic** and hand-solder the front: 78 joints per board for these parts
-  and 254 for the step rows (`STEPS.md`), including SOIC-16s, arrays and 0603s. Moving U2 and its passives to the back later would leave only the 40
-  gull-wing switch joints to do by hand. The back is tight there, though: U1's courtyard
-  covers x 78–119, y 89–137.
+- **Or keep Economic** and hand-solder the front. Since the shift registers moved to the back (2026-12-23), that
+  is only the switches and LEDs: 40 joints for these eight buttons, 112 for the step matrix and 12 for the
+  jack LEDs, 164 in all. Costs of both ways for the whole board: `BOM.md`.
 
 ## Smaller buttons (research, 2026-12-21)
 
@@ -294,7 +292,7 @@ The gain is free board area between buttons for routing and labels, and a tighte
 ## Open items
 
 - **J4 front courtyard (13 DRC errors).** The OLED footprint's courtyard covers the whole
-  module on **both** sides (x 120.5–191.5, y 52.5–101.5), so SW3, SW7, SW8, the U2 group and the U17 group
+  module on **both** sides (x 120.5–191.5, y 52.5–101.5), so SW3 and matrix rows 1–2 (SW11–SW18, D7–D10)
   overlap it.
   On the front there is only the window and the 4-pin header, so nothing collides
   physically. The fix is to shrink J4's front courtyard to the window plus the header
@@ -306,9 +304,8 @@ The gain is free board area between buttons for routing and labels, and a tighte
   1. In the Footprint Editor, delete the "REF**" text from the footprint.
   2. On the board, delete the 30 "REF**" texts, or run Update Footprints from Library with
      "remove text items not in library" ticked.
-- **Front silk of the U2 cluster.** The reference texts of the arrays and 0603 parts overlap, here
-  and at the step-row chips (DRC warnings only). Hide them or move them before ordering: they print on the
-  panel face.
+- **LED names on the front silk.** D7–D22 print over their switches' outlines (DRC warnings only). Hide them before
+  ordering: they are on the panel face.
 - **Routing:** not done.
 
 ## References
