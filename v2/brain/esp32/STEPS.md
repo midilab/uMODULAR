@@ -137,9 +137,8 @@ red LED for each 3.5 mm jack. Same circuit, parts and current as a step row, wit
 
 - **Spare outputs:** RN16 already has their 1 kΩ resistors, on pins 7 (QG) and 8 (QH). Each
   needs only an LED to GND.
-- **The LEDs** are at y = 45.0, under each label. The jack's locating-peg hole (y = 43.0) is
-  between the label and the LED: there is no room for an LED above it. They are turned 180°
-  (cathode on the right, unlike the step LEDs), so their reference text stays off the hole.
+- **The LEDs** are at y = 35.5, centred above each jack at the board edge (moved 2026-12-23): the Thonkiconn's
+  body covers the old place at y = 45.0. They are turned 180° (cathode on the right, unlike the step LEDs).
 - **The chip** is between FUNCTION_1 (SW7) and FUNCTION_2 (SW8), arranged like U2: U17 (156.0, 95.0)
   at 90°, RN15 / RN16 at ± 7 mm, y = 96.8, C33 above RN15.
 - **They show what the firmware sends:** the LEDs are not wired to the jack signals.

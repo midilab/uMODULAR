@@ -22,6 +22,7 @@ from mathutils.bvhtree import BVHTree
 CX, CY = 142.94272, 84.49632        # board centre in KiCad
 T = 1.6
 B = 0.08                            # KiCad draws back parts this far below the board face
+NOT_FITTED = {"J13"}                # rack power header: soldered on rack builds only, too tall for the case
 
 
 def footprints(pcb):
@@ -120,6 +121,8 @@ def load(pcb, z0, coll):
         if o.type == "MESH":
             groups.setdefault(ref_of(o), []).append((o, to_mm @ o.matrix_world))
     out = []
+    for ref in NOT_FITTED & set(groups):
+        del groups[ref]
     for ref, items in groups.items():
         for i, (o, mw) in enumerate(items):
             me = o.data.copy()
@@ -148,9 +151,10 @@ def load(pcb, z0, coll):
         lo, hi = min(c[i] for c in co), max(c[i] for c in co)
         assert abs(lo + 50) < 0.1 and abs(hi - 50) < 0.1, f"board not 100 mm / centred: {lo} {hi}"
     have = {o.name.split()[0].split(".")[0] for o in coll.objects}
-    missing = sorted(set(fps) - have - {"KO1"})
+    missing = sorted(set(fps) - have - {"KO1"} - NOT_FITTED)
     print(f"board: {len(fps)} footprints; model file not found: {no_model or 'none'};"
-          f" not in the scene: {missing or 'none'}")
+          f" not in the scene: {missing or 'none'};"
+          f" left out (rack only): {sorted(NOT_FITTED & set(fps)) or 'none'}")
     return list(coll.objects)
 
 

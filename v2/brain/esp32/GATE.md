@@ -186,13 +186,13 @@ One new Extended part type (SN74LV1T34) = $3.07 per order.
   y = 34.5, rotation −90°, 12 mm apart. (The user shifted the row by −2.32 mm in x after the
   first placement at 181 … 108; the small parts and labels moved with it.) The barrels overhang the edge 2.5 mm, as for J6.
 - **Front labels (F.SilkS):** `CLOCK IN`, `GATE OUT 1`, `GATE OUT 2`, 1.0 mm text centred at
-  y = 40.3 with a filled triangle (1.6 × 1.1 mm, y = 38.2–39.3) pointing at the jack. They sit
-  between the jack's two locating-peg holes (y = 37.0 and 43.0).
-- **The small parts** (placement pass of 2026-12-22), under their jack, clear of the OLED
+  y = 53.0, just below the Thonkiconn holes, and a filled triangle (1.6 × 0.9 mm, y = 44.0–44.9)
+  pointing at the edge.
+- **The small parts** (placement of 2026-12-23, dual jacks), beside their jack's Thonkiconn pins, clear of the OLED
   module's back-side area (y ≥ 52.5):
-  - under J10: R34 → D6 → R35 around the base of Q1 (125.7, 50.6), R36 at its collector;
-  - under J11: R37 → U9 → R39 in signal order, C25 at U9's supply pin;
-  - under J12: R38 → U10 → R40 in signal order, C26 at U10's supply pin.
+  - left of J10: R34 → D6 in a row, with R36, Q1 (124.2, 50.6) and R35 below;
+  - left of J11: R37 → U9 → R39 in signal order, C25 at U9's supply pin;
+  - left of J12: R38 → U10 → R40 in signal order, C26 at U10's supply pin.
 - No courtyard overlaps.
 - **Routing (not done yet):** `CLOCK_IN`, `GATE_1` and `GATE_2` run to the module U1
   (pads 23 / 26 / 16); `VBUS` comes from the USB-C J5.

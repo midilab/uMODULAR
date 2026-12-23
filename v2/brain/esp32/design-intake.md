@@ -154,6 +154,7 @@ State: decided — Source: architecture
 | PCB | PUSH8 group (U2, RN13, RN14, C3, R5, R7) and jack-LED group (U17, RN15, RN16, C33) swapped (user request, routing), 2026-12-22 | set_component_placements (live IPC), run_drc (saved board) | PUSH8 now between INC and FUNCTION_1, jack LEDs between FUNCTION_1 and FUNCTION_2; nets unchanged; still 16 J4 courtyard overlaps and 12 U1 drill sizes, no other errors |
 | PCB / case rails | U1 moved 4 mm by the user; C4, C7–C9, R23, D4, U3, C5, C6, F1, D1, D2, R15–R20, J2, J3 moved +4 mm in x to follow it; both rails 7 mm, 2026-12-22 | set_component_placements (live IPC), run_drc (live sync), `case/build_rails.py` | No clearance errors; 14 courtyard overlaps: 13 J4 as before, 1 new KO1 ↔ U1 (U1's courtyard includes its antenna clear area; no body conflict); 12 U1 drill sizes as before; no part touches a rail, U1 0.95 mm |
 | PCB / case rails | U1 and its nearby parts moved a further +2.36 mm by the user; U3, C5, C6, F1, D1, D2, R15–R20, J2, J3 moved +2.36 mm in x to restore the 3.8 mm lane beside U1; RST / BOOT labels redrawn above SW9 / SW10; antenna note added on `Cmts.User`, 2026-12-22 | set_component_placements (live IPC), run_drc (live sync), `case/build_rails.py` | No clearance errors; same 14 courtyard overlaps and 12 U1 drill sizes; no part touches a rail, J1 1.54 mm, U1 1.86 mm |
+| PCB / case rails | Dual jacks, op-amp stage and rack power placed, 2026-12-23 | update_pcb_from_schematic, flip_component, set_component_placements (live IPC), run_drc, `case/build_rails.py` | 202 footprints; no new DRC errors; no part touches a rail; J13 left out of the desktop model (rack only, too tall); rail STLs unchanged |
 
 ## sheet plans
 | Sheet | Page size | Block | Members | Nets in | Nets out | Power | Flow position |
@@ -170,7 +171,14 @@ State: decided — Source: architecture
 ## board decisions
 
 ## placement checkpoint
-State: awaiting the user's acceptance. Placement pass of 2026-12-22 (user request).
+State: accepted by the user, 2026-12-23 (after review in KiCad and Blender).
+- **Dual jacks and rack parts, 2026-12-23 (user request):** 40 parts added, all on the back; J6 replaced and J8–J12
+  changed to the dual footprints at the same positions. 35 parts moved: D31–D36, U7, C22, R28, D5 and the small
+  parts behind the jacks. Six jack labels moved to y = 53.0. DRC: same 26 errors as before (13 J4 and
+  1 KO1 ↔ U1 courtyards, 12 U1 drills); more silkscreen warnings from overlapping back references. No net differences from the schematic.
+- **Open:** routing; 1:1 paper test of the dual footprint with both real jacks.
+
+Earlier passes, 2026-12-22 (user request):
 - **Held by the user:** J1–J3, J5, J6, J8–J12, U1, the front SW and D LEDs.
   Also left in place: J4 (display), KO1, and the front shift registers with their arrays.
 - **Moved:** 70 back-side parts, by circuit (table in `README.md`). On the front, C27–C30 and

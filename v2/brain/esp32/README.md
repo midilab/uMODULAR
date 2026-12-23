@@ -97,7 +97,7 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 | R5 | Resistor | 2.2 kΩ, 0603 | same | Front side. In series with U2's Q7, on the button data line. |
 | SW11–SW26 | Alps **SKHMQLE010** (C139767), ×16 | as SW1–SW8 | `uMODULAR:SW_Alps_SKHM_6.2x6.5mm` | Front side. Step buttons: row 1 = SW11–SW18, row 2 = SW19–SW26. See `STEPS.md`. |
 | D7–D22 | **KT-0603R** red LED (C2286), ×16 | 0603, ≈ 1.4 mA | `LED_SMD:LED_0603_1608Metric` | Front side. Step LEDs, one under each step button. |
-| D31–D36 | **KT-0603R** red LED (C2286), ×6 | as D7–D22 | same | Front side. Jack LEDs, one under each 3.5 mm jack's label. See `STEPS.md`. |
+| D31–D36 | **KT-0603R** red LED (C2286), ×6 | as D7–D22 | same | Front side. Jack LEDs, one above each 3.5 mm jack, at the board edge. See `STEPS.md`. |
 | U11, U13 | Nexperia **74HC165D,653** (C5613) | as U2 | `Package_SO:SOIC-16_3.9x9.9mm_P1.27mm` | Front side. Step buttons, rows 1 and 2, chained into U2. |
 | U12, U14 | Nexperia **74HC595D,118** (C5947) | 8-bit SIPO shift register, SO-16 | same | Front side. Step LEDs, rows 1 and 2. |
 | U17 | Nexperia **74HC595D,118** (C5947) | as U12 | same | Front side, between FUNCTION_1 and FUNCTION_2. Jack LEDs, last in the LED chain. QG / QH spare. |
@@ -110,15 +110,16 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 
 **Jack order and front labels.** Along the top edge, from the USB side: J5 USB-C (x = 178.68),
 J6 audio (165.68), J8 MIDI IN (153.68), J9 MIDI OUT (141.68), J10 CLOCK IN (129.68), J11 GATE
-OUT 1 (117.68), J12 GATE OUT 2 (105.68), 12 mm apart. Each has a front-silkscreen (F.SilkS) label, 1.0 mm text, with a small
-filled triangle above it pointing at the jack: `USB-C`, `AUDIO`, `MIDI IN`, `MIDI OUT`,
-`CLOCK IN`, `GATE OUT 1`, `GATE OUT 2`. They sit between each jack's two locating-peg holes
-(triangle y = 38.2–39.3, text centre y = 40.3).
+OUT 1 (117.68), J12 GATE OUT 2 (105.68), 12 mm apart. Each has a front-silkscreen (F.SilkS) label, 1.0 mm text, and a small
+filled triangle pointing at the edge: `USB-C`, `AUDIO`, `MIDI IN`, `MIDI OUT`,
+`CLOCK IN`, `GATE OUT 1`, `GATE OUT 2`. The 3.5 mm jacks' labels sit just below
+the Thonkiconn holes (text centre y = 53.0), so they stay readable with either jack; their triangle is inside
+the drawn barrel circle (y = 44.0–44.9). `USB-C` keeps its text at y = 40.3.
 
 The bus pull-ups sit **on the brain only**; modules never add their own
 (`../../ARCHITECTURE.md`).
 
-### Back-side placement (2026-12-22)
+### Back-side placement (2026-12-23)
 
 Connectors, the front buttons and LEDs, the module U1 and the display stay where the user put
 them. The other parts sit with their own circuit:
@@ -132,7 +133,16 @@ them. The other parts sit with their own circuit:
 | D4, C9 | below U1's pin 31 (112.8, 122.8) | 3 mm from the `RGB_DIN` pin |
 | C1, C2, R1–R4 | beside J1's contacts | Card supply and pull-ups |
 | D1, R15–R17 / D2, R18–R20 | left of J2 / between J2 and J3 | ESD and pull-ups next to the bus pins, out of the cables' way |
-| R25, R26, C18, C19 | under J6 | The audio output filter ends the long trace at the jack |
+| R25, C18, R45, D37, D38 / R26, C19, R46, D39, D40 | both sides of J6's Thonkiconn pins (155–176, 46–51) | The desktop output filter and DAC protection end the long trace at the jack |
+| Q2, R57 | behind U4 (178.7, 49.6) | USB / rack switch next to the USB connector |
+| J13 | below J12 / J11 (97–118, 52–62) | Rack power cable, away from the audio. It is about 9 mm tall: not for boards in the desktop rails |
+| D41 | between J12 and J11 (108.3, 48.8) | Polarity diode, close to J13's +12 V pins |
+| U19, L1, C40–C45, R55, R56 | between J13 and J1 (97–112, 62–70) | Compact 5 V converter, far from the DAC and 16 mm above the antenna area |
+| D43 | beside J1 (117, 83.4) | On the way from the converter to `VBUS` |
+| U7, C22, R28 | between J13 and C2 (112–120, 62–78) | MIDI IN optocoupler, with its output towards U1 |
+| D5 | between J8 and J6 (159.7, 41.5) | At MIDI IN's tip pad |
+| U18, R47–R54, C34–C39, C46, C47 | above U5 (170–185, 102–112) | Op-amp stage at the DAC outputs; left channel on the left, right channel on the right |
+| D42, FB2 | above FB1 (187, 102–108) | ±12 V entry to the op-amp |
 | U5, U6, FB1 and their capacitors | lower right corner (170–189, 107–128) | At least 65 mm from the Wi-Fi antenna and from the USB connector |
 
 **Keep x = 134–170, y = 112–134.5 free on the back:** the J2 / J3 cables leave there. No
@@ -156,6 +166,11 @@ part is in it.
 - **Audio out:** U5 pins 6 / 7 go up, then through the free strip x = 181–185 above y = 111, under the
   display to R25 / R26. Keep both traces together with GND beside them, and cross the USB pair only once,
   at a right angle.
+- **Rack audio:** `RACK_OUT_L` / `_R` go from R53 / R54 (y = 102.7) up under the display to J6's Thonkiconn pins.
+- **±12 V:** from D41 and J13 (upper left) across to D42 / FB2 (right side). Keep both lines away from the audio
+  outputs, and cross them only at a right angle.
+- **5 V converter:** keep the `BUCK_SW` copper small, on the back only, with solid GND in front of it.
+- **Under the Thonkiconn barrels:** no front copper within 1.8 mm of (jack x, 44.2).
 - **`VBUS` for the audio regulator:** its own branch from J5 down the right side to FB1.
 - **I²S (BCK, LRCK, DIN):** on the back at about y = 122–126 from U1 to U5's lower pins, above the shift
   registers' SPI lines (front, y = 127–134) and away from the audio outputs.
