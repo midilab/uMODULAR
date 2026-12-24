@@ -3,8 +3,8 @@
 Everything found so far about the audio output jack(s) that
 carry `AUDIO_OUT_L` / `AUDIO_OUT_R` from the `Audio` sheet (PCM5100A, see `AUDIO_DAC.md`).
 The MIDI jacks J8 (IN) / J9 (OUT) are the same PJ-313D, wired TRS Type A: see `MIDI.md`.
-The Eurorack clock / gate jacks J10 (CLOCK IN), J11 / J12 (GATE OUT) are the same PJ-313D
-used mono: see `GATE.md`.
+The Eurorack jacks J10 (CLOCK IN, mono) and J11 (GATE OUT 1/2, one stereo jack for both gates) are the same
+PJ-313D: see `GATE.md`. The connector order along the edge is in `README.md`.
 
 - Researched: 2026-12-20 (horizontal SMD jacks) and 2026-12-21 (Thonkiconn family).
 - Prices: JLCPCB catalog snapshot of 2026-12-19 (Konnect JLCPCB database), plus the shop
@@ -27,17 +27,18 @@ the stereo part is sold in green: the black Thonkiconn is the mono one, without 
 | Footprint (`uMODULAR`) | Used by | Pads |
 |---|---|---|
 | `Jack_3.5mm_Dual_PJ-313D_Thonkiconn_SplitTR` | J6 (audio) | T / R for the desktop jack, TE / RE for the Thonkiconn, S shared |
-| `Jack_3.5mm_Dual_PJ-313D_Thonkiconn` | J8–J12 (MIDI, clock, gates) | T / R / S joined: either jack carries the same signals |
+| `Jack_3.5mm_Dual_PJ-313D_Thonkiconn` | J8–J11 (MIDI, clock, gates) | T / R / S joined: either jack carries the same signals |
 
 - **On J6 the fitted jack selects the audio path**, with no jumper: desktop = DAC level (±3 V), Eurorack = the
   Plaits op-amp stage (about ±8 V, needs the rack's ±12 V). Symbol: `uMODULAR:AudioJack3_Dual_SplitTR`.
-- **Use the stereo Thonkiconn.** Per Thonk it has the mono one's footprint, with the switch pin as the ring. A
+- **Use the stereo Thonkiconn** (needed for audio, MIDI and the gate jack; CLOCK IN also works with a mono one). Per Thonk it has the mono one's footprint, with the switch pin as the ring. A
   rack user splits L / R with a stereo-to-two-mono cable.
 - **Keep copper away from the barrel** (Ø3.6 mm around its axis) on the front side when routing.
 - **Before ordering:** print the footprint at 1:1 and try both jacks. The Thonkiconn pins come from KiCad's
   `Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles`.
 - A metal panel joins all the jack sleeves; MIDI IN keeps working but loses its ground-loop isolation.
-- The panel also needs a slot of about 10 × 4.2 mm for the USB host port J14 at (178.68, 46.5) (`USB_HOST.md`).
+- The panel also needs two slots of about 10 × 4.2 mm for the front USB-C connectors: J14 (`USB HOST`) at (166.07, 46.5) and
+  J16 (`USB POWER`) at (178.68, 46.5) (`USB_HOST.md`).
 
 ## Earlier plan: two versions of uone (replaced)
 
@@ -57,10 +58,10 @@ uone will later be split into two versions that differ only in the output jacks.
 | Symbol | `Connector_Audio:AudioJack3` | `Connector_Audio:AudioJack2_SwitchT` |
 | Footprint | `uMODULAR:Jack_3.5mm_ShouHan_PJ-313D_Horizontal` (project library) | `Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles` (KiCad stock) |
 | Wiring | J6 only: T = `AUDIO_OUT_L`, R = `AUDIO_OUT_R`, S = GND | T + TN tied = `AUDIO_OUT_L` / `AUDIO_OUT_R`, S = GND, as Plaits J9/J10 |
-| Footprint origin on the board | J6 (165.68, 34.5), rotation −90°, origin on the board outline (on the same edge, from the USB side: J6 audio 165.68, J8 MIDI IN 153.68, J9 MIDI OUT 141.68, J10 CLOCK IN 129.68, J11 / J12 GATE OUT 117.68 / 105.68; front-silkscreen labels with triangles) | J6 (174.5, 92), J7 (187, 92), rotation 0° |
+| Footprint origin on the board | J6 (165.68, 34.5), rotation −90°, origin on the board outline (as of that day; J6 is at x = 153.68 since 2026-12-24, see `README.md`) | J6 (174.5, 92), J7 (187, 92), rotation 0° |
 | Fields | Value / MPN `PJ-313D`, LCSC `C668608`, Datasheet https://jlcpcb.com/partdetail/C668608 | Value `WQP518MA`, MPN `WQP-WQP518MA`, LCSC `C9900009788`, Datasheet https://www.thonk.co.uk/wp-content/uploads/2014/02/Thonkiconn_Jack_Datasheet.pdf |
 | Assembly | JLCPCB SMT, Extended part (+$3.07 feeder per order) | Hand-soldered with the panel fitted; JLCPCB only lists it as a sourced THT part |
-| Cost per board | $0.10 for one jack; the $3.07 feeder is shared with the MIDI jacks J8/J9 and the gate jacks J10–J12 | £0.76 at Thonk (£0.58 at 100+); Tayda PJ-3001F alternative ≈ $0.37 |
+| Cost per board | $0.10 for one jack; the $3.07 feeder is shared with the MIDI, clock and gate jacks | £0.76 at Thonk (£0.58 at 100+); Tayda PJ-3001F alternative ≈ $0.37 |
 
 ### Desktop: one stereo jack
 

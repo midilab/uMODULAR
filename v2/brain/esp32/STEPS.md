@@ -148,22 +148,23 @@ and in the way of the ESP32's tracks.
 ## Jack, USB HOST and TRANSPOSE_3 LEDs
 
 One more 74HC595 at the end of the LED chain (`led8.kicad_sch`, sheet `LED8_JACKS`), with one
-red LED for each 3.5 mm jack, one for the front USB host port and one on the TRANSPOSE_3 button. Same circuit, parts and current as the step LEDs.
+red LED for each 3.5 mm jack signal (two on the gate jack), one for the USB host port and one on the TRANSPOSE_3 button. Same circuit, parts and current as the step LEDs.
 
 | Bit | 74HC595 | LED | Shows | Position (mm) |
 |---|---|---|---|---|
-| 0 | QA | D31 | GATE OUT 2 | (105.68, 35.5) |
-| 1 | QB | D32 | GATE OUT 1 | (117.68, 35.5) |
+| 0 | QA | D31 | MIDI OUT | (105.68, 35.5) |
+| 1 | QB | D32 | MIDI IN | (117.68, 35.5) |
 | 2 | QC | D33 | CLOCK IN | (129.68, 35.5) |
-| 3 | QD | D34 | MIDI OUT | (141.68, 35.5) |
-| 4 | QE | D35 | MIDI IN | (153.68, 35.5) |
-| 5 | QF | D36 | AUDIO | (165.68, 35.5) |
-| 6 | QG | D44 | USB HOST | (178.68, 51.0) |
+| 3 | QD | D34 | GATE OUT 1 | (139.9, 35.5) |
+| 4 | QE | D35 | GATE OUT 2 | (143.46, 35.5) |
+| 5 | QF | D36 | AUDIO | (153.68, 35.5) |
+| 6 | QG | D44 | USB HOST | (166.07, 51.0) |
 | 7 | QH | D45 | TRANSPOSE_3 (SW7) | (121.6, 121.7) |
 
+- **Bits 0 to 6 follow the connectors from left to right.** They changed on 2026-12-24 with the new connector order.
 - **D44 and D45** were added on 2026-12-23 (user request). U17 has no free output left.
-  D44 was the USB-C LED at first; it moved below the front host port the same day (`USB_HOST.md`); D45 is 4.45 mm below SW7, like the step LEDs.
-- **The jack LEDs** are at y = 35.5, centred above each jack at the board edge (moved 2026-12-23): the Thonkiconn's
+  D44 was the USB-C LED at first; it now marks the USB host port and moves with it (`USB_HOST.md`); D45 is 4.45 mm below SW7, like the step LEDs.
+- **The jack LEDs** are at y = 35.5, above each jack at the board edge; the two gate LEDs share J11, 3.6 mm apart (moved 2026-12-23): the Thonkiconn's
   body covers the old place at y = 45.0. The LEDs on U17 are turned
   180° (cathode on the right, unlike the step LEDs), except D44 and D45.
 - **The chip**, U17, is on the back with the other shift registers; RN15 / RN16 and C33 are beside it (positions above).

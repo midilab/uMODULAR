@@ -26,7 +26,7 @@ No, so one UART goes to MIDI.
 
 Firmware: UART1, 31 250 baud, 8-N-1, `MIDI_TX` = GPIO17, `MIDI_RX` = GPIO18.
 
-USB keyboards and controllers plug into the front USB host port instead: `USB_HOST.md`.
+USB keyboards and controllers plug into the USB host port instead: `USB_HOST.md`.
 
 ## Connector: 3.5 mm TRS, Type A
 
@@ -133,21 +133,20 @@ JLCPCB Economic PCBA: 45 joints × $0.0016 = $0.07 per board. Two new Extended p
 
 - **B.Cu (bottom)**, like everything on uone except the front panel (OLED window, the
   push8 buttons, `BUTTONS.md`, and the step matrix, `STEPS.md`).
-- **J8 (IN) and J9 (OUT):** on the **top board edge**: J8 x = 153.68, J9 x = 141.68
-  (y = 34.5, rotation −90°), 12 mm apart. Jack order from the USB side: USB-C J5 (178.68),
-  audio J6 (165.68), **MIDI IN J8 (153.68), MIDI OUT J9 (141.68)**, then the clock / gate
-  jacks J10 / J11 / J12 at x = 129.68 / 117.68 / 105.68 (`GATE.md`). Each jack has a front-silkscreen label with a triangle
-  pointing at it (`MIDI IN`, `MIDI OUT`). The barrels overhang the edge 2.5 mm, as for J6.
-- **The small parts** (placement of 2026-12-23, dual jacks), beside the Thonkiconn pins, clear of the OLED
+- **J9 (OUT) and J8 (IN):** on the **top board edge**, the first two jacks from the left: J9 x = 105.68, J8 x = 117.68
+  (y = 34.5, rotation −90°). The full connector order is in `README.md`. Each jack has a front-silkscreen label with a
+  triangle pointing at it (`MIDI OUT`, `MIDI IN`). The barrels overhang the edge 2.5 mm, as for J6.
+- **The small parts** (placement of 2026-12-24), beside the Thonkiconn pins, clear of the OLED
   module's back-side area:
-  - left of J9 (OUT): R29 → U8 (136.3, 48) → R30, with C24 below U8; right of it the three parallel
+  - left of J9 (OUT): R29 → U8 (100.35, 47.75) → R30, with C24 below U8; right of it the three parallel
     R33 / R32 / R31, jack side up;
-  - J8 (IN): R27 on its left; D5 and C23 on its right, between J8 and J6;
+  - J8 (IN): R27 on its left; D5 and C23 on its right, between J8 and J10. J8 is now right above the optocoupler U7, so its two lines are short;
   - U7 at (116.35, 68.15), below the rack power connector J13, LED side up, with C22 and R28 at its output end.
 - **History:** the user's layout of 2026-12-21 had J8 / J9 at x = 144 / 156. They were swapped
   the same day so the jacks follow the front-label order (J8 / J9 at 156 / 144). The user then
-  shifted the whole jack row, small parts and labels by −2.32 mm in x, to the positions above.
-  Earlier placements: x = 141.5 / 129.5, then 105.5 / 117.5.
+  shifted the whole jack row, small parts and labels by −2.32 mm in x.
+  On 2026-12-24 the whole order changed (user) and MIDI moved to the left end.
+  Earlier placements: x = 141.5 / 129.5, then 105.5 / 117.5, then 153.68 / 141.68.
 - **Eurorack jacks:** J8 and J9 are dual footprints. The same signals go to a **stereo** Thonkiconn
   (PJ366ST) on the front (`JACKS.md`).
 

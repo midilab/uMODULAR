@@ -5118,6 +5118,132 @@
 		)
 		(uuid "93dda1b2-065a-4194-b187-32affe4ff725")
 	)
+	(wire
+		(pts
+			(xy 337.82 187.96)
+			(xy 340.36 187.96)
+		)
+		(uuid "a2fbecac-d80f-4c87-88be-8aca50422c7f")
+	)
+	(wire
+		(pts
+			(xy 337.82 193.04)
+			(xy 340.36 193.04)
+		)
+		(uuid "2c373e5a-06ff-4897-bc63-0b32c7553e40")
+	)
+	(wire
+		(pts
+			(xy 337.82 195.58)
+			(xy 340.36 195.58)
+		)
+		(uuid "866f9fc5-4310-4355-813d-1b329d3c342f")
+	)
+	(wire
+		(pts
+			(xy 337.82 200.66)
+			(xy 340.36 200.66)
+		)
+		(uuid "db9d6c35-7e24-44b2-b106-8db95ba89bc2")
+	)
+	(wire
+		(pts
+			(xy 337.82 203.2)
+			(xy 340.36 203.2)
+		)
+		(uuid "4b1da8c6-8ae7-4b8d-913f-a5abd01826af")
+	)
+	(wire
+		(pts
+			(xy 337.82 205.74)
+			(xy 340.36 205.74)
+		)
+		(uuid "133980c2-c0ad-4387-8002-060ebc41d5bc")
+	)
+	(wire
+		(pts
+			(xy 337.82 208.28)
+			(xy 340.36 208.28)
+		)
+		(uuid "65f27bd1-7522-4f3c-acde-87033420b754")
+	)
+	(wire
+		(pts
+			(xy 388.62 187.96)
+			(xy 391.16 187.96)
+		)
+		(uuid "79329340-bd60-47ee-942b-d144789daa35")
+	)
+	(wire
+		(pts
+			(xy 388.62 193.04)
+			(xy 391.16 193.04)
+		)
+		(uuid "c1c463fd-08ee-4963-a84c-5312a1c281ef")
+	)
+	(wire
+		(pts
+			(xy 388.62 195.58)
+			(xy 391.16 195.58)
+		)
+		(uuid "25eeec61-1b26-408e-9a68-dba422eaa270")
+	)
+	(wire
+		(pts
+			(xy 388.62 200.66)
+			(xy 391.16 200.66)
+		)
+		(uuid "97de827f-64e4-46ac-a97f-b128da28cb2a")
+	)
+	(wire
+		(pts
+			(xy 388.62 203.2)
+			(xy 391.16 203.2)
+		)
+		(uuid "7e59d461-0e9f-48b8-87b8-8dde099147d8")
+	)
+	(wire
+		(pts
+			(xy 388.62 205.74)
+			(xy 391.16 205.74)
+		)
+		(uuid "77141f61-a0c4-4300-9b6f-8a53d26e2d62")
+	)
+	(wire
+		(pts
+			(xy 388.62 208.28)
+			(xy 391.16 208.28)
+		)
+		(uuid "413c3466-29e7-4811-8c24-b2cce1ccbcf8")
+	)
+	(wire
+		(pts
+			(xy 373.38 226.06)
+			(xy 373.38 228.6)
+		)
+		(uuid "6fabfff3-65de-46d1-b9b6-f4b1dfd542c9")
+	)
+	(wire
+		(pts
+			(xy 365.76 226.06)
+			(xy 365.76 228.6)
+		)
+		(uuid "912a067c-921f-474c-aa4e-e99fd9c60998")
+	)
+	(wire
+		(pts
+			(xy 322.58 226.06)
+			(xy 322.58 228.6)
+		)
+		(uuid "812d3f7d-425a-4cdd-8a68-ccd75020f83b")
+	)
+	(wire
+		(pts
+			(xy 314.96 226.06)
+			(xy 314.96 228.6)
+		)
+		(uuid "c8d4a799-f19f-4d6d-8f2a-b504e398d910")
+	)
 	(text "USB / rack power switch: Q2 is on with USB only\n(gate low), off when RACK_5V is present."
 		(at 22.86 76.2 0)
 		(effects
@@ -5127,16 +5253,6 @@
 			(justify left bottom)
 		)
 		(uuid "ee2c447d-3068-435b-b08d-25b0ed994162")
-	)
-	(text "USB HOST port on the front (J14): MIDI keyboards and controllers, desktop and rack.\nU20 joins the S3's only USB pair to J5 (USB_HOST_SEL low, default: flashing always works) or to J14 (high).\nU21 gives J14 its 5 V only when USB_HOST_EN is high, limited to 6800 / 13k = 0.52 A.\nR58 / R59: 56k pull-ups on CC = 5 V source, default USB current."
-		(at 22.86 193.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b5c90d63-3638-4a05-9b77-975ae902d804")
 	)
 	(label "VBUS"
 		(at 116.84 60.96 180)
@@ -5787,6 +5903,146 @@
 			(justify left bottom)
 		)
 		(uuid "91f0b4fb-82ed-43d1-b35b-e9d2857c2909")
+	)
+	(label "VBUS_USB"
+		(at 340.36 187.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7076563a-110f-4965-9c34-3806d8d2e31d")
+	)
+	(label "CC1"
+		(at 340.36 193.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "10cbceff-37eb-4f45-9415-c038fb400220")
+	)
+	(label "CC2"
+		(at 340.36 195.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "30253be7-6f8b-47e5-bfbb-faad9caf310f")
+	)
+	(label "USB_D-"
+		(at 340.36 200.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2d81e678-bc41-43d1-97cc-ee49805afa00")
+	)
+	(label "USB_D-"
+		(at 340.36 203.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cd2837aa-c05c-47f0-880e-2d41dce9d6fb")
+	)
+	(label "USB_D+"
+		(at 340.36 205.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a415f2f3-2e1a-424b-b098-cadaa3b8ff17")
+	)
+	(label "USB_D+"
+		(at 340.36 208.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1499a376-d6f9-4a0b-8c42-366860d87af2")
+	)
+	(label "VBUS_HOST"
+		(at 391.16 187.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f3be354a-6514-4f2a-95fd-557d5b85aca5")
+	)
+	(label "HOST_CC1"
+		(at 391.16 193.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fa201f99-ab81-4acc-aa36-0a4d9c6706f7")
+	)
+	(label "HOST_CC2"
+		(at 391.16 195.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d2af3973-640b-4252-9d7f-59795f772f27")
+	)
+	(label "USB_HOST_D-"
+		(at 391.16 200.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5de7fddc-364d-4a0b-bc3b-119753918f7b")
+	)
+	(label "USB_HOST_D-"
+		(at 391.16 203.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d4f516ab-2e2b-4ff5-8bcf-08b9cae005c8")
+	)
+	(label "USB_HOST_D+"
+		(at 391.16 205.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "324ccbfa-6899-443f-8b25-5aa238d6b762")
+	)
+	(label "USB_HOST_D+"
+		(at 391.16 208.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "75471ba4-edd1-49ce-a1bc-236980ffd162")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -6481,6 +6737,50 @@
 		)
 		(uuid "d84521a8-c016-496c-9cce-0ea40384e968")
 	)
+	(global_label "GND"
+		(shape input)
+		(at 373.38 228.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3c23bcd9-27b8-43e4-b56b-64b109ea384f")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 365.76 228.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8fa19460-570f-4885-8a13-8c55fe81ce68")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 322.58 228.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "454cfc1d-aa76-485a-9bda-e9ac56dda992")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 314.96 228.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d297d846-5a1f-4a4e-852c-a4b44787ab41")
+	)
 	(hierarchical_label "SPI_MISO_MCU"
 		(shape input)
 		(at 229.87 144.78 180)
@@ -6558,7 +6858,34 @@
 		)
 		(uuid "eb4e3cea-f1d0-43dc-96f8-70652aae8248")
 	)
-	(symbol
+	
+  (no_connect
+    (at 337.82 215.9)
+    (uuid "bf1c0003-1098-4ed9-b4e1-073e5d2c69a1")
+  )
+  (no_connect
+    (at 337.82 218.44)
+    (uuid "2afd8953-0e87-456d-83fa-9cfdbfecffbd")
+  )
+  (no_connect
+    (at 388.62 215.9)
+    (uuid "8b932efc-0daa-4ce7-98b1-4b56de3300f0")
+  )
+  (no_connect
+    (at 388.62 218.44)
+    (uuid "f133693c-e78d-4fcb-a1ac-9a6b6d23b2a2")
+  )
+  (text "USB HOST port (J14 on the front, J15 on the board edge): MIDI keyboards and controllers, desktop and rack.\nU20 joins the S3's only USB pair to the power port J5 / J16 (USB_HOST_SEL low, default: flashing always works) or to J14 / J15 (high).\nU21 gives the host port its 5 V only when USB_HOST_EN is high, limited to 6800 / 13k = 0.52 A.\nR58 / R59: 56k pull-ups on CC = 5 V source, default USB current."
+    (at 22.86 193.04 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "16d573f8-78f9-4a37-a48d-02a776f9e9af")
+  )
+  
+  (text "Second connector of each USB port, same nets. FIT ONE OF EACH PAIR:\nDesktop: J5 (power) + J15 (host), on the board edge.\nEurorack: J16 (power) + J14 (host), on the front.\nNever fit both power connectors: two 5 V supplies would be joined."
+    (at 302.26 177.8 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "2ef47f15-764e-4f21-9b46-7e56854fec97")
+  )(symbol
 		(lib_id "RF_Module:ESP32-S3-WROOM-1")
 		(at 250.19 144.78 0)
 		(unit 1)
@@ -9128,4 +9455,160 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
+		(at 322.58 203.2 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1336ab7f-2df3-4690-b656-4c8b0db25fc4")
+		(property "Reference" "J16"
+			(at 322.58 180.975 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GT-USB-7051A"
+			(at 322.58 183.515 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7051x"
+			(at 322.58 203.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+			(at 322.58 203.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+			(at 322.58 203.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/f5e043e4-22cc-4221-b538-3c9b877f1d83"
+					(reference "J16")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C2843970"
+			(at 322.58 203.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GT-USB-7051A"
+			(at 322.58 203.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
+		(at 373.38 203.2 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1cb6de89-99a0-40e2-afcd-68d801727d36")
+		(property "Reference" "J15"
+			(at 373.38 180.975 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TYPE-C-31-M-12"
+			(at 373.38 183.515 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+			(at 373.38 203.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+			(at 373.38 203.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+			(at 373.38 203.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/f5e043e4-22cc-4221-b538-3c9b877f1d83"
+					(reference "J15")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C165948"
+			(at 373.38 203.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TYPE-C-31-M-12"
+			(at 373.38 203.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 )

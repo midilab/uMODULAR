@@ -23,6 +23,7 @@ CX, CY = 142.94272, 84.49632        # board centre in KiCad
 T = 1.6
 B = 0.08                            # KiCad draws back parts this far below the board face
 RACK = " Eurorack jack"             # name suffix of the front jacks, kept in their own collection
+RACK_USB = {"J14", "J16"}           # front USB-C connectors: fitted on rack builds instead of J15 / J5
 NOT_FITTED = {"J13"}                # rack power header: soldered on rack builds only, too tall for the case
 
 
@@ -99,8 +100,8 @@ def load(pcb, z0, coll, rack_coll):
     """Import the board so its underside is at z0. Returns its objects.
 
     Dual jack footprints carry two models, only one is ever soldered: the desktop jack goes to
-    coll with the board, the Eurorack jack to rack_coll. Any other second model
-    (a knob on ENC1, later) stays with the board.
+    coll with the board, the Eurorack jack to rack_coll. So do the front USB-C connectors
+    (RACK_USB). Any other second model (a knob on ENC1, later) stays with the board.
     """
     with tempfile.TemporaryDirectory() as tmp:
         glb = os.path.join(tmp, "uone.glb")
@@ -173,7 +174,7 @@ def load(pcb, z0, coll, rack_coll):
             obs = obs[:1]
         for ob in obs:
             ob.name = ref if ref != "board" else "board layer"
-            if ref.endswith(RACK):
+            if ref.endswith(RACK) or ref in RACK_USB:
                 coll.objects.unlink(ob)
                 rack_coll.objects.link(ob)
     draw_card(fps, z0, coll)
@@ -182,13 +183,13 @@ def load(pcb, z0, coll, rack_coll):
     for i in (0, 1):
         lo, hi = min(c[i] for c in co), max(c[i] for c in co)
         assert abs(lo + 50) < 0.1 and abs(hi - 50) < 0.1, f"board not 100 mm / centred: {lo} {hi}"
-    have = {o.name.split()[0].split(".")[0] for o in coll.objects}
+    have = {o.name.split()[0].split(".")[0] for c in (coll, rack_coll) for o in c.objects}
     missing = sorted(set(fps) - have - {"KO1"} - NOT_FITTED - aside)
     print(f"board: {len(fps)} footprints; model file not found: {no_model or 'none'};"
           f" not in the scene: {missing or 'none'};"
           f" left out (rack only): {sorted(NOT_FITTED & set(fps)) or 'none'};"
           f" parked beside the board: {sorted(aside) or 'none'};"
-          f" Eurorack jacks: {sorted(o.name.split()[0] for o in rack_coll.objects) or 'none'}")
+          f" Eurorack connectors: {sorted(o.name.split()[0] for o in rack_coll.objects) or 'none'}")
     return list(coll.objects)
 
 

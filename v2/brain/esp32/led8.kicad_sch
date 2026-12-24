@@ -1667,46 +1667,6 @@
 		)
 		(uuid "21154b05-a4b9-4522-ab44-afe71dad7e84")
 	)
-	(label "LED_GATE_OUT_2"
-		(at 139.7 99.06 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a5b8b562-2ef7-47e6-91e4-1214dd242b5e")
-	)
-	(label "LED_GATE_OUT_2"
-		(at 38.1 49.53 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "42c388a1-7dce-4baf-b1a8-80bcb57776cc")
-	)
-	(label "LED_GATE_OUT_1"
-		(at 139.7 96.52 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "73010294-5eb9-480e-8047-c8bd7ef2db50")
-	)
-	(label "LED_GATE_OUT_1"
-		(at 66.04 49.53 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bf20d9a4-060a-4ad6-8767-9c2fdeb2f70e")
-	)
 	(label "LED_CLOCK_IN"
 		(at 139.7 93.98 0)
 		(effects
@@ -1726,46 +1686,6 @@
 			(justify left bottom)
 		)
 		(uuid "5a5a1de8-a2c0-4db9-b38b-81cec4f085eb")
-	)
-	(label "LED_MIDI_OUT"
-		(at 139.7 91.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d15a104b-ea3d-4e1b-b24b-4de5b9a05e42")
-	)
-	(label "LED_MIDI_OUT"
-		(at 121.92 49.53 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c24002a2-e499-4a5b-818d-b9c4e9b96d71")
-	)
-	(label "LED_MIDI_IN"
-		(at 124.46 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "188da331-2033-4496-b441-01774efbc851")
-	)
-	(label "LED_MIDI_IN"
-		(at 149.86 49.53 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ba8b4594-5cbd-4a9a-a0d4-bfe411d5f97e")
 	)
 	(label "LED_AUDIO"
 		(at 124.46 121.92 180)
@@ -1787,26 +1707,6 @@
 		)
 		(uuid "190a8d0a-77b8-43bc-9aa5-07da930c9c6a")
 	)
-	(label "LED_USB_C"
-		(at 205.74 49.53 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7314ec7f-d95f-4330-9a4c-d47936b08598")
-	)
-	(label "LED_USB_C"
-		(at 124.46 124.46 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "10335b3f-b96c-4e32-bb57-eb73dd79a506")
-	)
 	(label "LED_TRANSPOSE_3"
 		(at 233.68 49.53 0)
 		(effects
@@ -1826,6 +1726,106 @@
 			(justify right bottom)
 		)
 		(uuid "713fec00-97b1-4acb-a505-c61a8f3f2829")
+	)
+	(label "LED_MIDI_OUT"
+		(at 139.7 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e9df3bb2-d453-48cd-88be-991f484c91a0")
+	)
+	(label "LED_MIDI_OUT"
+		(at 38.1 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f3c283e2-8c19-48f9-b141-30a81c8b0ba8")
+	)
+	(label "LED_MIDI_IN"
+		(at 139.7 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "723e0c6f-7d92-411c-819d-811d8d601337")
+	)
+	(label "LED_MIDI_IN"
+		(at 66.04 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6679e848-cd94-4801-93e2-6c2cbbc1c581")
+	)
+	(label "LED_GATE_OUT_1"
+		(at 139.7 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6bfc7a07-8b06-47cd-a245-4599a8f75ece")
+	)
+	(label "LED_GATE_OUT_1"
+		(at 121.92 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d1960a17-0767-4daa-9292-c14d4fae9098")
+	)
+	(label "LED_GATE_OUT_2"
+		(at 124.46 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7d46aae4-f05d-4ea2-b8d9-c4da63186aa9")
+	)
+	(label "LED_GATE_OUT_2"
+		(at 149.86 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f0dc77b7-d5c0-48ce-904b-9b34cd93696a")
+	)
+	(label "LED_USB_HOST"
+		(at 124.46 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b136ffef-1703-4a8b-ae55-74844e2dd205")
+	)
+	(label "LED_USB_HOST"
+		(at 205.74 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b629df4e-cca7-4fda-b1d5-b26c8c3c3bd8")
 	)
 	(global_label "+3V3"
 		(shape input)
@@ -2026,10 +2026,10 @@
 		(uuid "d5045268-0213-4764-ace3-adb0e7a4b28d")
 	)
 	
-  (text "Jack, USB HOST and TRANSPOSE_3 LEDs (STEPS.md): one 74HC595 at the end of the step LED chain, same circuit as pushled8.kicad_sch.\nQA-QF = the six jacks, left to right on the front: GATE OUT 2, GATE OUT 1, CLOCK IN, MIDI OUT, MIDI IN, AUDIO. 1 = on, 1k = about 1.4 mA.\nQG = USB HOST (net LED_USB_C, below the front port J14), QH = TRANSPOSE_3 (on the button, SW7). All eight outputs are used.\nSPI_CS2 (GPIO42) shows the LEDs, LED_OE (active low, PWM on GPIO44) dims them with the step LEDs."
+  (text "Jack, USB HOST and TRANSPOSE_3 LEDs (STEPS.md): one 74HC595 at the end of the step LED chain, same circuit as pushled8.kicad_sch.\nQA-QF = the jacks, left to right on the front: MIDI OUT, MIDI IN, CLOCK IN, GATE OUT 1, GATE OUT 2 (both on J11), AUDIO. 1 = on, 1k = about 1.4 mA.\nQG = USB HOST (below J14), QH = TRANSPOSE_3 (on the button, SW7). All eight outputs are used.\nSPI_CS2 (GPIO42) shows the LEDs, LED_OE (active low, PWM on GPIO44) dims them with the step LEDs."
     (at 25.4 35.56 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "bd3577f3-56e5-4441-bc65-66968f1ade55")
+    (uuid "fdebd5db-74de-410e-a3b2-4a80adef9bf7")
   )(symbol
 		(lib_id "Device:R_Pack04")
 		(at 132.08 93.98 90)

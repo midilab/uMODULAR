@@ -1,13 +1,27 @@
 # Eurorack clock in and gate outs (uone brain)
 
-Research and decisions for the brain's three Eurorack-level jacks. The circuit is on the
+Research and decisions for the brain's Eurorack clock input and its two gate outputs. The circuit is on the
 `Gate` sub-sheet (`gate.kicad_sch`):
 
 - **J10 = CLOCK IN**: a gate or clock from a Eurorack module, read on an interrupt pin.
-- **J11 = GATE OUT 1** and **J12 = GATE OUT 2**: 0 / +5 V gates driven by GPIO pins.
+- **J11 = GATE OUT 1/2**: two 0 / +5 V gates driven by GPIO pins, on one **stereo** jack: tip = gate 1, ring = gate 2,
+  sleeve = GND.
 
-All three are 3.5 mm jacks used **mono** (tip = signal, sleeve = GND, ring not connected),
-the same Shou Han PJ-313D as the audio and MIDI jacks.
+Both are the same jack position as audio and MIDI: a Shou Han PJ-313D (desktop) or a Thonkiconn (rack, `JACKS.md`).
+J10 is used mono (ring not connected).
+
+## One stereo jack for both gates (user, 2026-12-24)
+
+Until then each gate had its own jack (J11 and J12). J12 was removed to make room for a second USB-C port on the back edge.
+
+| What you plug into J11 | Gate 1 | Gate 2 |
+|---|---|---|
+| 3.5 mm stereo plug to **two mono plugs** ("breakout" or "insert" cable) | on the tip cable | on the ring cable |
+| Plain mono patch cable | works | shorted to GND by the plug, through R40: about 5 mA, no harm |
+| Headphone splitter (stereo to two stereo) | **wrong cable** | both ends carry the same contacts |
+
+- The circuit and the pins are the same as before: only the jack changed, so no GPIO was freed.
+- **On a rack build, solder a stereo Thonkiconn here.** A mono one gives gate 1 only.
 
 - Researched: 2026-12-21.
 - Prices: JLCPCB catalog snapshot of 2026-12-19 (Konnect JLCPCB database). Re-check stock
@@ -23,7 +37,7 @@ From the **Doepfer A-100 technical details**, the de-facto Eurorack spec:
 | What counts as high / low | **High above about +3 V, low below 1 V.** |
 | What an input must survive | "All A-100 modules will withstand gate/trigger/clock signals up to **+12 V**." |
 | Other signals that can be patched in by mistake | LFO ±2.5 V, envelope 0–8 V, audio ±5 V (10 Vpp); in practice anything between the rails, **−12 V to +12 V**. |
-| Cable | Mono 3.5 mm patch cable. Sleeve = GND. |
+| Cable | Mono 3.5 mm patch cable. Sleeve = GND. J11 needs a stereo-to-two-mono cable to reach gate 2. |
 
 So an input has to read a 3 V gate and survive ±12 V forever, and an output has to give
 more than 3 V and survive being patched into another output, or into ±12 V.
@@ -84,7 +98,7 @@ in → `CLOCK_IN` high (R35 holds Q1 off). So **the clock edge is the falling ed
 (`GPIO_INTR_NEGEDGE`). All ESP32-S3 GPIOs can interrupt; the S3 also has a GPIO glitch
 filter if a long cable ever picks up noise.
 
-## Gate outputs (J11, J12)
+## Gate outputs (J11)
 
 ### How the praised modules do it
 
@@ -104,11 +118,11 @@ the tip (Grids, Marbles), and **nothing on the jack that ±12 V can damage**.
 ```
 GPIO45 ── GATE_1 ──┬── A  U9 SN74LV1T34  Y ── R39 1k ── J11 tip
                    │      VCC = VBUS (C25 100 nF)
-                 R37 100k                     J11 sleeve = GND, ring = not connected
+                 R37 100k                     J11 sleeve = GND
                    │
                   GND
 
-GPIO46 ── GATE_2 ── (same: R38 100k, U10, C26, R40 1k) ── J12 tip
+GPIO46 ── GATE_2 ── (same: R38 100k, U10, C26, R40 1k) ── J11 ring
 ```
 
 | Buffer | Why / why not |
@@ -137,8 +151,8 @@ the encoder (since 2026-12-23 they drive the USB host port, `USB_HOST.md`), so:
 | Jack | Net | GPIO | Why this pin |
 |---|---|---|---|
 | J10 CLOCK IN | `CLOCK_IN` (active low) | **GPIO21** | Clean pin, interrupt capable, RTC GPIO (can also wake the chip from sleep). Not a strapping pin, so the 10 k pull-up is harmless at reset. |
-| J11 GATE OUT 1 | `GATE_1` | **GPIO45** | Strapping pin for VDD_SPI: it must read **0** at reset for the WROOM-1's 3.3 V flash. The gate's 100 k pull-down holds it at 0, which is what Espressif wants there anyway. |
-| J12 GATE OUT 2 | `GATE_2` | **GPIO46** | Strapping pin for boot mode / ROM log: **0** is the default and is needed for download mode. Same 100 k pull-down. |
+| J11 tip, gate 1 | `GATE_1` | **GPIO45** | Strapping pin for VDD_SPI: it must read **0** at reset for the WROOM-1's 3.3 V flash. The gate's 100 k pull-down holds it at 0, which is what Espressif wants there anyway. |
+| J11 ring, gate 2 | `GATE_2` | **GPIO46** | Strapping pin for boot mode / ROM log: **0** is the default and is needed for download mode. Same 100 k pull-down. |
 
 GPIO45 and GPIO46 are full input/output pins on the S3 (ESP-IDF GPIO summary; on the
 ESP32-S2, 46 is input-only, not on the S3). The strapping latches sample them only at
@@ -158,7 +172,7 @@ or use a USB isolator.
 
 | Ref | Part | LCSC | Library | Unit price |
 |---|---|---|---|---|
-| J10–J12 | Shou Han PJ-313D | C668608 | Extended (feeder shared with J6, J8, J9) | $0.101 |
+| J10, J11 | Shou Han PJ-313D | C668608 | Extended (feeder shared with J6, J8, J9) | $0.101 |
 | U9, U10 | TI SN74LV1T34DCKR, SC-70-5 | C78541 | **Extended** | $0.127 (1–49), $0.114 (50+) |
 | Q1 | MMBT3904, SOT-23 | C20526 | Basic | $0.010 |
 | D6 | 1N4148W, SOD-123 | C81598 | Basic | $0.012 |
@@ -167,37 +181,32 @@ or use a USB isolator.
 | R39, R40 | 1 kΩ 0603 | C21190 | Basic | $0.002 |
 | C25, C26 | 100 nF 0603 | C14663 | Basic | $0.004 |
 
-Parts ≈ $0.60 per board. JLCPCB Economic PCBA: ≈ 55 joints × $0.0016 = $0.09 per board.
+Parts ≈ $0.50 per board. JLCPCB Economic PCBA: ≈ 49 joints × $0.0016 = $0.08 per board.
 One new Extended part type (SN74LV1T34) = $3.07 per order.
 
 | Boards | Parts + joints | Feeders | Total | Per board |
 |---|---|---|---|---|
-| 5 | $3.44 | $3.07 | $6.51 | **≈ $1.30** |
-| 10 | $6.87 | $3.07 | $9.94 | **≈ $0.99** |
-| 50 | $34.35 | $3.07 | $37.42 | **≈ $0.75** |
+| 5 | $2.89 | $3.07 | $5.96 | **≈ $1.19** |
+| 10 | $5.77 | $3.07 | $8.84 | **≈ $0.88** |
+| 50 | $28.87 | $3.07 | $31.94 | **≈ $0.64** |
 
 ## Board placement
 
 - **B.Cu (bottom)**, like everything on uone except the front panel (OLED window, the
-  push8 buttons, `BUTTONS.md`, and the step matrix, `STEPS.md`).
-- **Jack order on the top board edge**, from the USB side, matching the front labels:
-  USB-C J5 (x = 178.68), audio J6 (165.68), MIDI IN J8 (153.68), MIDI OUT J9 (141.68),
-  **CLOCK IN J10 (129.68), GATE OUT 1 J11 (117.68), GATE OUT 2 J12 (105.68)**. All at
-  y = 34.5, rotation −90°, 12 mm apart. (The user shifted the row by −2.32 mm in x after the
-  first placement at 181 … 108; the small parts and labels moved with it.) The barrels overhang the edge 2.5 mm, as for J6.
-- **Front labels (F.SilkS):** `CLOCK IN`, `GATE OUT 1`, `GATE OUT 2`, 1.0 mm text centred at
-  y = 53.0, just below the Thonkiconn holes, and a filled triangle (1.6 × 0.9 mm, y = 44.0–44.9)
-  pointing at the edge.
-- **The small parts** (placement of 2026-12-23, dual jacks), beside their jack's Thonkiconn pins, clear of the OLED
-  module's back-side area (y ≥ 52.5):
+  push8 buttons, `BUTTONS.md`, and the step matrix, `STEPS.md`) and the front jacks and USB-C of a rack build.
+- **Positions:** J10 CLOCK IN at x = 129.68 and J11 GATE OUT 1/2 at x = 141.68, between MIDI IN and audio; y = 34.5,
+  rotation −90°. The full connector order is in `README.md`. The barrels overhang the edge 2.5 mm.
+- **Front labels (F.SilkS):** `CLOCK IN` and `GATE OUT 1/2`, 1.0 mm text centred at y = 53.0, just below the Thonkiconn
+  holes, and a filled triangle (1.6 × 0.9 mm, y = 44.0–44.9) pointing at the edge.
+- **LEDs:** D33 above J10; D34 (gate 1) and D35 (gate 2) side by side above J11 (`STEPS.md`).
+- **The small parts** (2026-12-24), beside their jack's Thonkiconn pins, clear of the OLED module's back-side area (y ≥ 52.5):
   - left of J10: R34 → D6 in a row, with R36, Q1 (124.2, 50.6) and R35 below;
-  - left of J11: R37 → U9 → R39 in signal order, C25 at U9's supply pin;
-  - left of J12: R38 → U10 → R40 in signal order, C26 at U10's supply pin.
+  - left of J11: two equal rows in signal order, R37 → U9 → C25 → R39 for gate 1 (y ≈ 48) and R38 → U10 → C26 → R40
+    for gate 2 (y ≈ 51). Each capacitor is right at its buffer's VCC pin.
 - No courtyard overlaps.
 - **Routing (not done yet):** `CLOCK_IN`, `GATE_1` and `GATE_2` run to the module U1
-  (pads 23 / 26 / 16); `VBUS` comes from the USB-C J5.
-- **Eurorack version (later, see `JACKS.md`):** three mono Thonkiconns (PJ398SM), the
-  same as the audio outs.
+  (pads 23 / 26 / 16); `VBUS` comes from the USB power port or the rack.
+- **Eurorack version (`JACKS.md`):** the same positions take a Thonkiconn on the front. J11 needs the stereo one (PJ366ST).
 
 ## References
 

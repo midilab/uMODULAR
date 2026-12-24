@@ -9,21 +9,22 @@ State: given — Source: user, 2026-12-19 (replace plug-in DevKitC-1 with embedd
   user requests 2026-12-21 and 2026-12-23, `BUTTONS.md`); a smooth encoder
   for a jog-style knob, ENC1, on GPIO43 / GPIO3 (user request 2026-12-23, `ENCODERS.md`; the knob comes with the 3D front
   interface); a 4 × 4 step matrix of 16 buttons + 16 red LEDs
-  (`pushled8.kicad_sch` × 2; user request 2026-12-22, `STEPS.md`); eight LEDs on a third 74HC595: the six jacks,
-  the USB host port and the TRANSPOSE_3 button (`led8.kicad_sch`; user requests 2026-12-22 and 2026-12-23); 2.42" OLED (I²C B); stereo I²S audio DAC sub-sheet (`audio.kicad_sch`,
+  (`pushled8.kicad_sch` × 2; user request 2026-12-22, `STEPS.md`); eight LEDs on a third 74HC595: the five jacks
+  (two on the gate jack), the USB host port and the TRANSPOSE_3 button (`led8.kicad_sch`; user requests 2026-12-22 to 2026-12-24); 2.42" OLED (I²C B); stereo I²S audio DAC sub-sheet (`audio.kicad_sch`,
   PCM5100A, Plaits-derived; user request 2026-12-20); MIDI IN / OUT sub-sheet
   (`midi.kicad_sch`); Eurorack clock in + 2 gate outs sub-sheet (`gate.kicad_sch`;
-  user request 2026-12-21).
-- Interfaces: USB-C J5 (USB 2.0 FS device, 5 V sink), front USB-C J14 (USB 2.0 FS host, 5 V source, 0.52 A; user
-  request 2026-12-23, `USB_HOST.md`; one of the two at a time), 2 × JST-PH 5-pin bus connectors,
+  user request 2026-12-21; both gates on one stereo jack since 2026-12-24).
+- Interfaces: USB-C power port (USB 2.0 FS device, 5 V sink) and USB-C host port (USB 2.0 FS host, 5 V source, 0.52 A;
+  user requests 2026-12-23 and 2026-12-24, `USB_HOST.md`; one of the two uses the data pair at a time). Each has two
+  connector places on the same nets, **fit one**: desktop J5 / J15 (back edge), rack J16 / J14 (front); 2 × JST-PH 5-pin bus connectors,
   microSD, OLED 4-pin header, Wi-Fi/BLE via pre-certified module.
 
 ## rails
 - VBUS: 5 V from USB-C through Q2, or from the rack (J13 +12 V → U19 5.18 V → D43, ≈ 4.7 V; user request
   2026-12-23); source limit = host port (500 mA USB 2.0 default, more from
   chargers). State: given — Source: user (one USB-C, native USB).
-- VBUS_HOST: 5 V for J14, from VBUS through U21 (SY6280AAC, limit 6800 / 13 k = 0.52 A), off at boot. On top of the
-  board's own use: J5 needs a charger, not a computer port, when a controller is plugged in.
+- VBUS_HOST: 5 V for the host port (J15 / J14), from VBUS through U21 (SY6280AAC, limit 6800 / 13 k = 0.52 A), off at boot. On top of the
+  board's own use: the power port needs a charger, not a computer port, when a controller is plugged in.
 - ±12 V: rack only (J13), for the audio op-amp U18 and U19. Not present on USB.
 - +3V3: 3.3 V; continuous + peak ≤ ~1 A total (ESP32 ~0.5 A Wi-Fi peaks + OLED +
   bus chain); source AMS1117-3.3 (1 A); feeds F1 (1 A polyfuse) → +3V3_BUS.
@@ -80,13 +81,14 @@ State: decided — Source: architecture choice (pre-certified WROOM module)
 ## assembly
 State: given — Source: user (JLCPCB); front side added by user request 2026-12-21
 - JLCPCB SMT. Back (B.Cu): everything except the front panel. Front (F.Cu): only the
-  buttons SW1–SW8 and SW11–SW26, the LEDs D7–D22, D31–D36, D44 and D45, the USB host port J14 and the encoder
-  ENC1 (through-hole). The shift registers and their small parts
+  buttons SW1–SW8 and SW11–SW26, the LEDs D7–D22, D31–D36, D44 and D45, the encoder
+  ENC1 (through-hole) and, on rack builds only, the vertical USB-C J14 / J16 and the Thonkiconns. The shift registers and their small parts
   moved to the back, below J2 / J3 (user, 2026-12-23).
+- Two build variants from one board (user, 2026-12-23 / 24): desktop = PJ-313D + J5 / J15; rack = Thonkiconns + J16 / J14 + J13.
 - THT headers/connectors hand-soldered or JLCPCB manual assembly.
 - Open (user decision): two populated sides need JLCPCB **Standard** PCBA (+$57.83 per
   order over Economic, fee page 2026-10-22), or Economic for the back and the front parts
-  hand-soldered (188 joints, plus 5 for ENC1; J14 needs paste and hot air). See `BOM.md`.
+  hand-soldered (168 joints, plus 5 for ENC1; on a rack build also J14 / J16, 40 joints, with paste and hot air). See `BOM.md`.
 
 ## test
 State: decided — Source: architecture
@@ -101,7 +103,7 @@ State: decided — Source: architecture
 | MCU + USB + power | Espressif ESP32-S3-DevKitC-1 v1.1 schematic (SCH_ESP32-S3-DevKitC-1_V1.1_20220413) | No CP2102N / UART USB port / auto-program transistors; single USB-C on native USB; AMS1117-3.3 instead of SGM2212-3.3; WS2812B-2020 instead of SK68XX-MINI; USBLC6-2SC6 instead of discrete LESD5D5 | User choice; native USB-Serial/JTAG flashes and resets; Basic/available JLCPCB parts (ESP32S3_EMBED.md) |
 | Audio DAC | Mutable Instruments Plaits v50 schematic (plaits_v50.pdf), p.4 "DAC and outputs" (IC5 PCM5100A) and p.5 (IC3 LD2981) | Two output paths since 2026-12-23: desktop = R25/R26 + 1 nF, 6.2 V zeners and 1 k, no op-amp; Eurorack = Plaits TL072 stage (TL072H, own 2.2 k / 1 nF from the DAC pins) on rack ±12 V. Jacks J9/J10 (two mono outputs) replaced by one dual footprint J6: PJ-313D or stereo Thonkiconn, and the fitted jack selects the path (JACKS.md); analog LDO fed from VBUS (5 V) instead of +12 V; digital DVDD on the board's AMS1117 +3V3 | User asked for "only the dac usable part"; later (2026-12-23) asked for a board that serves desktop or rack, transparent to whoever solders the jack |
 | MIDI IN / OUT | MIDI 1.0 Electrical Specification Update CA-033 (2014), 3.3 V sender and receiver figures; Electro-Smith Daisy Patch Rev4 schematic (MIDI section) | DIN-5 replaced by 3.5 mm TRS Type A (MMA RP-054) jacks J8 (IN) / J9 (OUT), PJ-313D like J6; RA 33 Ω 0.5 W built from 3 × 100 Ω 1206 in parallel (33.3 Ω, 0.75 W); receiver H11L1 (PC900V not stocked at JLCPCB); Daisy's direct UART drive replaced by a 74LVC1G07 open-drain buffer (CA-033's assumed driver) with a 10 kΩ input pull-up; Daisy's Type B jumper pads omitted | User asked for Eurorack-style TRS MIDI with 3.3 V logic, 1 IN + 1 OUT beside the audio jacks; Basic parts for RA; see MIDI.md |
-| Clock in / gate out | Clock in: Mutable Instruments Marbles v70 schematic p.3 "Inputs" (T/X clock inputs: 100 k series, 100 k base pull-down, 1N4148 clamp, MMBT3904, 10 k pull-up to 3.3 V). Gate out: Mutable Instruments Grids v02 schematic (74HC595 at 5 V → 1.0 k → jack) | Clock in: Marbles' normalization-probe resistor (R76 to the jack switch) omitted, the PJ-313D has no switch. Gate out: Grids' 5 V shift register replaced by a 3.3 → 5 V SN74LV1T34 buffer on VBUS per output, with a 100 k pull-down on its input (the GPIOs are the strapping pins 45/46); PJ-313D jacks used mono (ring not connected) instead of Thonkiconns | uone has only 5 V and 3.3 V (no ±12 V for Marbles' op-amp outputs); 3.3 V ESP32 GPIOs; GPIO45/46 must be 0 at reset (ESP32-S3 datasheet v2.2, §3); see GATE.md |
+| Clock in / gate out | Clock in: Mutable Instruments Marbles v70 schematic p.3 "Inputs" (T/X clock inputs: 100 k series, 100 k base pull-down, 1N4148 clamp, MMBT3904, 10 k pull-up to 3.3 V). Gate out: Mutable Instruments Grids v02 schematic (74HC595 at 5 V → 1.0 k → jack) | Clock in: Marbles' normalization-probe resistor (R76 to the jack switch) omitted, the PJ-313D has no switch. Gate out: Grids' 5 V shift register replaced by a 3.3 → 5 V SN74LV1T34 buffer on VBUS per output, with a 100 k pull-down on its input (the GPIOs are the strapping pins 45/46); PJ-313D or Thonkiconn jacks; since 2026-12-24 both gates share one stereo jack J11 (tip = gate 1, ring = gate 2), J12 removed | uone has only 5 V and 3.3 V (no ±12 V for Marbles' op-amp outputs); 3.3 V ESP32 GPIOs; GPIO45/46 must be 0 at reset (ESP32-S3 datasheet v2.2, §3); see GATE.md |
 
 | Front-panel buttons | Local `lib/push8.kicad_sch` (v1 ctrl16 74HC165 key reader: D0–D7 10 k pull-ups, CE to GND, Q7 → 2.2 k → MISO, DS chain-in pull-up) | Switch row rebuilt: 8 × Alps SKHMQLE010 on `Switch:SW_Push_Shielded`, with the frame terminal `SH` tied to GND (ESD path on a front panel); D-lines named `BTN_UP` … `BTN_TRANSPOSE` with local labels instead of long wires; /Q7 no-connect kept. Values unchanged | User request 2026-12-21 (D0–D3 = UP, DOWN, RIGHT, LEFT; D4 / D5 = DEC / INC; D6 / D7 = SHIFT / TRANSPOSE; since 2026-12-23 D4–D7 = TRANSPOSE_1 / _2 / _3, SHIFT); Alps catalog drawing No. 1 (ground terminal); `BUTTONS.md` |
 
@@ -167,24 +169,31 @@ State: decided — Source: architecture
 | Root / esp32s3 sheets, PCB | Encoder ENC1 (Alps EC12E24104A6), R63–R66, C51, C52 added, 2026-12-23 (user request): `ENC_A` / `ENC_B` on GPIO43 / GPIO3 instead of the two PUSH8 inputs planned earlier the same day; SW5 / SW6 parked below the board | run_erc, kicad-cli netlist comparison, update_pcb_from_schematic, flip_component, set_component_placements (live IPC), run_drc, `case/build_rails.py` | ERC: the 2 accepted `LED_CHAIN_3` warnings; only the encoder nets are new; 223 footprints; DRC: the same 28 errors as before, a few more silkscreen warnings from overlapping back references; no part touches a rail |
 | PUSH8 / LED8_JACKS sheets, PCB / case rails | D4–D7 renamed TRANSPOSE_1 / _2 / _3, SHIFT (nets `BTN_TRANSPOSE_1` … `BTN_SHIFT`, `LED_TRANSPOSE_3`; older rows here use the old names); encoder between the D-pad and these buttons; SW5 / SW6 back on the board, 2026-12-23 (user request) | run_erc, find_orphan_items, check_schematic_overlaps, kicad-cli netlist comparison, update_pcb_from_schematic, set_component_placements (live IPC), run_drc (live sync), `case/build_rails.py` | ERC: the 2 accepted `LED_CHAIN` warnings; only the renamed nets differ; 223 footprints, 20 moved; DRC: the 28 earlier errors + 1 more J4 courtyard overlap (ENC1, 0.2 mm; the module itself is 0.5 mm away on the back); no part touches a rail; `uone_rail_left.stl` changed (antenna pocket 1.5 mm lower) |
 | PCB | Step buttons SW11–SW26 turned 90° clockwise, 2026-12-23 (user request) | set_component_placements (live IPC), run_drc (live sync), saved-file comparison, `case/build_rails.py` | Only the rotation of these 16 parts changed; DRC: 25 errors, 4 fewer (matrix row 2 no longer overlaps J4's courtyard), nothing new except silkscreen warnings (LED names over the button outlines); no part touches a rail; rail STLs unchanged |
+| gate / led8 / esp32s3 sheets, PCB, case model | Both gates on stereo jack J11, J12 removed; second connector per USB port (J15 host, J16 power); connectors re-ordered with their circuits; D31–D36 / D44 re-assigned left to right, 2026-12-24 (user request) | run_erc, find_orphan_items, check_schematic_overlaps, kicad-cli netlist comparison, update_pcb_from_schematic, set_component_placements (live IPC), run_drc (live sync), saved-file comparison, `case/build_rails.py` | ERC: the 2 accepted `LED_CHAIN` warnings; only the planned nets differ; 224 footprints, 52 moved, no side or footprint changed; every pad matches the schematic; DRC: the 25 earlier errors + 2 inside J16's own footprint (peg hole to its GND pads, as J14); no part touches a rail; rail STLs unchanged |
 
 ## sheet plans
 | Sheet | Page size | Block | Members | Nets in | Nets out | Power | Flow position |
 |---|---|---|---|---|---|---|---|
-| esp32s3.kicad_sch | A3 | MCU | WROOM-1, 2 × USB-C, 2 × USBLC6-2SC6, FSUSB42MUX, SY6280AAC, AMS1117, buttons, LEDs, passives | — | SD_*, SPI_MISO_MCU, VBUS (hier.); I2C_*, SPI_CS/CLOCK/MOSI, DAC_BCK/LRCK/DIN (global) | +3V3, GND (global) | USB → LDO → module left-to-right |
+| esp32s3.kicad_sch | A3 | MCU | WROOM-1, 4 × USB-C (two per port, fit one), 2 × USBLC6-2SC6, FSUSB42MUX, SY6280AAC, AMS1117, buttons, LEDs, passives | — | SD_*, SPI_MISO_MCU, VBUS (hier.); I2C_*, SPI_CS/CLOCK/MOSI, DAC_BCK/LRCK/DIN (global) | +3V3, GND (global) | USB → LDO → module left-to-right |
 | audio.kicad_sch | A4 | Audio DAC | PCM5100A, LD2981, FB1, 12 caps, 2 R | VBUS (hier.); DAC_BCK/LRCK/DIN (global) | AUDIO_OUT_L/R (hier.) | +3V3, GND (global); +3V3_A (local) | VBUS → LDO top-left; DAC centre; RC → outputs right |
 | eurorack.kicad_sch | A4 | Rack power + audio stage | J13, 3 × B5819W, TPS54202, TL072H, ferrite, 10 µH, 14 C, 10 R | DAC_OUTL/R (hier.) | VBUS, RACK_OUT_L/R (hier.); RACK_5V (global) | ±12 V (local), GND (global) | Power top, op-amp rows below, left to right |
 | midi.kicad_sch | A4 | MIDI IN / OUT | J8, J9 (PJ-313D), H11L1, 74LVC1G07, 1N4148W, 7 R, 3 C | MIDI_TX (global) | MIDI_RX (global) | +3V3, GND (global) | IN top: jack → R → opto → MIDI_RX right; OUT bottom: MIDI_TX left → buffer → R → jack right |
 | push8.kicad_sch | A4 | Front-panel buttons | 74HC165, 8 × SKHMQLE010, 2 × 4 × 10 k arrays, 10 k, 2.2 k, 100 nF | SPI_CS, SPI_CLOCK; sheet pin `SPI_MISO_OUT` = DS chain in (root net `SPI_MISO`, R7 pull-up) (hier.) | sheet pin `SPI_MISO` = Q7 via R5 (root net `SPI_MISO_MCU`, GPIO7) (hier.) | VCC = +3V3, GND (hier.) | Switch row top; 74HC165 left, pull-up arrays right |
-| gate.kicad_sch | A4 | Clock in / gate out | J10–J12 (PJ-313D), MMBT3904, 1N4148W, 2 × SN74LV1T34, 7 R, 2 C | VBUS (hier.); GATE_1, GATE_2 (global) | CLOCK_IN (global) | +3V3, GND (global) | CLOCK IN top: jack left → R → NPN → CLOCK_IN right; GATE OUT 1 / 2 below: GATE_x left → buffer → R → jack right |
+| gate.kicad_sch | A4 | Clock in / gate out | J10, J11 (PJ-313D or Thonkiconn), MMBT3904, 1N4148W, 2 × SN74LV1T34, 7 R, 2 C | VBUS (hier.); GATE_1, GATE_2 (global) | CLOCK_IN (global) | +3V3, GND (global) | CLOCK IN top: jack left → R → NPN → CLOCK_IN right; GATE OUT 1 / 2 below: GATE_x left → buffer → R → J11 tip / ring right |
 | pushled8.kicad_sch (× 2) | A4 | Step row | 74HC165D, 74HC595D, 8 × SKHMQLE010, 8 × KT-0603R, 4 arrays, 10 k, 2 × 100 nF | BTN_CHAIN_IN, LED_CHAIN_IN (hier.); SPI_CLOCK, SPI_CS, SPI_CS2, LED_OE (global) | BTN_CHAIN_OUT, LED_CHAIN_OUT (hier.) | +3V3, GND (global) | Switches and LEDs top; 74HC165 left, 74HC595 right |
 | led8.kicad_sch | A4 | Jack, USB HOST and TRANSPOSE_3 LEDs | 74HC595D, 8 × KT-0603R, 2 × 4 × 1 k arrays, 100 nF | LED_CHAIN_IN (hier.); SPI_CLOCK, SPI_CS2, LED_OE (global) | LED_CHAIN_OUT (hier.) | +3V3, GND (global) | LEDs top; 74HC595 left, arrays right |
 
 ## board decisions
 
 ## placement checkpoint
-State: **reopened 2026-12-23** by the USB host port, the encoder and the turned step buttons; waiting for the user's review. The layout before it was accepted
+State: **reopened 2026-12-24** by the new connector order and the second USB-C places (before that by the USB host port, the encoder and the turned step buttons); waiting for the user's review. The layout before it was accepted
 the same day (after review in KiCad and Blender).
+- **New connector order, 2026-12-24 (user request):** left to right MIDI OUT, MIDI IN, CLOCK IN, GATE OUT 1/2, AUDIO, USB HOST, USB
+  POWER, each with its own small parts. J5, J10, U4 and Q2 did not move. The host port has its horizontal connector J15 beside J5 and its
+  vertical one J14 below it; the power port got the vertical J16 below J5. D44 moved below the host port. Positions: `README.md`.
+  - Estimated signal length (without GND and `+3V3`): 5004 → 4916 mm. MIDI IN is about 44 mm shorter and the USB pair to U1 about
+    13 mm; audio is a few mm longer.
+  - U21 is turned 90° so that it clears the peg holes of J14 and J16 (0.88 mm from its pads).
 - **Step buttons turned, 2026-12-23 (user request):** SW11–SW26 turned 90° clockwise about their own centres (90° → 0°).
   Lands now left and right; the LEDs did not move. SW1–SW8 were not turned.
 - **Encoder and left column, 2026-12-23 (user request):** ENC1 on the front with its shaft at (113.6, 100.75), centred under the

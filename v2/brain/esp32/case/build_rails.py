@@ -222,7 +222,7 @@ def main():
     ref_c = bpy.data.collections.new("uone board (not printed)")
     sc.collection.children.link(print_c)
     sc.collection.children.link(ref_c)
-    rack_c = bpy.data.collections.new("Eurorack jacks (rack build)")
+    rack_c = bpy.data.collections.new("Eurorack connectors (rack build)")
     sc.collection.children.link(rack_c)
 
     m_rail = material("rail PLA", (0.95, 0.45, 0.10, 1))

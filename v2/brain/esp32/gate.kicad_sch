@@ -1187,14 +1187,6 @@
 		(uuid "0fa85455-4e86-44c3-86ba-7e41c87c6a6e")
 	)
 	(no_connect
-		(at 111.76 99.06)
-		(uuid "ebce0f3d-cf40-4283-9124-1ebb0819c26d")
-	)
-	(no_connect
-		(at 111.76 149.86)
-		(uuid "769b1524-6589-4104-9566-857da3e1ad34")
-	)
-	(no_connect
 		(at 71.12 111.76)
 		(uuid "5fc9bc0a-6ecd-4e9b-b41f-01ff597ae899")
 	)
@@ -1351,13 +1343,6 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 152.4)
-			(xy 111.76 152.4)
-		)
-		(uuid "f946f5e5-b276-42c5-8a1c-2f3e39d43ecf")
-	)
-	(wire
-		(pts
 			(xy 68.58 142.24)
 			(xy 68.58 137.16)
 		)
@@ -1456,13 +1441,6 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 147.32)
-			(xy 109.22 147.32)
-		)
-		(uuid "be43548f-b6f1-49db-8e72-8c62420d6782")
-	)
-	(wire
-		(pts
 			(xy 86.36 34.29)
 			(xy 86.36 31.75)
 		)
@@ -1481,6 +1459,57 @@
 			(xy 88.9 137.16)
 		)
 		(uuid "bf882367-b1d2-4537-8f3b-0aadf196e596")
+	)
+	(wire
+		(pts
+			(xy 97.79 152.4)
+			(xy 109.22 152.4)
+		)
+		(uuid "66192da1-dfbc-474e-baf2-cb5714e4310e")
+	)
+	(wire
+		(pts
+			(xy 109.22 152.4)
+			(xy 109.22 99.06)
+		)
+		(uuid "b1c200d5-e9fc-4f56-b18c-2686b1f483e9")
+	)
+	(wire
+		(pts
+			(xy 109.22 99.06)
+			(xy 111.76 99.06)
+		)
+		(uuid "83454735-53a0-4148-90f7-6c2fa327872d")
+	)
+	(text "CLOCK IN (Marbles v70 circuit): inverted, jack high = CLOCK_IN low. Interrupt on the falling edge. Safe for -12..+12 V, threshold about 1.6 V."
+		(at 25.4 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d1c355df-5995-4c54-adc6-28fc12eea51e")
+	)
+	(label "GATE_OUT_1"
+		(at 97.79 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "228fda37-a56d-44a6-90e2-6774c7b0c649")
+	)
+	(label "GATE_OUT_2"
+		(at 97.79 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "14cf46c3-d28e-4879-91d3-56de4eabf3a6")
 	)
 	(global_label "CLOCK_IN"
 		(shape output)
@@ -1636,17 +1665,6 @@
 		)
 		(uuid "cecf99c6-5221-4ef3-891c-d889995de958")
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 109.22 147.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "9dfefd21-1df0-41b9-9551-24ef177d1b34")
-	)
 	(global_label "+3V3"
 		(shape passive)
 		(at 86.36 31.75 0)
@@ -1681,15 +1699,10 @@
 		(uuid "6399deab-c7e4-49b7-85c9-e01794410416")
 	)
 	
-  (text "CLOCK IN (Marbles v70 circuit): inverted, jack high = CLOCK_IN low. Interrupt on the falling edge. Safe for -12..+12 V, threshold about 1.6 V."
-    (at 25.4 25.4 0)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "d1c355df-5995-4c54-adc6-28fc12eea51e")
-  )
-  (text "GATE OUT 1 / 2 (Grids v02 level): 0 / +5 V (VBUS), 1k series. GPIO45/46 are strapping pins: the 100k pull-downs keep them 0 at reset and the gates low while booting."
+  (text "GATE OUT 1 / 2 (Grids v02 level): 0 / +5 V (VBUS), 1k series. GPIO45/46 are strapping pins: the 100k pull-downs keep them 0 at reset and the gates low while booting.\nOne stereo jack: tip = gate 1, ring = gate 2 (stereo to 2 x mono splitter cable). A mono plug gives gate 1 and shorts gate 2 to GND through R40 (5 mA, safe)."
     (at 25.4 78.74 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "13a96681-2b82-4dbf-84e7-a908cf50cdbe")
+    (uuid "2f443425-27e9-4c00-9f94-fc6a288c02c7")
   )(symbol
 		(lib_id "Connector_Audio:AudioJack3")
 		(at 30.48 50.8 0)
@@ -2969,103 +2982,6 @@
 			(project "uone"
 				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/d2bbcca6-5a50-4cbe-bcd1-ac220e9cecf9"
 					(reference "R40")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Audio:AudioJack3")
-		(at 116.84 149.86 0)
-		(mirror y)
-		(unit 1)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e7c6cf5c-04e6-4a57-bb39-1c7737c0f152")
-		(property "Reference" "J12"
-			(at 116.84 140.97 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PJ-313D"
-			(at 116.84 143.51 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "uMODULAR:Jack_3.5mm_Dual_PJ-313D_Thonkiconn"
-			(at 116.84 149.86 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://jlcpcb.com/partdetail/C668608"
-			(at 116.84 149.86 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Audio Jack, 3 Poles (Stereo / TRS)"
-			(at 116.84 149.86 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Channel" "GATE OUT 2, mono (tip = gate, sleeve = GND, ring not connected)"
-			(at 116.84 149.86 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C668608"
-			(at 116.84 149.86 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "PJ-313D"
-			(at 116.84 149.86 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Shenzhen Shou Han"
-			(at 116.84 149.86 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/d2bbcca6-5a50-4cbe-bcd1-ac220e9cecf9"
-					(reference "J12")
 					(unit 1)
 				)
 			)

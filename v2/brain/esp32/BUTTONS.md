@@ -229,7 +229,7 @@ stencil $16.42), so **+$57.83 per order** (JLCPCB fee page, 2026-10-22). The opt
 
 - **Or keep Economic** and hand-solder the front. Since the shift registers moved to the back (2026-12-23), that
   is only the switches and LEDs: 40 joints for these eight buttons, 112 for the step matrix and 16 for the
-  jack, USB HOST and TRANSPOSE_3 LEDs, 168 in all, plus 20 for the USB host port J14. Costs of both ways for the whole board: `BOM.md`.
+  jack, USB HOST and TRANSPOSE_3 LEDs, 168 in all, plus 40 for the two front USB-C connectors on a rack build. Costs of both ways for the whole board: `BOM.md`.
 
 ## Smaller buttons (research, 2026-12-21)
 
@@ -305,8 +305,8 @@ The gain is free board area between buttons for routing and labels, and a tighte
   (≈ x 126.75–185.25, y 54.2–89.55); it waits for approval.
 - **Stray "REF**" texts.** Footprints made by Konnect's `create_footprint` carry a legacy
   `fp_text reference "REF**"`, which KiCad 10 loads as a literal "REF**" silk text. It sits
-  next to each switch (SW1–SW8, SW11–SW26) on the front silk, and on the back silk of the six PJ-313D jacks
-  (J6, J8–J12). Konnect has no tool to edit footprint text. Fix it in KiCad:
+  next to each switch (SW1–SW8, SW11–SW26) on the front silk, and on the back silk of the five PJ-313D jacks
+  (J6, J8–J11). Konnect has no tool to edit footprint text. Fix it in KiCad:
   1. In the Footprint Editor, delete the "REF**" text from the footprint.
   2. On the board, delete the 30 "REF**" texts, or run Update Footprints from Library with
      "remove text items not in library" ticked.

@@ -88,18 +88,18 @@ the left **back** strip at the rail openings (local y −16…4 and 12…40). Th
 the OLED module on both faces (local y −32.5…17.5): J4's courtyard covers the module on both
 sides. The left front strip is full. Place nothing else in the gaps.
 
-**Fit check** (2026-12-23, all 223 footprints of the current board except J13, 7 mm rails; runs on every build):
+**Fit check** (2026-12-24, all 224 footprints of the current board except J13 and the front USB-C connectors, 7 mm rails; runs on every build):
 
 | Rail | Parts touching it | Closest parts |
 |---|---|---|
-| `uone_rail_left` | none | J1 socket 1.54 mm, C43 / R55 / R56 1.74 mm, U1 1.86 mm, R38 2.06 mm, inserted microSD card 2.54 mm |
-| `uone_rail_right` | none | J4 OLED module 1.31 mm, C50 1.34 mm, U6 1.69 mm, U20 1.73 mm, D42 1.74 mm, C48 1.87 mm |
+| `uone_rail_left` | none | J1 socket 1.54 mm, R29 1.61 mm, C43 / R55 / R56 1.74 mm, U1 1.86 mm, inserted microSD card 2.54 mm |
+| `uone_rail_right` | none | J4 OLED module 1.31 mm, U6 1.69 mm, D42 1.74 mm, FB1 / FB2 1.94 mm, C20 1.99 mm |
 
 - The board itself touches the rails only at the slot floor and the crush ribs, as planned.
 - Lowest parts above the desk: J2 / J3 2.4 mm, OLED header pins 2.5 mm (assumed length: trim
   the real ones), jacks 2.9 mm. Keep loose metal off the desk under the board.
-- **Highest part on the front:** the encoder shaft, 20 mm above the board (`ENCODERS.md`; no knob in the model yet), then the USB host port J14,
-  10.5 mm.
+- **Highest part on the front:** the encoder shaft, 20 mm above the board (`ENCODERS.md`; no knob in the model yet). On a rack
+  build the front USB-C connectors J14 and J16 stand 10.5 mm high.
 - **J13 (rack power header) is left out:** it is soldered on rack builds only. At about 9 mm it is taller than
   the 8 mm under the board, so don't fit it on a board that goes in these rails.
 - Mesh check: all four rails are closed meshes with 0 non-manifold edges.
@@ -136,8 +136,8 @@ free of copper (`README.md`, routing notes).
 | File | What it is |
 |---|---|
 | `build_rails.py` | The parametric build; all sizes at the top |
-| `uone_board.py` | Loads the current board with all its 3D models from `../uone.kicad_pcb` (read only, through `kicad-cli`), leaves out the rack power header (`NOT_FITTED`: J13), puts the Eurorack jacks in their own collection, adds an inserted microSD card and runs the fit check |
-| `uone_case.blend` | Scene: the four rails (collection `print`), the complete uone board, one object per part (`uone board (not printed)`), the six front jacks (`Eurorack jacks (rack build)`: hide it to see the desktop build), desk, camera and lights (`preview`) |
+| `uone_board.py` | Loads the current board with all its 3D models from `../uone.kicad_pcb` (read only, through `kicad-cli`), leaves out the rack power header (`NOT_FITTED`: J13), puts the Eurorack jacks and the vertical USB-C connectors (`RACK_USB`: J14, J16) in their own collection, adds an inserted microSD card and runs the fit check |
+| `uone_case.blend` | Scene: the four rails (collection `print`), the complete uone board, one object per part (`uone board (not printed)`), the five front jacks and two front USB-C connectors (`Eurorack connectors (rack build)`: hide it to see the desktop build), desk, camera and lights (`preview`) |
 | `uone_rail_left.stl` | uone left rail: antenna pocket and SD opening |
 | `uone_rail_right.stl` | uone right rail: bottom lip relieved at the OLED |
 | `rail_right.stl` | Right rail, generic (other v2 boards; hidden in the scene) |
@@ -159,7 +159,7 @@ Run inside an open Blender (Text Editor or the Blender MCP), the script builds a
 
 ## Open items
 
-- **`REF**` texts:** SW1–SW8 and SW11–SW26 (front) and J6, J8–J12 (back) each carry a stray `REF**` on the
+- **`REF**` texts:** SW1–SW8 and SW11–SW26 (front) and J6, J8–J11 (back) each carry a stray `REF**` on the
   silkscreen, left by the placement tool. Delete them in KiCad before ordering boards.
 - **KO1 Reference text:** KiCad gave the placed footprint a visible `KO1` on F.SilkS at
   the board centre. Today it falls inside the OLED window cut, so it would not print. Hide
