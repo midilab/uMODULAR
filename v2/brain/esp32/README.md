@@ -110,7 +110,7 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 | R5 | Resistor | 2.2 kΩ, 0603 | same | Back side. In series with U2's Q7, on the button data line. |
 | SW11–SW26 | Alps **SKHMQLE010** (C139767), ×16 | as SW1–SW8 | `uMODULAR:SW_Alps_SKHM_6.2x6.5mm` | Front side. Step buttons 1–16, left to right, top to bottom. See `STEPS.md`. |
 | D7–D22 | **KT-0603R** red LED (C2286), ×16 | 0603, ≈ 1.4 mA | `LED_SMD:LED_0603_1608Metric` | Front side. Step LEDs, one under each step button. |
-| D31–D36, D44, D45 | **KT-0603R** red LED (C2286), ×8 | as D7–D22 | same | Front side. Jack LEDs above the 3.5 mm jacks, at the board edge: one each, two on the gate jack; D44 below the USB host port, D45 on the TRANSPOSE_3 button (SW7). See `STEPS.md`. |
+| D31–D36, D44, D45 | **KT-0603R** red LED (C2286), ×8 | as D7–D22 | same | Front side. Jack LEDs above the 3.5 mm jacks, at the board edge: one each, two on the gate jack. D44 is the USB host LED, beside the audio LED above J6; D45 is on the TRANSPOSE_3 button (SW7). See `STEPS.md`. |
 | U11, U13 | Nexperia **74HC165D,653** (C5613) | as U2 | `Package_SO:SOIC-16_3.9x9.9mm_P1.27mm` | Back side. Step buttons 1–8 (U11) and 9–16 (U13), chained into U2. |
 | U12, U14 | Nexperia **74HC595D,118** (C5947) | 8-bit SIPO shift register, SO-16 | same | Back side. Step LEDs 1–8 (U12) and 9–16 (U14). |
 | U17 | Nexperia **74HC595D,118** (C5947) | as U12 | same | Back side. Jack, USB HOST and TRANSPOSE_3 LEDs, last in the LED chain. |
@@ -130,7 +130,7 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 | `CLOCK IN` | J10 | 129.68 | D33 |
 | `GATE OUT 1/2` | J11 | 141.68 | D34 (gate 1), D35 (gate 2) |
 | `AUDIO L/R` | J6 | 153.68 | D36 |
-| `USB HOST` | J15 on the back edge or J14 on the front | 166.07 | D44 |
+| `USB HOST` | J15 on the back edge or J14 on the front | 166.07 | D44, beside D36 above the audio jack |
 | `USB POWER` | J5 on the back edge or J16 on the front | 178.68 | – |
 
 - **From behind, a desktop user sees the reverse order:** `USB POWER` is at the far left, `USB HOST` next to it.

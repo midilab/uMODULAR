@@ -190,7 +190,8 @@ State: **reopened 2026-12-24** by the new connector order and the second USB-C p
 the same day (after review in KiCad and Blender).
 - **New connector order, 2026-12-24 (user request):** left to right MIDI OUT, MIDI IN, CLOCK IN, GATE OUT 1/2, AUDIO, USB HOST, USB
   POWER, each with its own small parts. J5, J10, U4 and Q2 did not move. The host port has its horizontal connector J15 beside J5 and its
-  vertical one J14 below it; the power port got the vertical J16 below J5. D44 moved below the host port. Positions: `README.md`.
+  vertical one J14 below it; the power port got the vertical J16 below J5. D44 (USB host LED) sits beside D36 (audio LED) above J6, like the
+  two gate LEDs above J11 (user, same day; it was below the host port at first). Positions: `README.md`.
   - Estimated signal length (without GND and `+3V3`): 5004 → 4916 mm. MIDI IN is about 44 mm shorter and the USB pair to U1 about
     13 mm; audio is a few mm longer.
   - U21 is turned 90° so that it clears the peg holes of J14 and J16 (0.88 mm from its pads).

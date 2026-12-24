@@ -471,11 +471,11 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "12cb938d-d025-4193-9a7a-f41a506232d6")
-		(at 166.07 51)
+		(at 155.46 35.5 180)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D44"
-			(at 0 -1.43 0)
+			(at 0 -1.43 180)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "46c644a6-e4bc-47a2-96f5-ab184ae5c20d")
@@ -487,7 +487,7 @@
 			)
 		)
 		(property "Value" "RED"
-			(at 0 1.43 0)
+			(at 0 1.43 180)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(hide yes)
@@ -500,7 +500,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e089421e-f95b-424a-a4bd-124cc27d7624")
@@ -511,7 +511,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "989ce557-ce55-4c6b-9469-d1c3f4a1afd3")
@@ -525,14 +525,14 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -1.485 -0.735)
-			(end -1.485 0.735)
+			(start 0.8 -0.735)
+			(end -1.485 -0.735)
 			(stroke
 				(width 0.12)
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "75dd4d6b-6f7d-4ea6-858c-f2eb36e13c9a")
+			(uuid "673f1ac7-5471-474a-9814-a8d961e24bf3")
 		)
 		(fp_line
 			(start -1.485 0.735)
@@ -545,14 +545,14 @@
 			(uuid "5f422269-46e5-4ffe-bf2a-d7e3bb0ed70b")
 		)
 		(fp_line
-			(start 0.8 -0.735)
-			(end -1.485 -0.735)
+			(start -1.485 -0.735)
+			(end -1.485 0.735)
 			(stroke
 				(width 0.12)
 				(type default)
 			)
 			(layer "F.SilkS")
-			(uuid "673f1ac7-5471-474a-9814-a8d961e24bf3")
+			(uuid "75dd4d6b-6f7d-4ea6-858c-f2eb36e13c9a")
 		)
 		(fp_rect
 			(start -1.48 -0.73)
@@ -566,34 +566,14 @@
 			(uuid "12244cd8-cdd8-441f-a244-8e1886223c0d")
 		)
 		(fp_line
-			(start -0.8 -0.1)
-			(end -0.8 0.4)
+			(start 0.8 0.4)
+			(end 0.8 -0.4)
 			(stroke
 				(width 0.1)
 				(type default)
 			)
 			(layer "F.Fab")
-			(uuid "842505b1-2182-404f-b556-68f028ede0ce")
-		)
-		(fp_line
-			(start -0.8 0.4)
-			(end 0.8 0.4)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.Fab")
-			(uuid "f2d2e6b8-67ef-4df5-8119-eae048b13640")
-		)
-		(fp_line
-			(start -0.5 -0.4)
-			(end -0.8 -0.1)
-			(stroke
-				(width 0.1)
-				(type default)
-			)
-			(layer "F.Fab")
-			(uuid "00eeca13-cc18-406c-bfcd-ffbb1caf68af")
+			(uuid "65dff827-463f-4a72-be47-38b62f736fac")
 		)
 		(fp_line
 			(start 0.8 -0.4)
@@ -606,17 +586,37 @@
 			(uuid "d1b45167-3c1f-4c8c-87f5-9f151061e5db")
 		)
 		(fp_line
-			(start 0.8 0.4)
-			(end 0.8 -0.4)
+			(start -0.5 -0.4)
+			(end -0.8 -0.1)
 			(stroke
 				(width 0.1)
 				(type default)
 			)
 			(layer "F.Fab")
-			(uuid "65dff827-463f-4a72-be47-38b62f736fac")
+			(uuid "00eeca13-cc18-406c-bfcd-ffbb1caf68af")
+		)
+		(fp_line
+			(start -0.8 0.4)
+			(end 0.8 0.4)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.Fab")
+			(uuid "f2d2e6b8-67ef-4df5-8119-eae048b13640")
+		)
+		(fp_line
+			(start -0.8 -0.1)
+			(end -0.8 0.4)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(layer "F.Fab")
+			(uuid "842505b1-2182-404f-b556-68f028ede0ce")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(uuid "a3f8e6c1-98ee-40e8-b385-f607c59a4075")
@@ -628,7 +628,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.7875 0)
+			(at -0.7875 0 180)
 			(size 0.875 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -636,7 +636,7 @@
 			(uuid "dab31664-fbf0-4037-beb1-6fd4b3cf4f77")
 		)
 		(pad "2" smd roundrect
-			(at 0.7875 0)
+			(at 0.7875 0 180)
 			(size 0.875 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -10015,7 +10015,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "ca784d1e-85a2-47bc-812f-668d50e89d8d")
-		(at 153.68 35.5 180)
+		(at 151.9 35.5 180)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "LED")
 		(property "Reference" "D36"

@@ -80,7 +80,8 @@ Both places of a port share its ESD chip and CC resistors, so nothing else chang
 - **Horizontal connectors** J15 and J5 are on the back at the top edge (y = 37.9). They are 12.61 mm apart; a USB-C plug may be up to
   12.35 mm wide, so two plugs fit side by side with little room to spare. Check it with your own cables.
 - **Vertical connectors** J14 and J16 are on the front, right below them (y = 46.5).
-- **LED and labels:** D44 below the host port at (166.07, 51.0); `USB HOST` and `USB POWER` at y = 38.8.
+- **LED:** D44 is at the board edge above the audio jack, at (155.46, 35.5), to the right of the audio LED D36 (user, 2026-12-24).
+- **Labels:** `USB HOST` and `USB POWER` at y = 38.8.
 - **Small parts:** on the back, between the ports. Each port's ESD chip sits between its two connectors (U22 host, U4 power), and U20 in
   the middle. U21 (turned 90°) stands between the peg holes of J14 and J16, 0.88 mm from both. The back is clear of the display
   module, which starts at y = 53.

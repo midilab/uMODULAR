@@ -157,16 +157,18 @@ red LED for each 3.5 mm jack signal (two on the gate jack), one for the USB host
 | 2 | QC | D33 | CLOCK IN | (129.68, 35.5) |
 | 3 | QD | D34 | GATE OUT 1 | (139.9, 35.5) |
 | 4 | QE | D35 | GATE OUT 2 | (143.46, 35.5) |
-| 5 | QF | D36 | AUDIO | (153.68, 35.5) |
-| 6 | QG | D44 | USB HOST | (166.07, 51.0) |
+| 5 | QF | D36 | AUDIO | (151.9, 35.5) |
+| 6 | QG | D44 | USB HOST | (155.46, 35.5) |
 | 7 | QH | D45 | TRANSPOSE_3 (SW7) | (121.6, 121.7) |
 
 - **Bits 0 to 6 follow the connectors from left to right.** They changed on 2026-12-24 with the new connector order.
 - **D44 and D45** were added on 2026-12-23 (user request). U17 has no free output left.
-  D44 was the USB-C LED at first; it now marks the USB host port and moves with it (`USB_HOST.md`); D45 is 4.45 mm below SW7, like the step LEDs.
-- **The jack LEDs** are at y = 35.5, above each jack at the board edge; the two gate LEDs share J11, 3.6 mm apart (moved 2026-12-23): the Thonkiconn's
+  D44 was the USB-C LED at first; it now marks the USB host port (`USB_HOST.md`); D45 is 4.45 mm below SW7, like the step LEDs.
+- **The jack LEDs** are at y = 35.5, above each jack at the board edge (since 2026-12-23): the Thonkiconn's
   body covers the old place at y = 45.0. The LEDs on U17 are turned
-  180° (cathode on the right, unlike the step LEDs), except D44 and D45.
+  180° (cathode on the right, unlike the step LEDs), except D45.
+- **Two pairs, each 3.56 mm apart:** the two gate LEDs above J11, and above J6 the audio LED (left) with the USB host LED
+  (right) (user, 2026-12-24).
 - **The chip**, U17, is on the back with the other shift registers; RN15 / RN16 and C33 are beside it (positions above).
 - **They show what the firmware sends:** the LEDs are not wired to the jack signals, the USB
   power or the TRANSPOSE_3 button.

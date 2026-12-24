@@ -2026,10 +2026,11 @@
 		(uuid "d5045268-0213-4764-ace3-adb0e7a4b28d")
 	)
 	
-  (text "Jack, USB HOST and TRANSPOSE_3 LEDs (STEPS.md): one 74HC595 at the end of the step LED chain, same circuit as pushled8.kicad_sch.\nQA-QF = the jacks, left to right on the front: MIDI OUT, MIDI IN, CLOCK IN, GATE OUT 1, GATE OUT 2 (both on J11), AUDIO. 1 = on, 1k = about 1.4 mA.\nQG = USB HOST (below J14), QH = TRANSPOSE_3 (on the button, SW7). All eight outputs are used.\nSPI_CS2 (GPIO42) shows the LEDs, LED_OE (active low, PWM on GPIO44) dims them with the step LEDs."
+  
+  (text "Jack, USB HOST and TRANSPOSE_3 LEDs (STEPS.md): one 74HC595 at the end of the step LED chain, same circuit as pushled8.kicad_sch.\nQA-QF = the jacks, left to right on the front: MIDI OUT, MIDI IN, CLOCK IN, GATE OUT 1, GATE OUT 2 (both on J11), AUDIO. 1 = on, 1k = about 1.4 mA.\nQG = USB HOST (beside the AUDIO LED, above J6), QH = TRANSPOSE_3 (on the button, SW7). All eight outputs are used.\nSPI_CS2 (GPIO42) shows the LEDs, LED_OE (active low, PWM on GPIO44) dims them with the step LEDs."
     (at 25.4 35.56 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "fdebd5db-74de-410e-a3b2-4a80adef9bf7")
+    (uuid "a48d16d9-3795-433b-951a-10941db07f72")
   )(symbol
 		(lib_id "Device:R_Pack04")
 		(at 132.08 93.98 90)
