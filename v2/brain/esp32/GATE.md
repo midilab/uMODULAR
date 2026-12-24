@@ -165,8 +165,9 @@ them: an input from outside could hold them high at reset and stop the board boo
 
 The jack sleeves join uone's GND (USB ground) to the Eurorack case ground. Gates and
 clocks don't mind, but if the computer and the case ground differ, the stereo audio out J6
-may hum. If it does: power uone from a USB charger or a battery instead of the computer,
-or use a USB isolator.
+may hum. The same happens through the bus cable of a rack-powered module. What to do is in
+`../../ARCHITECTURE.md`, *Power and ground*: power uone from the rack, or from a charger or a
+battery, or use a USB isolator.
 
 ## Parts and cost
 

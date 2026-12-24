@@ -688,7 +688,6 @@
 			)
 			(embedded_fonts no)
 		)
-		
 		(symbol "Device:R_US"
 			(pin_numbers
 				(hide yes)
@@ -2821,6 +2820,31 @@
 		)
 		(uuid "07ccfe55-69f8-416f-951c-8c615f4a2bf6")
 	)
+	(wire
+		(pts
+			(xy 224.79 203.2)
+			(xy 219.71 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e515b6a-422f-4784-8459-bdc08274934b")
+	)
+	(wire
+		(pts
+			(xy 280.67 156.21)
+			(xy 280.67 153.67)
+		)
+		(uuid "5e018a04-a311-4403-aab5-846eb7fca340")
+	)
+	(wire
+		(pts
+			(xy 280.67 163.83)
+			(xy 280.67 166.37)
+		)
+		(uuid "759a4c66-719f-4344-bcd4-10f9b4098414")
+	)
 	(text "TRACK_STRIP / 24 buttons + 24 LEDs"
 		(at 20.32 268 0)
 		(effects
@@ -2840,16 +2864,6 @@
 			(justify left bottom)
 		)
 		(uuid "b327468a-ddd5-4565-b6b4-3d901f773804")
-	)
-	(text "Module bus: J2/J3 5-pin JST-PH, wired 1:1. Pin order: 1 GND, 2 +3V3_BUS, 3 I2C_IRQ, 4 I2C_SDA, 5 I2C_SCL.\nIRQ sits next to the power pair, two pins away from the 800 kHz clock.\nProtection: D25 clamps ESD on the three bus lines, F1 isolates this module from a bus short, R62-R64 (100R) limit fault current into U10. The +3V3_BUS rail passes through J2-J3 undropped.\nThe chain tail ports SPI_MOSI_OUT / SPI_MISO_IN are intentionally left open."
-		(at 130 240 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "b467edda-1f19-4b58-a883-2c63eb856c4f")
 	)
 	(label "MOSI_MID"
 		(at 114.3 40.64 0)
@@ -3209,17 +3223,6 @@
 			(justify right)
 		)
 		(uuid "d066a72a-1f17-4b6a-a974-616b1edcafe1")
-	)
-	(wire
-		(pts
-			(xy 224.79 203.2)
-			(xy 219.71 203.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0e515b6a-422f-4784-8459-bdc08274934b")
 	)
 	(global_label "NRST"
 		(shape input)
@@ -3628,6 +3631,28 @@
 		)
 		(uuid "9c156c6b-451d-4d24-b617-e0a032d1ddd1")
 	)
+	(global_label "+3V3_BUS"
+		(shape input)
+		(at 280.67 153.67 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a9c20948-23c7-4748-9226-ad2832e3a422")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 280.67 166.37 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2a4299d9-7176-4a04-957f-649c37822e2c")
+	)
 	(sheet
 		(at 20.32 25.4)
 		(size 88.9 76.2)
@@ -3792,7 +3817,12 @@
 			)
 		)
 	)
-	(symbol
+	
+  (text "Module bus: J2 BUS IN / J3 BUS OUT, 5-pin JST-PH, wired 1:1. Goes on the brain's I2C-B port.\nPin order: 1 GND, 2 +3V3_BUS, 3 I2C_IRQ, 4 I2C_SDA, 5 I2C_SCL. IRQ sits next to the power pair, two pins away from the clock.\nProtection: D25 clamps ESD on the three bus lines, F1 isolates this module from a bus short,\nR62-R64 (100R) limit fault current into U10. The +3V3_BUS rail passes through J2-J3 undropped.\nC9: 100nF at the connectors, so +3V3_BUS is a good return for SDA on a long cable (twist SCL with GND, SDA with +3V3_BUS).\nThe chain tail ports SPI_MOSI_OUT / SPI_MISO_IN are intentionally left open."
+    (at 130 240 0)
+    (effects (font (size 1.5 1.5)) (justify left bottom))
+    (uuid "200b9789-ecc9-4d9d-a705-6fc8b3d48978")
+  )(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 20.32 229.87 0)
 		(unit 1)
@@ -4820,6 +4850,68 @@
 			(project "track_strip"
 				(path "/572fe0ee-cd78-4623-9674-1b73ae1ea718"
 					(reference "R64")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 280.67 160.02 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3e043bbd-e1c0-42eb-aa94-661152c61fde")
+		(property "Reference" "C9"
+			(at 281.305 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 281.305 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 280.67 160.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 280.67 160.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 280.67 160.02 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "track_strip"
+				(path "/572fe0ee-cd78-4623-9674-1b73ae1ea718"
+					(reference "C9")
 					(unit 1)
 				)
 			)

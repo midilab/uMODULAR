@@ -4141,6 +4141,22 @@
 		(at 66.04 236.22)
 		(uuid "0e39a35f-5036-4a76-a1a1-6706f2d87498")
 	)
+	(no_connect
+		(at 337.82 215.9)
+		(uuid "bf1c0003-1098-4ed9-b4e1-073e5d2c69a1")
+	)
+	(no_connect
+		(at 337.82 218.44)
+		(uuid "2afd8953-0e87-456d-83fa-9cfdbfecffbd")
+	)
+	(no_connect
+		(at 388.62 215.9)
+		(uuid "8b932efc-0daa-4ce7-98b1-4b56de3300f0")
+	)
+	(no_connect
+		(at 388.62 218.44)
+		(uuid "f133693c-e78d-4fcb-a1ac-9a6b6d23b2a2")
+	)
 	(wire
 		(pts
 			(xy 66.04 124.46)
@@ -5254,6 +5270,26 @@
 		)
 		(uuid "ee2c447d-3068-435b-b08d-25b0ed994162")
 	)
+	(text "USB HOST port (J14 on the front, J15 on the board edge): MIDI keyboards and controllers, desktop and rack.\nU20 joins the S3's only USB pair to the power port J5 / J16 (USB_HOST_SEL low, default: flashing always works) or to J14 / J15 (high).\nU21 gives the host port its 5 V only when USB_HOST_EN is high, limited to 6800 / 13k = 0.52 A.\nR58 / R59: 56k pull-ups on CC = 5 V source, default USB current."
+		(at 22.86 193.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "16d573f8-78f9-4a37-a48d-02a776f9e9af")
+	)
+	(text "Second connector of each USB port, same nets. FIT ONE OF EACH PAIR:\nDesktop: J5 (power) + J15 (host), on the board edge.\nEurorack: J16 (power) + J14 (host), on the front.\nNever fit both power connectors: two 5 V supplies would be joined."
+		(at 302.26 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2ef47f15-764e-4f21-9b46-7e56854fec97")
+	)
 	(label "VBUS"
 		(at 116.84 60.96 180)
 		(effects
@@ -6352,17 +6388,6 @@
 		)
 		(uuid "a427ed33-fa42-4001-8bc7-681979439388")
 	)
-	(global_label "I2C_A_IRQ"
-		(shape input)
-		(at 229.87 165.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "1dea0b7a-2c24-4329-841a-ec9b35a988e0")
-	)
 	(global_label "I2C_B_SDA"
 		(shape bidirectional)
 		(at 229.87 147.32 180)
@@ -6781,6 +6806,17 @@
 		)
 		(uuid "d297d846-5a1f-4a4e-852c-a4b44787ab41")
 	)
+	(global_label "I2C_A_SYNC"
+		(shape input)
+		(at 229.87 165.1 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d0e95c18-19d0-410c-b09d-90c8d9cb1153")
+	)
 	(hierarchical_label "SPI_MISO_MCU"
 		(shape input)
 		(at 229.87 144.78 180)
@@ -6858,34 +6894,7 @@
 		)
 		(uuid "eb4e3cea-f1d0-43dc-96f8-70652aae8248")
 	)
-	
-  (no_connect
-    (at 337.82 215.9)
-    (uuid "bf1c0003-1098-4ed9-b4e1-073e5d2c69a1")
-  )
-  (no_connect
-    (at 337.82 218.44)
-    (uuid "2afd8953-0e87-456d-83fa-9cfdbfecffbd")
-  )
-  (no_connect
-    (at 388.62 215.9)
-    (uuid "8b932efc-0daa-4ce7-98b1-4b56de3300f0")
-  )
-  (no_connect
-    (at 388.62 218.44)
-    (uuid "f133693c-e78d-4fcb-a1ac-9a6b6d23b2a2")
-  )
-  (text "USB HOST port (J14 on the front, J15 on the board edge): MIDI keyboards and controllers, desktop and rack.\nU20 joins the S3's only USB pair to the power port J5 / J16 (USB_HOST_SEL low, default: flashing always works) or to J14 / J15 (high).\nU21 gives the host port its 5 V only when USB_HOST_EN is high, limited to 6800 / 13k = 0.52 A.\nR58 / R59: 56k pull-ups on CC = 5 V source, default USB current."
-    (at 22.86 193.04 0)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "16d573f8-78f9-4a37-a48d-02a776f9e9af")
-  )
-  
-  (text "Second connector of each USB port, same nets. FIT ONE OF EACH PAIR:\nDesktop: J5 (power) + J15 (host), on the board edge.\nEurorack: J16 (power) + J14 (host), on the front.\nNever fit both power connectors: two 5 V supplies would be joined."
-    (at 302.26 177.8 0)
-    (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "2ef47f15-764e-4f21-9b46-7e56854fec97")
-  )(symbol
+	(symbol
 		(lib_id "RF_Module:ESP32-S3-WROOM-1")
 		(at 250.19 144.78 0)
 		(unit 1)
@@ -9506,15 +9515,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/f5e043e4-22cc-4221-b538-3c9b877f1d83"
-					(reference "J16")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C2843970"
 			(at 322.58 203.2 0)
 			(hide yes)
@@ -9532,7 +9532,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/f5e043e4-22cc-4221-b538-3c9b877f1d83"
+					(reference "J16")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
 		(at 373.38 203.2 0)
@@ -9584,15 +9593,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/f5e043e4-22cc-4221-b538-3c9b877f1d83"
-					(reference "J15")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C165948"
 			(at 373.38 203.2 0)
 			(hide yes)
@@ -9610,5 +9610,14 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed/f5e043e4-22cc-4221-b538-3c9b877f1d83"
+					(reference "J15")
+					(unit 1)
+				)
+			)
+		)
+	)
 )

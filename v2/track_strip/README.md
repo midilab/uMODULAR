@@ -81,6 +81,10 @@ a programmer drive 3V3 into it, or it back-feeds the bus through the fuse.
 
 ### Bus
 
+**Plug the strip into `I2C-B`**, the port for user input. In `I2C-A` it still works, but its
+buttons are polled, because pin 3 is the clock there. The firmware must not drive pin 3
+before the brain enables it (uLink `LINE`).
+
 `J2` / `J3` are 5-pin JST-PH 2.0 mm, wired 1:1 (pass-through). This pin order is
 the standard for every uMODULAR module and for the brain:
 
@@ -88,7 +92,7 @@ the standard for every uMODULAR module and for the brain:
 |---|---|---|
 | 1 | GND | square pad, silk "1" at both connectors |
 | 2 | +3V3_BUS | passes J2→J3 untouched; the module taps it through `F1` |
-| 3 | I2C_IRQ | two pins away from the clock |
+| 3 | I2C_IRQ | two pins away from the clock. `IRQ` on `I2C-B`, `SYNC` on `I2C-A` |
 | 4 | I2C_SDA | |
 | 5 | I2C_SCL | |
 
@@ -208,6 +212,7 @@ the strict I²C link, its protection and the service port stay in one place:
 - `J2` (bus in) and `J3` (bus out) side by side on the top edge
 - `U10` directly below them, `J4` (SWD) on the right edge under `J3`
 - `C8` (decoupling), `C7`/`R60` (NRST), `R61` (BOOT0) packed around `U10`
+- `C9` (100 nF from `+3V3_BUS` to GND) beside `J3`, for long cables (`ARCHITECTURE.md`)
 - `R62`–`R64` (100 R bus taps) between the connectors and `U10`
 
 This is what keeps `SDA_MCU`/`SCL_MCU` at 3.0 mm and 9.2 mm and `NRST`/`SWDIO`/

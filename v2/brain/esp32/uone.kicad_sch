@@ -5054,6 +5054,34 @@
 		)
 		(uuid "a129aa0a-4868-45ff-82c2-8bfbdfe9e85a")
 	)
+	(wire
+		(pts
+			(xy 77.47 213.36)
+			(xy 77.47 210.82)
+		)
+		(uuid "c0d545e7-74ef-4800-ae4f-0e83c705b465")
+	)
+	(wire
+		(pts
+			(xy 77.47 245.11)
+			(xy 77.47 242.57)
+		)
+		(uuid "e4c56704-36b5-404b-8365-8f4e015517f0")
+	)
+	(wire
+		(pts
+			(xy 77.47 220.98)
+			(xy 77.47 223.52)
+		)
+		(uuid "43474d5f-ceb8-449c-95c8-d6fae67bb32e")
+	)
+	(wire
+		(pts
+			(xy 77.47 252.73)
+			(xy 77.47 255.27)
+		)
+		(uuid "c985cd13-04cf-4f27-828e-b2e99e55ed4f")
+	)
 	(text "External bus (global labels): SPI_CLOCK, SPI_CS, SPI_MOSI out; SPI_MISO in from the last track_strip."
 		(at 20 75 0)
 		(effects
@@ -5086,15 +5114,15 @@
 		)
 		(uuid "0c85ea47-f1e9-4fd8-adb6-5d55c4784287")
 	)
-	(text "Module bus - two I2C front ends, one connector each. JST-PH 5-pin, wired 1:1, same pin order on the brain and on every module:\n1 GND, 2 +3V3_BUS, 3 IRQ, 4 SDA, 5 SCL (IRQ next to the power pair, two pins away from the clock).\nI2C-A (strict): GPIO1 SDA / GPIO2 SCL / GPIO15 IRQ.  I2C-B (bulk): GPIO8 SDA / GPIO9 SCL / GPIO16 IRQ.\n1.2k pull-ups only here (SDA, SCL and IRQ per bus) - a module must never add its own.\nF1 1A polyfuse feeds +3V3_BUS from the on-board 3V3 LDO; every module fuses its own 0.5A tap.\nD1/D2 (USBLC6-4SC6) clamp SDA/SCL/IRQ at the connector. No series resistor on the master:\nit drives the bus directly, and every slave already carries 220R on its tap."
-		(at 140 200 0)
+	(text "Encoder ENC1 (ENCODERS.md): smooth, no clicks, 24 pulses per turn, 22 mm knob.\nA = GPIO43, B = GPIO3, counted by the ESP32's pulse counter (PCNT).\n5.1k pull-ups: the contacts need at least 0.5 mA.\nR65 also protects GPIO43, which prints the boot log at reset."
+		(at 20.32 87.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "c1183110-77ce-45b4-bd5a-861269bc0a57")
+		(uuid "5eeceffd-377c-4c12-ba01-77af27455a67")
 	)
 	(label "SD_CLK"
 		(at 327.66 180.34 180)
@@ -5713,17 +5741,6 @@
 		)
 		(uuid "40dbe34f-663c-4d39-8024-ea3419ab1787")
 	)
-	(global_label "I2C_A_IRQ"
-		(shape input)
-		(at 22.86 218.44 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "651ae91a-9868-40eb-9bc8-1e6430e0c1e3")
-	)
 	(global_label "I2C_A_SDA"
 		(shape input)
 		(at 22.86 220.98 180)
@@ -5822,17 +5839,6 @@
 			(justify left)
 		)
 		(uuid "8d8ef300-a6d8-42c0-9e59-3c7e42759fcd")
-	)
-	(global_label "I2C_A_IRQ"
-		(shape input)
-		(at 62.23 214.63 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "93afb243-22e8-4f88-82f1-ea5a7e8106cc")
 	)
 	(global_label "+3V3_BUS"
 		(shape input)
@@ -5987,17 +5993,6 @@
 			(justify right)
 		)
 		(uuid "62097d23-878c-4f5c-ba93-f6d026120889")
-	)
-	(global_label "I2C_A_IRQ"
-		(shape input)
-		(at 116.84 210.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "affb04dc-1bdc-4f7d-8f80-c6aa091ff632")
 	)
 	(global_label "+3V3_BUS"
 		(shape input)
@@ -6262,6 +6257,83 @@
 			(justify left)
 		)
 		(uuid "46e65ce5-13fa-49f6-bfe6-26f293b26317")
+	)
+	(global_label "I2C_A_SYNC"
+		(shape input)
+		(at 22.86 218.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a36d4871-4c4e-4310-a5da-b3cdca6bea97")
+	)
+	(global_label "I2C_A_SYNC"
+		(shape input)
+		(at 62.23 214.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5d288400-c726-4055-8154-f79ffcb03bff")
+	)
+	(global_label "I2C_A_SYNC"
+		(shape input)
+		(at 116.84 210.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6f4ded21-2b48-4933-b56e-10abd8779caf")
+	)
+	(global_label "+3V3_BUS"
+		(shape input)
+		(at 77.47 210.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0d0b9833-24f4-441c-8950-196e9a11aa01")
+	)
+	(global_label "+3V3_BUS"
+		(shape input)
+		(at 77.47 242.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a693d569-8c78-4ab5-baaf-b6982e04e853")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 77.47 223.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a3469484-67f1-44bd-ae88-7a76402b43d2")
+	)
+	(global_label "GND"
+		(shape input)
+		(at 77.47 255.27 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "207c53e3-8585-45a9-bd18-4677d06b19d6")
 	)
 	(sheet
 		(at 234.95 30.48)
@@ -6815,10 +6887,10 @@
 	)
 	
   
-  (text "Encoder ENC1 (ENCODERS.md): smooth, no clicks, 24 pulses per turn, 22 mm knob.\nA = GPIO43, B = GPIO3, counted by the ESP32's pulse counter (PCNT).\n5.1k pull-ups: the contacts need at least 0.5 mA.\nR65 also protects GPIO43, which prints the boot log at reset."
-    (at 20.32 87.63 0)
+  (text "Module bus - two I2C ports, one connector each. JST-PH 5-pin, wired 1:1, same pin order on the brain and on every module:\n1 GND, 2 +3V3_BUS, 3 SYNC (I2C-A) or IRQ (I2C-B), 4 SDA, 5 SCL. Pin 3 sits next to the power pair, two pins away from the clock.\nI2C-A (outputs that follow the clock, MIDI): GPIO1 SDA / GPIO2 SCL / GPIO15 SYNC, driven by the brain, one rising edge per clock tick.\nI2C-B (knobs, buttons, OLED): GPIO8 SDA / GPIO9 SCL / GPIO16 IRQ, open drain, pulled low by the modules.\n1.2k pull-ups only here (R15-R20) - a module must never add its own. F1 1A polyfuse feeds +3V3_BUS; every module fuses its own 0.5A tap.\nC53/C54: 100nF at each connector, so +3V3_BUS is a good return for SDA on a long cable (twist SCL with GND, SDA with +3V3_BUS).\nD1/D2 (USBLC6-4SC6) clamp the three lines at the connector. No series resistor here: every module carries 100R on its tap."
+    (at 20 284 0)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid "5eeceffd-377c-4c12-ba01-77af27455a67")
+    (uuid "38f212a8-ccf3-42ea-b41f-15c619d228b3")
   )(symbol
 		(lib_id "Connector:Micro_SD_Card_Det_Hirose_DM3AT")
 		(at 350.52 180.34 0)
@@ -8353,15 +8425,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
-					(reference "ENC1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C351237"
 			(at 121.92 99.06 0)
 			(hide yes)
@@ -8388,7 +8451,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "ENC1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 139.7 90.17 0)
@@ -8440,15 +8512,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
-					(reference "R63")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C23186"
 			(at 139.7 90.17 0)
 			(hide yes)
@@ -8475,7 +8538,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "R63")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 139.7 107.95 0)
@@ -8527,15 +8599,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
-					(reference "R64")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C23186"
 			(at 139.7 107.95 0)
 			(hide yes)
@@ -8562,7 +8625,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "R64")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 149.86 96.52 90)
@@ -8614,15 +8686,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
-					(reference "R65")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C21190"
 			(at 149.86 96.52 0)
 			(hide yes)
@@ -8649,7 +8712,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "R65")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 149.86 101.6 90)
@@ -8701,15 +8773,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
-					(reference "R66")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C21190"
 			(at 149.86 101.6 0)
 			(hide yes)
@@ -8736,7 +8799,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "R66")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 160.02 90.17 0)
@@ -8790,15 +8862,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
-					(reference "C51")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C57112"
 			(at 160.02 90.17 0)
 			(hide yes)
@@ -8825,7 +8888,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "C51")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 160.02 107.95 0)
@@ -8879,15 +8951,6 @@
 				)
 			)
 		)
-		(instances
-			(project "uone"
-				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
-					(reference "C52")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C57112"
 			(at 160.02 107.95 0)
 			(hide yes)
@@ -8908,6 +8971,175 @@
 		)
 		(property "Manufacturer" "FH"
 			(at 160.02 107.95 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "C52")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 77.47 217.17 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "63ddd0a1-97db-41da-b8be-1c07eba2e9fe")
+		(property "Reference" "C53"
+			(at 78.105 214.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 78.105 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 77.47 217.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.47 217.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 77.47 217.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "C53")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C14663"
+			(at 77.47 217.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 77.47 217.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
+	(symbol
+		(lib_id "Device:C")
+		(at 77.47 248.92 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e37a1be5-8ac4-479b-8324-d1a535f3e4fe")
+		(property "Reference" "C54"
+			(at 78.105 246.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 78.105 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 77.47 248.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.47 248.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 77.47 248.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "uone"
+				(path "/058d2a3b-ffed-4bbd-a538-92e9c10458ed"
+					(reference "C54")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C14663"
+			(at 77.47 248.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 77.47 248.92 0)
 			(hide yes)
 			(effects
 				(font

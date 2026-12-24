@@ -88,7 +88,7 @@ the left **back** strip at the rail openings (local y −16…4 and 12…40). Th
 the OLED module on both faces (local y −32.5…17.5): J4's courtyard covers the module on both
 sides. The left front strip is full. Place nothing else in the gaps.
 
-**Fit check** (2026-12-24, all 224 footprints of the current board except J13 and the front USB-C connectors, 7 mm rails; runs on every build):
+**Fit check** (2026-12-24, all 226 footprints of the current board except J13 and the front USB-C connectors, 7 mm rails; runs on every build):
 
 | Rail | Parts touching it | Closest parts |
 |---|---|---|

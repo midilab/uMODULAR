@@ -79,15 +79,16 @@ The symbol library nicknames are `Espressif` and `uMODULAR` (both the file `comp
 | C7, C8 | Capacitor | 10 µF 0805, 100 nF 0603 | | Module `3V3` decoupling. |
 | J1 | Hirose **DM3AT-SF-PEJM5** | microSD, push-pull, card detect | `Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5` | SPI mode on SPI2/FSPI. |
 | J2 | JST **S5B-PH-SM4-TB** (LCSC C265104) | 5-pin, 2.0 mm, side entry, SMD | `Connector_JST:JST_PH_S5B-PH-SM4-TB_1x05-1MP_P2.00mm_Horizontal` | I²C-A bus (strict: MIDI, CV/gate). |
-| J3 | JST **S5B-PH-SM4-TB** (LCSC C265104) | 5-pin, 2.0 mm, side entry, SMD | same as J2 | I²C-B bus (bulk: pots, LEDs, display). |
+| J3 | JST **S5B-PH-SM4-TB** (LCSC C265104) | 5-pin, 2.0 mm, side entry, SMD | same as J2 | I²C-B bus (user input: buttons, pots; also the display). |
 | J4 | 2.42" 128x64 **SSD1309 OLED**, I²C (generic 2.42OLED-IIC, dual header; top row used) | 3.3 V, 52 mA max | `uMODULAR:OLED_2.42in_SSD1309_128x64_Window_TopHeader` | See [OLED display](#oled-module-details-j4). |
-| D1, D2 | ST **USBLC6-4SC6** | 4-line ESD array | `Package_TO_SOT_SMD:SOT-23-6` | One per bus connector, on SDA, SCL and IRQ; rail pin on `+3V3_BUS`. |
+| D1, D2 | ST **USBLC6-4SC6** | 4-line ESD array | `Package_TO_SOT_SMD:SOT-23-6` | One per bus connector, on SDA, SCL and pin 3 (SYNC / IRQ); rail pin on `+3V3_BUS`. |
 | F1 | Polyfuse (PTC) | 1 A hold | `Fuse:Fuse_1812_4532Metric` | Between `+3V3` and the cable rail `+3V3_BUS`. Part number not chosen yet. |
 | R1–R4 | Resistor | 10 kΩ, 0603 | `Resistor_SMD:R_0603_1608Metric` | Pull-ups to `+3V3` on `SD_CS`, `SD_MOSI`, `SD_MISO`, `SD_CD`. |
 | KO1 | Case-rail keep-out marker (no part) | 4 mm strips, left and right | `uMODULAR:CaseRail_KeepOut_4mm_100x100_uone` | No pads; excluded from BOM and position files; courtyards on both faces. See `CASE.md`. |
-| R15–R17 | Resistor | 1.2 kΩ, 0603 | same | Pull-ups to `+3V3_BUS` on I²C-A SDA, SCL, IRQ. |
+| R15–R17 | Resistor | 1.2 kΩ, 0603 | same | Pull-ups to `+3V3_BUS` on I²C-A SDA, SCL, SYNC. |
 | R18–R20 | Resistor | 1.2 kΩ, 0603 | same | Pull-ups to `+3V3_BUS` on I²C-B SDA, SCL, IRQ. |
 | C1 | Capacitor | 100 nF, 0603 | `Capacitor_SMD:C_0603_1608Metric` | `+3V3` decoupling. |
+| C53, C54 | Capacitor | 100 nF, 0603 | same | `+3V3_BUS` to GND, one per bus connector, for long cables (`ARCHITECTURE.md`). |
 | C2 | Capacitor | 4.7 µF, 0805 | `Capacitor_SMD:C_0805_2012Metric` | `+3V3` bulk. |
 | U5 | TI **PCM5100APWR** (C131154) | stereo DAC, 32-bit / 384 kHz, 100 dB, 2.1 Vrms ground-centred | `Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm` | On the `Audio` sub-sheet. Hardware mode, no MCLK (PLL from BCK). See [Audio](#audio). |
 | U6 | ST **LD2981ABU33TR** (C221514) | 100 mA low-noise LDO, SOT-89 | `Package_TO_SOT_SMD:SOT-89-3` | VBUS → FB1 → `+3V3_A` (DAC analog rail). C20 22 µF in, C21 10 µF out. |
@@ -160,6 +161,7 @@ them. The other parts sit with their own circuit:
 | R63–R66, C51, C52 | behind ENC1, below its pins (111.3 and 115.9, 95–100) | Pull-ups and filters at the encoder |
 | C1, C2, R1–R4 | beside J1's contacts | Card supply and pull-ups |
 | D1, R15–R17 / D2, R18–R20 | left of J2 / between J2 and J3 | ESD and pull-ups next to the bus pins, out of the cables' way |
+| C53 / C54 | right of J2 / right of J3 (152.5, 111.1) and (172, 111.7) | On the GND and `+3V3_BUS` side of each connector; the strip behind the pins belongs to the OLED module |
 | R29, U8, C24, R30–R33 | both sides of J9 (97–114, 47–51) | MIDI OUT buffer and resistors at the jack |
 | R27, D5, C23 | both sides of J8 (115, 48) and (124, 37–42) | MIDI IN series resistor, clamp and RF capacitor at the jack |
 | R34–R36, Q1, D6 | left of J10 | CLOCK IN level shifter at the jack |
@@ -262,10 +264,10 @@ a second `PWR_FLAG` marks U6's input (after the ferrite).
 | `SD_CD` (DET_B) | 22 | 14 | |
 | `I2C_A_SDA` | 39 | 1 | strict bus, SDA |
 | `I2C_A_SCL` | 38 | 2 | strict bus, SCL |
-| `I2C_A_IRQ` | 8 | 15 | strict bus, shared IRQ |
-| `I2C_B_SDA` | 12 | 8 | bulk bus, SDA |
-| `I2C_B_SCL` | 17 | 9 | bulk bus, SCL |
-| `I2C_B_IRQ` | 9 | 16 | bulk bus, shared IRQ |
+| `I2C_A_SYNC` | 8 | 15 | strict bus, pin 3 = **`SYNC` output**: one pulse per clock tick, push-pull, idle low |
+| `I2C_B_SDA` | 12 | 8 | input bus, SDA |
+| `I2C_B_SCL` | 17 | 9 | input bus, SCL |
+| `I2C_B_IRQ` | 9 | 16 | input bus, shared IRQ input |
 | `SPI_CS` | 4 | 4 | button latch: PL of U2, U11, U13 (plain GPIO; low = load the buttons) |
 | `SPI_CLOCK` | 5 | 5 | clock of all the button and LED shift registers |
 | `SPI_MOSI` | 6 | 6 | LED data: U12 (LEDs 1–8), then U14 (9–16) |
@@ -420,7 +422,7 @@ of the chain, so it needs one connector each:
 |---|---|
 | 1 | GND |
 | 2 | +3V3_BUS |
-| 3 | IRQ |
+| 3 | `SYNC` on `J2`, `IRQ` on `J3` |
 | 4 | SDA |
 | 5 | SCL |
 
@@ -433,10 +435,11 @@ Keep tall parts out of the first few mm in front of them, where the plug sticks 
 
 Front end per connector:
 
-- `J2` = `I2C-A` (strict: MIDI, CV/gate), `J3` = `I2C-B` (bulk: pots, LEDs)
+- `J2` = `I2C-A` (modules that follow the clock: CV, gates, later MIDI), `J3` = `I2C-B` (user input:
+  buttons, encoders, pots)
 - `D1` / `D2` `USBLC6-4SC6` — 4-line ESD array on SDA/SCL/IRQ
 - `R15`–`R17` / `R18`–`R20` — 1.2 k pull-ups on SDA, SCL and IRQ, **on the
-  brain only**; a module must never add its own
+  brain only**; a module must never add its own. On `SYNC`, R17 does no harm (2.75 mA while the line is low)
 - no series resistor: the master drives the bus directly, a series R would only
   eat VOL margin (the slaves carry 100 Ω on their taps instead)
 
@@ -463,12 +466,14 @@ the ~2.85 mm frame height.
 | 3 | SCL | I2C_B_SCL |
 | 4 | SDA | I2C_B_SDA |
 
-- It is on **I²C-B** (the bulk bus), so frame updates (~1 KB each) don't add latency on I²C-A.
+- It is on **I²C-B** with the input modules. Send frames (~1 KB each) in pieces of 32 bytes or less, 20–30
+  per second, or they hold the buttons back (`../../ARCHITECTURE.md`, *The display on `I2C-B`*).
 - It is powered from `+3V3`, not `+3V3_BUS`, so it doesn't use the cable chain's polyfuse budget.
 - SSD1309 address is 0x3C by default (silk "0X78", the 8-bit form); move the address
   jumper (D1/D2 pads on the back) to "0X7A" for 0x3D. No other module on I²C-B may use it.
 - The back silk says 如需ACK应答，请短接D2: **"if you need ACK responses, short D2"**. If the
-  ESP32 I²C driver reports NACKs, short that jumper.
+  ESP32 I²C driver reports NACKs, short that jumper. Better: always short it, so a real error can be told from
+  a display that never answers.
 - The module has its own boost converter for the panel (L2/U9 on the back) and a regulator
   (U6). Budget ~50 mA. Any on-module SDA/SCL pull-ups sit in parallel with R18/R19 (1.2 k).
 
