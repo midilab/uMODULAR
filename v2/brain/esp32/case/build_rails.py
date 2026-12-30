@@ -350,4 +350,5 @@ def main():
         print("saved", os.path.join(OUT_DIR, "uone_case.blend"))
 
 
-main()
+if __name__ == "__main__":
+    main()

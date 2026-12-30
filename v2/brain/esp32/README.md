@@ -32,7 +32,7 @@ front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet), MIDI IN / OUT 
 | `DIRECTIONAL.md` | Research on directional / joystick + encoder parts (a later upgrade of the D-pad) |
 | `ENCODERS.md` | The jog-style encoder ENC1: compared parts, circuit, pins, firmware notes, placement and knob |
 | `JOG-WHELL.md` | Research on a real mini jog wheel (bearing + magnet): the space, the options that fit, and links to every jog wheel found (not built) |
-| `CASE.md` | Desktop case research and design: 3D-printed side rails, the 4 mm left / right keep-out rule for every v2 board, uone's SD opening, antenna pocket and OLED relief, printing |
+| `CASE.md` | Desktop case research and design: 3D-printed side rails, the 4 mm left / right keep-out rule for every v2 board, uone's SD opening, antenna pocket and OLED relief, printing; and uone's top case with its buttons and dial |
 | `case/` | Blender files for the case: `build_rails.py` (parametric build), `uone_board.py` (loads the current uone board and checks the fit), `uone_case.blend`, STLs `uone_rail_left` / `uone_rail_right` (uone) and `rail_left` / `rail_right` (generic), preview renders |
 | `BOM.md` | Full parts list with prices, PCB and JLCPCB assembly costs, and the total per board for 5, 10 and 50 boards |
 | `design-intake.md` | Design requirements record (rails, fab, assembly…) |
@@ -204,6 +204,8 @@ parts for the plugs, and place nothing taller than the SO-16 chips (1.75 mm) bel
   outputs, and cross them only at a right angle.
 - **5 V converter:** keep the `BUCK_SW` copper small, on the back only, with solid GND in front of it.
 - **Under the Thonkiconn barrels:** no front copper within 1.8 mm of (jack x, 44.2).
+- **Under the D-pad:** no front tracks or vias within 2 mm of (113.6, 74.35). The pivot pin of the top case
+  touches the board there (`CASE.md`).
 - **`VBUS` for the audio regulator:** its own branch from J5 down the right side to FB1.
 - **I²S (BCK, LRCK, DIN):** the old path on the back (y = 122–126) is now taken by the shift registers. Use the
   free strip between J2 / J3 and the chips (back, y = 112.0–115.8, x = 130–170), or the front between

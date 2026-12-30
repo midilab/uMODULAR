@@ -12,6 +12,9 @@ The model is parametric: `case/build_rails.py` (Blender) builds the rails and wr
 
 ![uone in its rails](case/preview_three_quarter.png)
 
+uone also has a **top case** with buttons and a dial, screwed to its rails: see
+[uone top case](#uone-top-case).
+
 ## The rule for every v2 board
 
 **Keep the left and right 4 mm of the board free of parts, on both faces.** The rail
@@ -116,6 +119,68 @@ of clearance in a housing: test Wi-Fi and BLE with the board in its rails. Keep 
 free of copper (`README.md`, routing notes).
 **Do not use carbon-filled, metal-filled or conductive filament** for this rail.
 
+## uone top case
+
+Designed 2026-12-30, **not printed yet**. It closes the desktop build: a face plate, a cap for every
+button, a dial for the encoder, and two cheeks that clamp the plate onto the rails. Four screws
+come up through the rails, so none is visible. `case/build_top.py` builds it.
+
+![uONE](case/preview_top_uone.png)
+
+**uONE** is the version we build. The other two stay in the same Blender file for later:
+
+| Version | Pads | Dial | D-pad | Base |
+|---|---|---|---|---|
+| **uONE** (cream, blue-grey sides) | 11 × 7.2 mm, hard edges, round light below each | 16 mm knob | Cross | Flat |
+| uONE XS (light grey) | 11 × 7.2 mm, soft edges, light slot below each | 22 mm, low, finger dimple | Cross | Tilted 8° |
+| NIGHT (black) | 12.4 × 9.2 mm, milky, the whole pad lights up | 18 mm, ribbed | Round | Flat; acrylic window over the display |
+
+### How it works
+
+- **Caps:** each rests on its switch. A flange under the plate keeps it in, with 0.3 mm of play up and
+  down and 0.35 mm at the sides.
+- **D-pad:** one cross on SW1–SW4. A pivot pin in the middle ends 0.15 mm above the board, so the
+  cross can tilt but not go down flat (`preview_top_uone_section.png`).
+- **SHIFT:** as wide as the three TRANSPOSE caps above it. It presses SW8 in its middle.
+- **Lights:** short pieces of clear 1.75 mm filament carry each LED's light to the top.
+- **Rails:** the ones in `uone_top/` have wider feet for the screws. With the top case, print these
+  **instead of** `uone_rail_left.stl` / `uone_rail_right.stl`.
+
+### Parts
+
+STL files in `case/uone_top/`, already turned for printing. No supports.
+
+| File | Pieces | Colour |
+|---|---|---|
+| `rail_left`, `rail_right`, `cheek_left`, `cheek_right` | 1 each | Blue grey |
+| `face`, `dial` | 1 each | Cream |
+| `bezel` (display frame) | 1 | Cream for the first 1.8 mm, then dark |
+| `bed` (around the pads), `d-pad`, `d-pad_pivot` | 1 each | Dark |
+| `pad_x16` | 16 | Grey |
+| `transpose_x3` | 3 | Cream |
+| `shift` | 1 | Red |
+
+Also needed: 4 × M2 × 12 mm screws, and 24 pieces of clear 1.75 mm filament (16 of 4.4 mm for the steps,
+8 of 5 mm for the connector lights and TRANSPOSE).
+
+### Assembly
+
+1. Cut 4 mm off the encoder's plastic shaft: it then ends 16 mm above the board.
+2. Glue the light pieces into the bed and the face, and the pivot pin into the D-pad.
+3. Snap the bezel into the face from the front.
+4. Lay both cheeks upside down on a soft cloth and put the face in them, upside down too: two pins per
+   cheek fit its holes.
+5. Lay in the bed, then all caps, then the board in its rails.
+6. Screw through the rails into the cheeks. The screws cut their own thread (1.7 mm holes, 4 mm deep):
+   tighten gently.
+7. Turn it over and push the dial on.
+
+### Checked on every build
+
+Closed meshes; no part inside another or inside the board; every cap at rest, pressed, and pressed at each
+of its four edges; the D-pad tilted in all four directions. It also prints how much of the display the
+pads hide: 8 of 64 rows for someone sitting in front of it (55°), 14 at 45° and 5 at 65°.
+
 ## Printing
 
 - **Orientation:** the STLs are exported lying on the rail's outer face (7 mm tall).
@@ -142,7 +207,11 @@ free of copper (`README.md`, routing notes).
 | `uone_rail_right.stl` | uone right rail: bottom lip relieved at the OLED |
 | `rail_right.stl` | Right rail, generic (other v2 boards; hidden in the scene) |
 | `rail_left.stl` | Left rail, generic (other v2 boards; hidden in the scene) |
-| `preview_*.png` | Renders of the desktop build: three-quarter, front, back with the jacks, underside, left rail, and both uone rails from the inside |
+| `build_top.py` | The parametric build of the uone top case; it uses `build_rails.py` for the rails |
+| `uone_top.blend` | Scene: the three versions side by side, each with the board. Select `uONE MOVE / EXPLODE` and drag its `explode` property (Object properties, Custom Properties) from 0 to 1 to take the case apart |
+| `uone_top/*.stl` | Print files of uONE, rails included |
+| `preview_top_*.png` | Renders of the top case: the three versions, and uONE from the front, taken apart and cut through the D-pad |
+| `preview_*.png` (others) | Renders of the desktop build: three-quarter, front, back with the jacks, underside, left rail, and both uone rails from the inside |
 
 Rebuild after changing a parameter **or moving parts on the board** (save it in KiCad first;
 a separate Blender process, it doesn't touch an open
@@ -152,13 +221,22 @@ Blender):
 cd v2/brain/esp32/case
 blender -b --factory-startup --python build_rails.py                  # about 75 s
 blender -b --factory-startup --python build_rails.py -- --no-render   # about 10 s, no previews
+blender -b --factory-startup --python build_top.py -- --no-render     # top case, about 1 min, no previews
 ```
+
+`build_top.py` without `--no-render` also makes its previews, which takes several minutes. `--stl uone_xs` or
+`--stl night` writes the print files of the other versions. All options are at the top of the script.
 
 Run inside an open Blender (Text Editor or the Blender MCP), the script builds a new scene
 `uone_case` and saves nothing.
 
 ## Open items
 
+- **Top case, first print:** rails, face, D-pad with its pin, SHIFT and TRANSPOSE. Test the feel of SHIFT pressed at its
+  ends, and of the TRANSPOSE caps: they are only 6.2 mm wide, 8 mm apart. If they are hard to tell apart, give
+  them hollow tops and make the middle one 1 mm higher.
+- **Top case, lettering:** the names and the logo are in the pictures only, not in the STL files. To decide:
+  a second colour in the first layer, a decal, or engraving.
 - **`REF**` texts:** SW1–SW8 and SW11–SW26 (front) and J6, J8–J11 (back) each carry a stray `REF**` on the
   silkscreen, left by the placement tool. Delete them in KiCad before ordering boards.
 - **KO1 Reference text:** KiCad gave the placed footprint a visible `KO1` on F.SilkS at
