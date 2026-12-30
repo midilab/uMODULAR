@@ -33,7 +33,7 @@ front-panel display, a stereo I²S audio DAC (`Audio` sub-sheet), MIDI IN / OUT 
 | `ENCODERS.md` | The jog-style encoder ENC1: compared parts, circuit, pins, firmware notes, placement and knob |
 | `JOG-WHELL.md` | Research on a real mini jog wheel (bearing + magnet): the space, the options that fit, and links to every jog wheel found (not built) |
 | `CASE.md` | Desktop case research and design: 3D-printed side rails, the 4 mm left / right keep-out rule for every v2 board, uone's SD opening, antenna pocket and OLED relief, printing; and uone's top case with its buttons and dial |
-| `case/` | Blender files for the case: `build_rails.py` (parametric build), `uone_board.py` (loads the current uone board and checks the fit), `uone_case.blend`, STLs `uone_rail_left` / `uone_rail_right` (uone) and `rail_left` / `rail_right` (generic), preview renders |
+| `case/` | Blender files for the cases: `build_rails.py` (side rails), `build_top.py` (desktop top case), `build_rack.py` (Eurorack 3U front), `uone_board.py` (loads the current uone board and checks the fit), their `.blend` files, print files (STL) and preview renders |
 | `BOM.md` | Full parts list with prices, PCB and JLCPCB assembly costs, and the total per board for 5, 10 and 50 boards |
 | `design-intake.md` | Design requirements record (rails, fab, assembly…) |
 | `components.kicad_sym` | The project's symbol library (nicknames `Espressif` and `uMODULAR` in `sym-lib-table`, same file): vendored Espressif `ESP32-S3-DevKitC` symbol (CC-BY-SA 4.0) and `CaseRail_KeepOut` (KO1, the case-rail keep-out marker) |

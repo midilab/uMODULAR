@@ -445,37 +445,52 @@ class Version:
             slab("bar", (46.9, 49.8, Y0, Y1), Z_RAIL + 0.02, Z_FACE - 0.4, c),
             slab("front skirt", (-46.75, 46.75, Y0, -50.3), 8.2, Z_FACE - 0.4, c),
             slab("back skirt", (-46.75, 46.75, 50.3, Y1), 10.0, Z_FACE - 0.4, c))
-        lamps = [*b.jack_leds.values(), (b.tr_led[0], b.tr[2][1] + LED_Y + 0.05)]
-        for x, y in lamps[:-1]:
-            add(ob, slab("collar", (x - 1.75, x + 1.75, y - 1.75, 50.6), 11.3, Z_FACE - 0.4, c))
-        x, y = lamps[-1]
-        add(ob, slab("collar", (x - 1.7, x + 1.7, y - 1.6, y + 1.05), 11.3, Z_FACE - 0.4, c))
-        for p in ((-43.6, -4.5), (-43.6, 27), (-12, 33), (30, 33), (-43.9, -41.5)):     # stand on the board
-            add(ob, prism("post", circle(*p, 1.5, 24), STAND, Z_FACE - 0.4, c))
-        if s["dpad_style"] == "disc":        # two pins through the ears of the round D-pad
-            add(ob, *[prism("key", circle(*p, 0.7, 16), Z_CAP + 0.1, Z_FACE - 0.4, c) for p in self.ears()])
-        # openings: bed + bezel in one, with a 45 deg seat for the bed's flared edge
-        x0, x1 = b.panel
-        y0, yb = self.bed_front(), self.bezel_back()
-        g, d = 0.12, 0.2                     # air around bed and bezel; the seat starts 0.2 mm lower
-        side, front = self.FLARE
-        back = (yb + g, yb + side + d + g) if s["bezel"] == "window" else (b.bed_top + 0.3,) * 2
-        cut(ob, prism("panel", rrect((x0 - g, x1 + g, y0 - g, yb + g), 1.0), 5, 20, c),
-            loft("seat", [(rrect((x0 - side - d - g, x1 + side + d + g, y0 - front - d - g, back[1]), 1.0), Z_UNDER - d),
-                          (rrect((x0 - g, x1 + g, y0 - g, back[0]), 1.0), Z_UNDER + side)], c),
-            prism("d-pad", plus(b.dpad, DPAD_REACH + 0.4, DPAD_HALF + 0.4, 1.4) if s["dpad_style"] == "cross"
-                  else circle(*b.dpad, DPAD_DISC + 0.4, 96), 5, 20, c),
-            prism("shift", rrect(grow(self.shift_rect(), GAP), 0.8), 5, 20, c),
-            *[prism("tr", rrect(grow(at(k, TR_X, TR_Y), GAP), 0.8), 5, 20, c) for k in b.tr],
-            *[prism("lamp", circle(*p, LED_R, 24), 5, 20, c) for p in lamps],
-            slab("encoder", at(b.enc, 7.4, (-7.0, 7.0)), 5, Z_FACE - 0.5, c),
-            prism("bushing", circle(*b.enc, 3.9), 5, 20, c),
+        self.inside(ob, ((-43.6, -4.5), (-43.6, 27), (-12, 33), (30, 33), (-43.9, -41.5)))
+        cut(ob, *self.openings(),
             *[prism("pin", circle(sx * 48.4, sy * 34, 1.15, 20), Z_FACE - 1.4, 20, c) for sx in (-1, 1) for sy in (-1, 1)],
             prism_yz("edge", [(Y0 - 1, Z_FACE + 1), (Y0 - 1, Z_FACE - 2), (Y0 + 1, Z_FACE), (Y0 + 1, Z_FACE + 1)], -60, 60, c),
             prism_yz("edge", [(Y1 + 1, Z_FACE + 1), (Y1 + 1, Z_FACE - 1.6), (Y1 - 0.6, Z_FACE), (Y1 - 0.6, Z_FACE + 1)], -60, 60, c),
             *[slab("corner", (*sorted((sx * 46.75, sx * 60)), *sorted((sy * 50.2, sy * 60))), 5, 20, c) for sx in (-1, 1) for sy in (-1, 1)],
             *[slab("groove", (29.5, 42.7, 31.6 + 1.9 * i, 32.5 + 1.9 * i), Z_FACE - 0.6, 20, c) for i in range(5)])
         self.keep(ob, "face", s["face"], "face")
+
+    def lamps(self):
+        """Light holes in the front: one per connector LED, then the one of TRANSPOSE."""
+        b = self.b
+        return [*b.jack_leds.values(), (b.tr_led[0], b.tr[2][1] + LED_Y + 0.05)]
+
+    def inside(self, ob, posts):
+        """What hangs under every front: collars around the light holes, posts on the board, D-pad pins."""
+        c, lamps = self.coll, self.lamps()
+        for x, y in lamps[:-1]:
+            add(ob, slab("collar", (x - 1.75, x + 1.75, y - 1.75, 50.6), 11.3, Z_FACE - 0.4, c))
+        x, y = lamps[-1]
+        add(ob, slab("collar", (x - 1.7, x + 1.7, y - 1.6, y + 1.05), 11.3, Z_FACE - 0.4, c))
+        for p in posts:                      # stand on the board
+            add(ob, prism("post", circle(*p, 1.5, 24), STAND, Z_FACE - 0.4, c))
+        if self.s["dpad_style"] == "disc":   # two pins through the ears of the round D-pad
+            add(ob, *[prism("key", circle(*p, 0.7, 16), Z_CAP + 0.1, Z_FACE - 0.4, c) for p in self.ears()])
+
+    def openings(self):
+        """What is cut out of every front: bed and bezel in one, with a 45 deg seat for the bed's flared
+        edge, then the caps, the light holes and the encoder."""
+        b, c, s = self.b, self.coll, self.s
+        x0, x1 = b.panel
+        y0, yb = self.bed_front(), self.bezel_back()
+        g, d = 0.12, 0.2                     # air around bed and bezel; the seat starts 0.2 mm lower
+        side, front = self.FLARE
+        back = (yb + g, yb + side + d + g) if s["bezel"] == "window" else (b.bed_top + 0.3,) * 2
+        return [
+            prism("panel", rrect((x0 - g, x1 + g, y0 - g, yb + g), 1.0), 5, 20, c),
+            loft("seat", [(rrect((x0 - side - d - g, x1 + side + d + g, y0 - front - d - g, back[1]), 1.0), Z_UNDER - d),
+                          (rrect((x0 - g, x1 + g, y0 - g, back[0]), 1.0), Z_UNDER + side)], c),
+            prism("d-pad", plus(b.dpad, DPAD_REACH + 0.4, DPAD_HALF + 0.4, 1.4) if s["dpad_style"] == "cross"
+                  else circle(*b.dpad, DPAD_DISC + 0.4, 96), 5, 20, c),
+            prism("shift", rrect(grow(self.shift_rect(), GAP), 0.8), 5, 20, c),
+            *[prism("tr", rrect(grow(at(k, TR_X, TR_Y), GAP), 0.8), 5, 20, c) for k in b.tr],
+            *[prism("lamp", circle(*p, LED_R, 24), 5, 20, c) for p in self.lamps()],
+            slab("encoder", at(b.enc, 7.4, (-7.0, 7.0)), 5, Z_FACE - 0.5, c),
+            prism("bushing", circle(*b.enc, 3.9), 5, 20, c)]
 
     def shift_rect(self):
         b = self.b                         # as wide as the three TRANSPOSE caps above it
@@ -486,8 +501,10 @@ class Version:
     def bed_front(self):
         return {"pads": -49.8, "pins": -50.0, "slots": -49.3}[self.s["light"]]
 
+    SLOPE, LIP = 0.0, 2.6                    # display frame, upper side: extra slope inside, rim on the face
+
     def bezel_back(self):
-        return self.b.opening[3] + (3.2 if self.s["bezel"] == "window" else PANEL_WALL)
+        return self.b.opening[3] + (3.2 if self.s["bezel"] == "window" else PANEL_WALL + self.SLOPE)
 
     # -- pad bed --
     def bed(self):
@@ -552,13 +569,13 @@ class Version:
         zt, d = self.draft()
         ob = prism("bezel", rrect((x0, x1, strip, yb), 0.6), z0, (Z_FACE + 0.4) if style != "window" else zt, c)
         if style != "window":                # the part above the face lies on it
-            lip = (x0 - 1.1, x1 + 1.1, strip - 0.0, yb + 2.6)
+            lip = (x0 - 1.1, x1 + 1.1, strip - 0.0, yb + self.LIP)
             e = 0.35 if style == "frame" else 1.3
             add(ob, loft("lip", [(rrect(lip, 1.0), Z_FACE + 0.02), (rrect(lip, 1.0), zt - e),
                                  (rrect((lip[0] + e * .8, lip[1] - e * .8, lip[2], lip[3] - e), 1.0), zt)], c))
         cut(ob, loft("well", [(rrect((ox0, ox1, oy0, oy1), 0.6), 5), (rrect((ox0, ox1, oy0, oy1), 0.6), Z_PCB + 1),
-                              (rrect((ox0 - d, ox1 + d, oy0 - 0.01, oy1 + 2 * d), 0.6), zt + 0.01),
-                              (rrect((ox0 - d, ox1 + d, oy0 - 0.01, oy1 + 2 * d), 0.6), 25)], c))
+                              (rrect((ox0 - d, ox1 + d, oy0 - 0.01, oy1 + 2 * d + self.SLOPE), 0.6), zt + 0.01),
+                              (rrect((ox0 - d, ox1 + d, oy0 - 0.01, oy1 + 2 * d + self.SLOPE), 0.6), 25)], c))
         if style != "window":                # a U: the bed's low wall closes the front side
             ramp = zt - Z_FACE - 0.3         # the two legs end in a 45 deg ramp
             cut(ob, loft("front", [(rrect((ox0 - w, ox1 + w, strip - 3, oy0 + 1), 0.02), z) for w, z in ((0, 5), (0, Z_PCB + 1), (d, zt), (d, 25))], c),
@@ -566,7 +583,8 @@ class Version:
         side = self.FLARE[0]
         if style == "window":                # comes from below like the bed, the flared foot holds it
             add(ob, *[loft("foot", [(rrect((x0 - side * k, x1 + side * k, strip + 1, yb + side * k), 1.0), z) for k, z in ((1, Z_UNDER), (0.1, zt - 0.02))], c)])
-            cut(ob, prism("well", rrect((ox0, ox1, oy0, oy1), 0.6), 5, 25, c))
+            cut(ob, loft("well", [(rrect((ox0, ox1, oy0, oy1 + g), 0.6), z) for g, z in
+                                  ((0, 5), (0, Z_PCB + 1), (min(self.SLOPE, 2.2), zt + 0.01), (min(self.SLOPE, 2.2), 25))], c))
         else:                                # comes from above, four small bumps snap under the face
             for x, q in ((x0, -1), (x1, 1)):
                 for y in (4, 17):
@@ -677,12 +695,14 @@ class Version:
         self.tip = tip
 
     # -- light guides, screws --
+    Z_LAMP = Z_FACE + 0.1                    # where the connector light guides end
+
     def lights(self):
         b, c, light = self.b, self.coll, self.s["light"]
         on, off = glowing("LED red", (255, 24, 14), 2.2), clear()
         pins = [(p, d in LIT_JACKS, d) for d, p in b.jack_leds.items()]
         pins.append(((b.tr_led[0], b.tr[2][1] + LED_Y + 0.05), False, "D45"))
-        z_top = dict.fromkeys([p[2] for p in pins], Z_FACE + 0.1)
+        z_top = {p[2]: self.Z_LAMP if p[2] in b.jack_leds else Z_FACE + 0.1 for p in pins}
         if light == "pins":
             pins += [((k[0], k[1] + LED_Y), i in LIT, f"step {i:02d}") for i, k in enumerate(b.keys, 1)]
         for p, lit, name in pins:
@@ -744,10 +764,9 @@ class Version:
         self.coll.objects.link(ob)
         return self.keep(ob, name, ink, group, printed=False)
 
-    def logo(self, z):
+    def logo(self, z, x=-44.0, y=31.4):
         """uONE in outline letters."""
         c, h, w, t = self.coll, 7.6, 1.9, 0.38
-        x, y = -44.0, 31.4
 
         def strokes(q, grow_by):             # letters as boxes; grow_by < 0 gives the inner outline
             hw = w / 2 + grow_by
@@ -884,8 +903,9 @@ def check(version, board_coll):
     ref = {o.name: tree([o]) for o in parts}
     body = {o.name: tree([o], top=Z_STEM - 0.4) for o in parts if o.name.startswith("SW")}   # switches without their stems
     pcb = tree([o for o in board_coll.objects if o.name.startswith("board layer")])
-    fixed = {n: tree([o]) for n, o in P.items() if n.split()[0] in ("face", "bed", "bezel", "cheek", "rail", "window")
-             or n.startswith(("light", "screw"))}
+    caps = ("pad", "TRANSPOSE", "SHIFT", "D-pad", "dial")
+    fixed = {n: tree([o]) for n, o in P.items() if o["printed"] and not n.startswith(caps)
+             or n.startswith(("window", "light", "screw"))}
     moving = {n: o for n, o in P.items() if o["printed"] and n not in fixed}
     for n, t in fixed.items():
         bad += [f"{n} touches {r}" for r, q in ref.items() if t.overlap(q)]
@@ -921,9 +941,9 @@ def check(version, board_coll):
           f"{vol / 1000:.0f} cm3 = {vol / 1000 * 1.24:.0f} g of PLA if solid; problems: {bad or 'none'}")
 
 
-def export(version):
+def export(version, build="top"):
     """One STL per printed part, turned the way it is printed: no part needs support."""
-    folder = os.path.join(OUT_DIR, version.s["file"] + "_top")
+    folder = os.path.join(OUT_DIR, f"{version.s['file']}_{build}")
     os.makedirs(folder, exist_ok=True)
     shapes = {}                              # pads, TRANSPOSE caps and light bars: one file for all copies
     for name, o in version.parts.items():
@@ -932,7 +952,7 @@ def export(version):
     for name, copies in shapes.items():
         if name.startswith("rail"):          # on its outer face
             turn = Matrix.Rotation(math.radians(-90 if "left" in name else 90), 4, "Y")
-        elif name in ("pad", "TRANSPOSE", "SHIFT", "D-pad", "light bar"):
+        elif name in ("pad", "TRANSPOSE", "SHIFT", "D-pad", "light bar") or name.startswith("bar"):
             turn = Matrix()                  # the flange lies on the print bed: its thickness sets the key's play
         else:                                # upside down
             turn = Matrix.Rotation(math.pi, 4, "X")
@@ -992,10 +1012,23 @@ def sight(version):
 
 
 # ---- scene ---------------------------------------------------------------------
-def main():
+def new_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.unit_settings.system, sc.unit_settings.scale_length, sc.unit_settings.length_unit = "METRIC", 0.001, "MILLIMETERS"
+    return sc
+
+
+def save(name):
+    if "--no-save" not in ARGS:
+        bpy.data.orphans_purge(do_recursive=True)
+        bpy.context.preferences.filepaths.save_version = 0
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT_DIR, name), compress=True)
+        print(f"saved {name}")
+
+
+def main():
+    sc = new_scene()
     board_c, rack_c = bpy.data.collections.new("uone board (not printed)"), bpy.data.collections.new("rack")
     for c in (board_c, rack_c):
         sc.collection.children.link(c)
@@ -1022,12 +1055,8 @@ def main():
     for i in versions:
         place(i, board_c, enc)
     bpy.data.objects.remove(enc, do_unlink=True)
-    studio(sc, versions)
-    if "--no-save" not in ARGS:
-        bpy.data.orphans_purge(do_recursive=True)
-        bpy.context.preferences.filepaths.save_version = 0
-        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT_DIR, "uone_top.blend"), compress=True)
-        print("saved uone_top.blend")
+    pictures(sc, versions)
+    save("uone_top.blend")
 
 
 def place(version, board_c, enc):
@@ -1069,42 +1098,41 @@ def place(version, board_c, enc):
     version.hub = hub
 
 
-def studio(sc, versions):
-    prev = bpy.data.collections.new("preview")
-    sc.collection.children.link(prev)
-    desk = rails.box("desk", -3000, 3000, -3000, 3000, -2, -0.02, prev)
-    desk.data.materials.append(plastic("desk", 0.7))
-    cam = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
-    prev.objects.link(cam)
-    cam.data.clip_start, cam.data.clip_end = 1, 9000
-    sc.camera = cam
-    lamps = {}
-    for n, loc, size, power in (("key", (-230, 160, 330), 240, 1.05e6), ("fill", (260, -120, 260), 260, 3.6e5),
-                                ("front", (-60, -380, 240), 240, 2.4e5)):
-        li = bpy.data.objects.new(n, bpy.data.lights.new(n, "AREA"))
-        li.data.size, li.data.energy = size, power
-        prev.objects.link(li)
-        lamps[n] = (li, Vector(loc))
-    sc.world = bpy.data.worlds.new("world")
-    if sc.world.node_tree is None:
-        sc.world.use_nodes = True
-    bg = next(x for x in sc.world.node_tree.nodes if x.type == "BACKGROUND")
-    bg.inputs["Color"].default_value, bg.inputs["Strength"].default_value = (0.62, 0.66, 0.72, 1), 0.35
-    sc.view_settings.view_transform = "Khronos PBR Neutral"     # keeps the plastic colours true
-    sc.view_settings.exposure = 0.25
-    sc.render.engine = "CYCLES"
-    sc.cycles.samples, sc.cycles.use_denoising = int(opt("--samples", 24)), True
-    sc.cycles.use_adaptive_sampling = True
-    sc.render.use_persistent_data = True
+class Studio:
+    """Desk, lamps and camera. Every picture goes through shot()."""
 
-    def light(x):
-        for li, loc in lamps.values():
-            li.location = loc + Vector((x, 0, 0))
-            li.rotation_euler = (Vector((x, 0, 10)) - li.location).to_track_quat("-Z", "Y").to_euler()
+    def __init__(self, sc, versions, prefix, floor=-0.02):
+        self.sc, self.versions, self.prefix = sc, versions, prefix
+        self.coll = prev = bpy.data.collections.new("preview")
+        sc.collection.children.link(prev)
+        desk = rails.box("desk", -3000, 3000, -3000, 3000, floor - 2, floor, prev)
+        desk.data.materials.append(plastic("desk", 0.7))
+        self.cam = cam = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
+        prev.objects.link(cam)
+        cam.data.clip_start, cam.data.clip_end = 1, 9000
+        sc.camera = cam
+        self.lamps, self.turn = [], 0        # turn: lamps go around with the camera, in degrees
+        for n, loc, size, power in (("key", (-230, 160, 330), 240, 1.05e6), ("fill", (260, -120, 260), 260, 3.6e5),
+                                    ("front", (-60, -380, 240), 240, 2.4e5)):
+            li = bpy.data.objects.new(n, bpy.data.lights.new(n, "AREA"))
+            li.data.size, li.data.energy = size, power
+            prev.objects.link(li)
+            self.lamps.append((li, Vector(loc)))
+        sc.world = bpy.data.worlds.new("world")
+        if sc.world.node_tree is None:
+            sc.world.use_nodes = True
+        self.sky = next(x for x in sc.world.node_tree.nodes if x.type == "BACKGROUND").inputs
+        self.sky["Color"].default_value, self.sky["Strength"].default_value = (0.62, 0.66, 0.72, 1), 0.35
+        sc.view_settings.view_transform = "Khronos PBR Neutral"     # keeps the plastic colours true
+        sc.view_settings.exposure = 0.25
+        sc.render.engine = "CYCLES"
+        sc.cycles.samples, sc.cycles.use_denoising = int(opt("--samples", 24)), True
+        sc.cycles.use_adaptive_sampling = True
+        sc.render.use_persistent_data = True
 
-    def aim(target, direction, dist, lens, size, ortho=None):
-        target = Vector(target)
-        d = Vector(direction).normalized()
+    def aim(self, target, direction, dist, lens, size, ortho=None):
+        cam, r = self.cam, self.sc.render
+        target, d = Vector(target), Vector(direction).normalized()
         cam.location = target + d * dist
         cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
         cam.data.type = "ORTHO" if ortho else "PERSP"
@@ -1113,87 +1141,104 @@ def studio(sc, versions):
             cam.data.ortho_scale = ortho
             if d.z > 0.999:
                 cam.rotation_euler = (0, 0, 0)
-        light(target.x)
+        for li, loc in self.lamps:
+            li.location = Matrix.Rotation(math.radians(self.turn), 3, "Z") @ loc + Vector((target.x, 0, 0))
+            li.rotation_euler = (Vector((target.x, 0, 10)) - li.location).to_track_quat("-Z", "Y").to_euler()
         k = float(opt("--scale", 1))
-        sc.render.resolution_x, sc.render.resolution_y = int(size[0] * k), int(size[1] * k)
+        r.resolution_x, r.resolution_y = int(size[0] * k), int(size[1] * k)
 
-    def shot(name, target, direction, dist, lens, size, only=None, ortho=None):
-        aim(target, direction, dist, lens, size, ortho)
-        for i in versions:
+    def shot(self, name, *view, only=None, ortho=None):
+        """One picture. view: target, direction, distance, lens, size. only: file name of the version in it."""
+        self.aim(*view, ortho=ortho)
+        for i in self.versions:
             i.coll.hide_render = only is not None and i.s["file"] != only
-        sc.render.filepath = os.path.join(OUT_DIR, f"preview_top_{name}.png")
+        self.sc.render.filepath = os.path.join(OUT_DIR, f"{self.prefix}_{name}.png")
         bpy.ops.render.render(write_still=True)
-        for i in versions:
+        for i in self.versions:
             i.coll.hide_render = False
 
-    views = {}
-    for i in versions:
-        n, x = i.s["file"], i.s["dx"]
-        views[n] = lambda n=n, x=x: shot(n, (x + 2, -1, 9), (-0.42, -0.86, 0.95), 560, 112, (1400, 1050), n)
-        views[f"{n}_flat"] = lambda n=n, x=x: shot(f"{n}_flat", (x, 0, 10), (0, 0, 1), 600, 50, (1200, 1160), n, ortho=121)
-        views[f"{n}_player"] = lambda n=n, x=x: shot(f"{n}_player", (x, 0, 12), (0, -math.cos(math.radians(50)), math.sin(math.radians(50))), 450, 122, (1300, 975), n)
-
-        views[f"{n}_back"] = lambda n=n, x=x: shot(f"{n}_back", (x, 10, 8), (0.34, 0.90, 0.30), 520, 118, (1400, 760), n)
-
-        def exploded(i=i, n=n, x=x):
-            i.hub["explode"] = 1.0
+    def exploded(self, i, *view):
+        for e in (1.0, 0.0):
+            i.hub["explode"] = e
             i.hub.update_tag()
             bpy.context.view_layer.update()
-            shot(f"{n}_exploded", (x, 0, 112), (-0.50, -0.80, 0.52), 900, 118, (1200, 1500), n)
-            i.hub["explode"] = 0.0
-            i.hub.update_tag()
-        views[f"{n}_exploded"] = exploded
+            if e:
+                self.shot(f"{i.s['file']}_exploded", *view, only=i.s["file"])
 
-        def section(i=i, n=n):               # cut through LEFT / RIGHT and the display, seen from the front
-            bpy.context.view_layer.update()
-            y, made, back = i.b.dpad[1], [], i.hub.matrix_world.inverted()
-            src = [(o, o.matrix_world) for o in i.coll.objects
-                   if o.get("printed") or any(w in o.name for w in ("ENC1", "light", "picture"))]
-            src += [(o, i.hub.matrix_world) for o in i.board_coll.objects]
-            for o, mw in src:
-                me = o.data.copy()
-                me.transform(back @ mw)
-                bm = bmesh.new()
-                bm.from_mesh(me)
-                cut_edges = bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], plane_co=(0, y, 0),
-                                                   plane_no=(0, -1, 0), clear_outer=True)["geom_cut"]
-                edges = [g for g in cut_edges if isinstance(g, bmesh.types.BMEdge)]
-                if len(edges) < 400:             # close the cut (not on the copper and silkscreen)
-                    bmesh.ops.triangle_fill(bm, edges=edges, use_beauty=True)
-                bm.to_mesh(me)
-                bm.free()
-                if "D-pad" in o.name:            # in red, to tell it from the rest
+    def section(self, i, co, no, *view, paint={}, ortho=None, extra=(), name="section"):
+        """Picture of version i cut at the plane (co, no): what lies on the side of no is taken away.
+        paint: colours by object name, to tell parts from the rest. extra: more objects to cut and show; with
+        them the board's own thin layers, which don't close when cut, stay out."""
+        bpy.context.view_layer.update()
+        made, back, far = [], i.hub.matrix_world.inverted(), Vector((5000, 0, 0))
+        src = [(o, o.matrix_world) for o in i.coll.objects
+               if o.get("printed") or any(w in o.name for w in ("ENC1", "light", "picture", "nut", "M3"))]
+        src += [(o, i.hub.matrix_world) for o in i.board_coll.objects if not (extra and o.name.startswith("board layer"))]
+        src += [(o, o.matrix_world) for o in extra]
+        for o, mw in src:
+            me = o.data.copy()
+            me.transform(back @ mw)
+            bm = bmesh.new()
+            bm.from_mesh(me)
+            cut_edges = bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], plane_co=co,
+                                               plane_no=no, clear_outer=True)["geom_cut"]
+            edges = [g for g in cut_edges if isinstance(g, bmesh.types.BMEdge)]
+            if len(edges) < 400:             # close the cut (not on the copper and silkscreen)
+                bmesh.ops.triangle_fill(bm, edges=edges, use_beauty=True)
+            bm.to_mesh(me)
+            bm.free()
+            for w, colour in paint.items():
+                if w in o.name:
                     me.materials.clear()
-                    me.materials.append(plastic("red"))
-                q = bpy.data.objects.new("cut", me)
-                prev.objects.link(q)
-                q.location.x = 5000
-                made.append(q)
-            bg = next(q for q in sc.world.node_tree.nodes if q.type == "BACKGROUND")
-            bg.inputs["Strength"].default_value = 1.1
-            shot(f"{n}_section", (5000 - 25.5, y, 10.5), (0.0, -1, 0.16), 300, 170, (1800, 760), "none")
-            bg.inputs["Strength"].default_value = 0.35
-            for q in made:
-                bpy.data.objects.remove(q, do_unlink=True)
-        views[f"{n}_section"] = section
-    together = (0, -4, 8), (-0.12, -0.80, 0.86), 1150, 95, (1800, 800)
-    views["all"] = lambda: shot("all", *together)
-    if "--no-render" not in ARGS:
-        for v in opt("--views", PICTURES).split(","):
-            if v in views:                   # not there when --only leaves its version out
-                views[v]()
+                    me.materials.append(plastic(colour))
+            q = bpy.data.objects.new("cut", me)
+            self.coll.objects.link(q)
+            q.location = far
+            made.append(q)
+        self.sky["Strength"].default_value = 1.1
+        target, *rest = view
+        self.shot(f"{i.s['file']}_{name}", Vector(target) + far, *rest, only="none", ortho=ortho)
+        self.sky["Strength"].default_value = 0.35
+        for q in made:
+            bpy.data.objects.remove(q, do_unlink=True)
 
-    # how the file opens: all versions in view, the first one's explode slider at hand
-    aim(*together)
-    for sp in (a.spaces.active for w in bpy.data.screens for a in w.areas if a.type == "VIEW_3D"):
-        sp.clip_start, sp.clip_end, sp.shading.show_cavity = 1, 9000, True
-        r = sp.region_3d
-        r.view_perspective, r.view_location, r.view_distance = "PERSP", (0, 0, 10), 640
-        r.view_rotation = cam.rotation_euler.to_quaternion()
-    bpy.context.view_layer.update()
-    bpy.ops.object.select_all(action="DESELECT")
-    versions[0].hub.select_set(True)
-    bpy.context.view_layer.objects.active = versions[0].hub
+    def run(self, views, pictures):
+        if "--no-render" not in ARGS:
+            for v in opt("--views", pictures).split(","):
+                if v in views:               # not there when --only leaves its version out
+                    views[v]()
+
+    def opens_with(self, *view, zoom):
+        """How the file opens: all versions in view, the first one's explode slider at hand."""
+        self.aim(*view)
+        for sp in (a.spaces.active for w in bpy.data.screens for a in w.areas if a.type == "VIEW_3D"):
+            sp.clip_start, sp.clip_end, sp.shading.show_cavity = 1, 9000, True
+            r = sp.region_3d
+            r.view_perspective, r.view_location, r.view_distance = "PERSP", (0, 0, 10), zoom
+            r.view_rotation = self.cam.rotation_euler.to_quaternion()
+        bpy.context.view_layer.update()
+        bpy.ops.object.select_all(action="DESELECT")
+        self.versions[0].hub.select_set(True)
+        bpy.context.view_layer.objects.active = self.versions[0].hub
+
+
+def pictures(sc, versions):
+    st, views = Studio(sc, versions, "preview_top"), {}
+    for i in versions:
+        n, x, y = i.s["file"], i.s["dx"], i.b.dpad[1]
+        flat, player = (x, 0, 10), (0, -math.cos(math.radians(50)), math.sin(math.radians(50)))
+        views[n] = lambda n=n, x=x: st.shot(n, (x + 2, -1, 9), (-0.42, -0.86, 0.95), 560, 112, (1400, 1050), only=n)
+        views[f"{n}_flat"] = lambda n=n, at=flat: st.shot(f"{n}_flat", at, (0, 0, 1), 600, 50, (1200, 1160), only=n, ortho=121)
+        views[f"{n}_player"] = lambda n=n, x=x, d=player: st.shot(f"{n}_player", (x, 0, 12), d, 450, 122, (1300, 975), only=n)
+        views[f"{n}_back"] = lambda n=n, x=x: st.shot(f"{n}_back", (x, 10, 8), (0.34, 0.90, 0.30), 520, 118, (1400, 760), only=n)
+        views[f"{n}_exploded"] = lambda i=i, x=x: st.exploded(i, (x, 0, 112), (-0.50, -0.80, 0.52), 900, 118, (1200, 1500))
+        # cut through LEFT / RIGHT and the display, seen from the front
+        views[f"{n}_section"] = lambda i=i, y=y: st.section(i, (0, y, 0), (0, -1, 0), (-25.5, y, 10.5), (0.0, -1, 0.16), 300, 170,
+                                                            (1800, 760), paint={"D-pad": "red"})
+    together = (0, -4, 8), (-0.12, -0.80, 0.86), 1150, 95, (1800, 800)
+    views["all"] = lambda: st.shot("all", *together)
+    st.run(views, PICTURES)
+    st.opens_with(*together, zoom=640)
 
 
 if __name__ == "__main__":

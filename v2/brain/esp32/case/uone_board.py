@@ -96,12 +96,13 @@ def draw_card(fps, z0, coll):
     p.box(-5.93, 5.07, -13.72, 1.28, 0.7, 1.4, mat("card black", (0.02, 0.02, 0.022), 0.45))
 
 
-def load(pcb, z0, coll, rack_coll):
+def load(pcb, z0, coll, rack_coll, leave_out=frozenset(NOT_FITTED)):
     """Import the board so its underside is at z0. Returns its objects.
 
     Dual jack footprints carry two models, only one is ever soldered: the desktop jack goes to
     coll with the board, the Eurorack jack to rack_coll. So do the front USB-C connectors
     (RACK_USB). Any other second model (a knob on ENC1, later) stays with the board.
+    leave_out: parts that are not drawn; a rack build passes none, so its power header shows.
     """
     with tempfile.TemporaryDirectory() as tmp:
         glb = os.path.join(tmp, "uone.glb")
@@ -146,7 +147,7 @@ def load(pcb, z0, coll, rack_coll):
         if second:                       # the taller one stands on the front
             groups[ref + (RACK if ref.startswith("J") else " knob")] = second[0]
     out = []
-    for name in [n for n in groups if n.split()[0] in NOT_FITTED | aside]:
+    for name in [n for n in groups if n.split()[0] in leave_out | aside]:
         del groups[name]
     for ref, items in groups.items():
         for i, (o, mw) in enumerate(items):
@@ -184,10 +185,10 @@ def load(pcb, z0, coll, rack_coll):
         lo, hi = min(c[i] for c in co), max(c[i] for c in co)
         assert abs(lo + 50) < 0.1 and abs(hi - 50) < 0.1, f"board not 100 mm / centred: {lo} {hi}"
     have = {o.name.split()[0].split(".")[0] for c in (coll, rack_coll) for o in c.objects}
-    missing = sorted(set(fps) - have - {"KO1"} - NOT_FITTED - aside)
+    missing = sorted(set(fps) - have - {"KO1"} - leave_out - aside)
     print(f"board: {len(fps)} footprints; model file not found: {no_model or 'none'};"
           f" not in the scene: {missing or 'none'};"
-          f" left out (rack only): {sorted(NOT_FITTED & set(fps)) or 'none'};"
+          f" left out (rack only): {sorted(leave_out & set(fps)) or 'none'};"
           f" parked beside the board: {sorted(aside) or 'none'};"
           f" Eurorack connectors: {sorted(o.name.split()[0] for o in rack_coll.objects) or 'none'}")
     return list(coll.objects)

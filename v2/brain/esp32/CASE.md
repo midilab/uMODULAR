@@ -13,7 +13,8 @@ The model is parametric: `case/build_rails.py` (Blender) builds the rails and wr
 ![uone in its rails](case/preview_three_quarter.png)
 
 uone also has a **top case** with buttons and a dial, screwed to its rails: see
-[uone top case](#uone-top-case).
+[uone top case](#uone-top-case). For a Eurorack case there is a 3U front instead: see
+[uone rack front](#uone-rack-front-eurorack-3u).
 
 ## The rule for every v2 board
 
@@ -181,6 +182,59 @@ Closed meshes; no part inside another or inside the board; every cap at rest, pr
 of its four edges; the D-pad tilted in all four directions. It also prints how much of the display the
 pads hide: 8 of 64 rows for someone sitting in front of it (55°), 14 at 45° and 5 at 65°.
 
+## uone rack front (Eurorack 3U)
+
+Designed 2026-12-30, **not printed yet**. The same board as a Eurorack module, for builds with the jacks
+and USB-C connectors soldered on the **front**. The board sits in the middle of the 3U height. Pads, caps,
+D-pad, dial and pad bed are the parts of the top case. `case/build_rack.py` builds it in the same three
+versions: uONE, uONE XS and NIGHT.
+
+![uONE as a rack module](case/preview_rack_uone.png)
+
+| Size | Value | Why |
+|---|---|---|
+| Panel | 101.3 × 128.5 mm (20 HP, 3U), 3 mm thick on the rails | Doepfer A-100 sizes. Aluminium panels are 2 mm; plastic needs more |
+| Rack holes | 4 × M3: 86.36 mm apart across, 122.5 mm up and down, 3 mm from the top and bottom edges | Doepfer. They are 3.4 × 5.4 mm slots: prints shrink, and rails differ a little |
+| Panel above and below the board | 14.25 mm each | The board is centred |
+| Behind the panel | 108 mm high, 13.6 mm deep without the power cable | Fits between the rails. The deepest part is the power header J13 |
+| Raised part | 28 mm high, 6.1 mm above the panel | Jacks and USB-C stand 10 mm above the board; 2 mm of plastic covers the jack bodies |
+
+### How it holds
+
+- **Jack block:** the front is taller only here, between the display and the top screws. It is one solid
+  piece, put on from the front.
+- **USB-C:** both connectors sit in solid plastic from the board to the front, about 3 mm thick all around.
+  Plugs then pull and bend on the block, not on the solder joints (`preview_rack_uone_usb.png`). Six crush
+  ribs per connector end 0.05 mm from its metal shell; printed holes come out a little small, so the ribs grip.
+- **Two bars** behind the top and bottom edges of the board press it against the face. Their screws pass above
+  and below the board, so it needs no holes.
+- **Display frame:** its upper side leans back, because a rack is seen from above. uONE hides no display row
+  seen straight on or from 15° above, 4 of 64 rows at 30° and 13 at 45°.
+
+### Parts
+
+`build_rack.py -- --stl uone` writes the print files to `case/uone_rack/`, turned for printing. No supports.
+New are `face` (cream), `jack_block`, `bar_top` and `bar_bottom` (blue grey), and `bezel` (as in the top case,
+with the leaning side). The others are the same as in `case/uone_top/`.
+
+Also needed: 4 × **M3 × 8** mm rack screws (the usual M3 × 6 is for 2 mm panels), 4 × M2 × 16 mm, 4 × M2 × 10 mm,
+the nuts of the five jacks, and clear 1.75 mm filament: 16 pieces of 4.4 mm, 7 of 11 mm for the connector
+lights, 1 of 5 mm for TRANSPOSE.
+
+### Assembly
+
+1. Prepare the encoder shaft, the light pieces and the D-pad pin as for the top case. The 11 mm pieces go into
+   the jack block.
+2. Snap the bezel into the face from the front.
+3. Lay the face upside down. Put in the bed, all caps, then the board.
+4. Screw on the bottom bar (M2 × 10).
+5. Turn it over, holding the board. Push the jack block over the connectors and tighten the five jack nuts.
+6. Screw on the top bar from behind (M2 × 16): the screws go through the face into the jack block.
+7. Push the dial on.
+
+Every build runs the checks of the top case, and also tests that nothing touches the rails or leaves the panel's
+outline.
+
 ## Printing
 
 - **Orientation:** the STLs are exported lying on the rail's outer face (7 mm tall).
@@ -201,7 +255,7 @@ pads hide: 8 of 64 rows for someone sitting in front of it (55°), 14 at 45° an
 | File | What it is |
 |---|---|
 | `build_rails.py` | The parametric build; all sizes at the top |
-| `uone_board.py` | Loads the current board with all its 3D models from `../uone.kicad_pcb` (read only, through `kicad-cli`), leaves out the rack power header (`NOT_FITTED`: J13), puts the Eurorack jacks and the vertical USB-C connectors (`RACK_USB`: J14, J16) in their own collection, adds an inserted microSD card and runs the fit check |
+| `uone_board.py` | Loads the current board with all its 3D models from `../uone.kicad_pcb` (read only, through `kicad-cli`), leaves out the rack power header (`NOT_FITTED`: J13; the rack front keeps it), puts the Eurorack jacks and the vertical USB-C connectors (`RACK_USB`: J14, J16) in their own collection, adds an inserted microSD card and runs the fit check |
 | `uone_case.blend` | Scene: the four rails (collection `print`), the complete uone board, one object per part (`uone board (not printed)`), the five front jacks and two front USB-C connectors (`Eurorack connectors (rack build)`: hide it to see the desktop build), desk, camera and lights (`preview`) |
 | `uone_rail_left.stl` | uone left rail: antenna pocket and SD opening |
 | `uone_rail_right.stl` | uone right rail: bottom lip relieved at the OLED |
@@ -211,6 +265,9 @@ pads hide: 8 of 64 rows for someone sitting in front of it (55°), 14 at 45° an
 | `uone_top.blend` | Scene: the three versions side by side, each with the board. Select `uONE MOVE / EXPLODE` and drag its `explode` property (Object properties, Custom Properties) from 0 to 1 to take the case apart |
 | `uone_top/*.stl` | Print files of uONE, rails included |
 | `preview_top_*.png` | Renders of the top case: the three versions, and uONE from the front, taken apart and cut through the D-pad |
+| `build_rack.py` | The parametric build of the uone rack front; it uses `build_top.py` for the shared parts |
+| `uone_rack.blend` | Scene: the three rack versions side by side in a case, each with the board. `explode` works as in `uone_top.blend` |
+| `preview_rack_*.png` | Renders of the rack front: the three versions, and uONE from the front, with cables, from behind, taken apart and cut through USB POWER |
 | `preview_*.png` (others) | Renders of the desktop build: three-quarter, front, back with the jacks, underside, left rail, and both uone rails from the inside |
 
 Rebuild after changing a parameter **or moving parts on the board** (save it in KiCad first;
@@ -222,10 +279,12 @@ cd v2/brain/esp32/case
 blender -b --factory-startup --python build_rails.py                  # about 75 s
 blender -b --factory-startup --python build_rails.py -- --no-render   # about 10 s, no previews
 blender -b --factory-startup --python build_top.py -- --no-render     # top case, about 1 min, no previews
+blender -b --factory-startup --python build_rack.py -- --no-render    # rack front, about 1 min, no previews
 ```
 
-`build_top.py` without `--no-render` also makes its previews, which takes several minutes. `--stl uone_xs` or
-`--stl night` writes the print files of the other versions. All options are at the top of the script.
+`build_top.py` and `build_rack.py` without `--no-render` also make their previews, which takes several minutes.
+`--stl uone_xs` or `--stl night` writes the print files of the other versions. All options are at the top of
+`build_top.py`.
 
 Run inside an open Blender (Text Editor or the Blender MCP), the script builds a new scene
 `uone_case` and saves nothing.
@@ -236,7 +295,13 @@ Run inside an open Blender (Text Editor or the Blender MCP), the script builds a
   ends, and of the TRANSPOSE caps: they are only 6.2 mm wide, 8 mm apart. If they are hard to tell apart, give
   them hollow tops and make the middle one 1 mm higher.
 - **Top case, lettering:** the names and the logo are in the pictures only, not in the STL files. To decide:
-  a second colour in the first layer, a decal, or engraving.
+  a second colour in the first layer, a decal, or engraving. The same goes for the rack front.
+- **Rack front, first print:** the jack block alone. It must slide over the jacks and sit tight on both USB-C
+  connectors.
+- **Rack front, microSD card:** it sticks out 3 mm past the panel's left side. Put it in before mounting the
+  module, and check that the neighbour's board leaves room. A 22 HP panel (111.4 mm) would cover it.
+- **Rack front, cables:** they hang over the display, because the jacks sit above it on the shared board.
+- **Rack front, Wi-Fi:** the antenna is close to the metal rail and the neighbour's panel. Test the range.
 - **`REF**` texts:** SW1–SW8 and SW11–SW26 (front) and J6, J8–J11 (back) each carry a stray `REF**` on the
   silkscreen, left by the placement tool. Delete them in KiCad before ordering boards.
 - **KO1 Reference text:** KiCad gave the placed footprint a visible `KO1` on F.SilkS at
@@ -260,4 +325,9 @@ Run inside an open Blender (Text Editor or the Blender MCP), the script builds a
 - AISLER community, tolerance management between PCB and 3D printing: https://community.aisler.net/t/tolerance-management-between-pcb-and-3d-printing/5540
 - AON3D, engineering fits for 3D-printed assemblies (crush ribs): https://www.aon3d.com/engineering-fits-how-to-design-for-3d-printed-assemblies/
 - Hackaday, crush ribs for 3D-printed press fits: https://hackaday.com/2020/10/15/adding-crush-ribs-to-3d-printed-parts-for-a-better-press-fit/
+- Doepfer A-100 construction details (3U panel sizes, widths, holes, screws): https://doepfer.de/a100_man/a100m_e.htm
+- Printing Eurorack panels (thickness, hole size, print face down): https://www.eurorackpanel.com/3d-print-eurorack-panel/
+- Printed blank panels in use (2 mm, M3 × 6, PETG or tough PLA): https://www.printables.com/model/289181-eurorack-blank-panel-3u-2-to-20-hp-circuit-chaos
+- Height left between the rails, about 108–110 mm: https://sdiy.info/wiki/Eurorack_panel_components?oldid=2894 and https://elby-designs.com/webtek/documents/eurosynth/mechanical_specification.htm
+- USB-C openings in housings (wall over the connector, room for the plug): https://precmade.com/resources/enclosure-connector-cutout-design/
 - Espressif ESP32-S3 Hardware Design Guidelines, PCB layout (module placement, housing clearance): https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html
